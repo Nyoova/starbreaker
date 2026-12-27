@@ -65675,7 +65675,7 @@ const fieldNav=(()=>{
 // Read motion from the visible world only. Every chosen attack angle is
 // committed before the warning starts. Reversing or dodging still works.
 const fieldBrain=(()=>{
- const melee=[],occupied=new Uint8Array(10)
+ const melee=[],occupied=new Uint8Array(10),approach=new Uint8Array(10)
  let px,pz,vx,vz,review,nextShot,nextSwing,volley,swings,hazards=[]
  function reset(){
   px=pz=null;vx=vz=review=nextShot=nextSwing=volley=swings=0
@@ -65694,7 +65694,8 @@ const fieldBrain=(()=>{
   }
   px=player.x;pz=player.z
   if(time<review)return
-  review=time+.21;melee.length=0;occupied.fill(0)
+  review=time+.21;melee.length=0;occupied.fill(0);approach.fill(0)
+  let wings=0
   hazards.length=0
   for(const z of zones)if(z.kind==='meteor'&&z.t>.12&&hazards.length<6)hazards.push(z)
   // Assign a short-lived approach lane, near units first. Spread the
@@ -65702,13 +65703,17 @@ const fieldBrain=(()=>{
   for(const e of foes){
    if(e.hp<=0||!e.engaged||e.mindControlled||e.ice>0||e.codex||e.k==='a')continue
    const d=dist(e,player)
-   if(d>15){e.lane=null;continue}
+   if(d>15){e.lane=null;e.wing=null;continue}
+   e.from=(Math.round(angle(player,e)*10/tau)+10)%10
+   approach[e.from]++
+   if(e.wing?.until>time)wings|=e.wing.bit
+   else e.wing=null
    e.front=d-(e.role===2?.85:0)-(e.wind>0?1:0)
    melee.push(e)
   }
   melee.sort((a,b)=>a.front-b.front||a.id-b.id)
   for(const e of melee){
-   const i=(Math.round(angle(player,e)*10/tau)+10)%10
+   const i=e.from
    const sign=e.flank||1
    let best=i,score=Infinity
    for(let j=0;j<9;j++){
@@ -65718,6 +65723,20 @@ const fieldBrain=(()=>{
     if(!j&&!occupied[i]&&e.lane==null)break
    }
    e.lane=best;e.row=occupied[best]++
+   // When one approach is clogged, peel one soldier off each edge.
+   // Reserve that side through the next few lane assignments so a gap
+   // at the front cannot draw both flankers back into the same crowd.
+   if(wings!==3&&!e.wing&&!e.rank&&e.role!==2&&!e.wind&&e.front>3.3&&e.front<10.8&&
+      !(e.wingAfter>time)&&approach[i]+approach[(i+9)%10]+approach[(i+1)%10]>=5){
+    const shift=(best+15-i)%10-5
+    if(Math.abs(shift)<2)continue
+    const side=Math.sign(shift),bit=side>0?1:2
+    if(wings&bit)continue
+    const start=angle(player,e)
+    e.wing={bit,side,start,until:time+2.75}
+    e.wingAfter=time+6
+    wings|=bit
+   }
   }
  }
  function lead(e,target,sec,max=3.5){
@@ -65791,6 +65810,16 @@ const fieldBrain=(()=>{
     if(e.strideDir!==null&&e.strideDir!==undefined)h=e.strideDir
    }
    return h
+  }
+  if(e.wing?.until>time&&d>1.65&&d<12){
+   const w=e.wing,h=angle(player,e)
+   const turn=Math.atan2(sin(h-w.start),cos(h-w.start))*w.side
+   if(turn<2.02&&turn>-.64){
+    const flank=a-w.side*clamp(1.46-(d-3)*.18,.48,1.58)
+    const q=polar(e,flank,1.05)
+    if(withinWorld(q,e.r)&&!obstacle(q.x,q.z,e.r+.06))return flank
+   }
+   e.wing=null
   }
   if(d<1.6||d>19)return a
   const reach=e.k==='b'||e.k==='o'?1.92:1.26
