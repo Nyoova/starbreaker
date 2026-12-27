@@ -505,6 +505,26 @@ body[data-mode=book] #hud{display:none}
 .tome .vMenu{width:32px;height:32px;flex:none;border-radius:50%;color:#a97846}
 .tome .vMenu svg{width:21px;height:21px}
 .tome .vMenu:hover{color:#5e351c;background:#ecc37f66}
+.tome .vCopy{
+ flex:none;min-width:30px;height:32px;padding:0 4px;gap:4px;
+ font:700 13px/1 "Microsoft YaHei",sans-serif;color:#906138;white-space:nowrap;
+}
+.tome .vCopy svg{width:18px;height:18px}
+.tome .vCopy:has(span){color:var(--lilac)}
+.tome .vCopy:hover,.tome .vCopy:focus-visible{color:#5c285a;background:#ebd1a7}
+.writing:not(.vChoosing) .step:has(>.verseLine>.vCopy:is(:hover,:focus-visible)){
+ background:#b4743412;box-shadow:inset 3px 0 #a7693975
+}
+.writing .step.vCopied{animation:duplicateInk 1.4s ease-out}
+@keyframes duplicateInk{
+ 0%,20%{background-color:#83cfac5c;box-shadow:inset 3px 0 #187d68}
+ 100%{background-color:transparent;box-shadow:inset 3px 0 transparent}
+}
+@media(prefers-reduced-motion:reduce){.writing .step.vCopied{animation:none}}
+@media(max-width:1020px),(max-height:550px){
+ .tome .vCopy span{display:none}
+ .tome .vCopy{min-width:26px;width:26px;padding:0}
+}
 .tome .vAdd{width:auto;border:1px dashed #b68d61aa;border-radius:6px;vertical-align:middle;font:600 14px/1.45 "Microsoft YaHei";padding:2px 6px;color:#90552b;min-width:27px;margin-left:4px}
 .tome .emptyClause .vAdd{padding:4px 12px}
 .emptyClause{min-height:43px}
@@ -1963,6 +1983,40 @@ body:is([data-mode=intro],[data-mode=menu],[data-mode=voyage],[data-mode=arrival
 .warRoll span{color:#eee5ff}
 @media(max-width:420px){.warRoll{font-size:12px}}
 #overlay .codexDialog:has(.warRoll){display:block;width:min(92vw,600px)}
+/* The menu renderer projects a voxel frame beneath every button. */
+#titlePanel.options .menuSub{gap:clamp(8px,1.65vh,22px);min-width:min(88vw,300px)}
+#titlePanel.options [data-pref]{padding-inline:9%}
+#titlePanel.options #backTitle{margin-top:.4vh}
+#eraseSave,#confirmErase,#eraseWarning,#eraseStatus{color:#ffac9c}
+#eraseSave:hover,#confirmErase:hover{color:#ffd2bb}
+#titlePanel.erase .menuSub{width:min(88%,33em);min-width:min(89vw,290px);gap:clamp(12px,2.3vh,28px)}
+#titlePanel.erase .menuStat{font-size:clamp(13px,1.12vw,20px);width:100%;padding:0 .3em .85em}
+#eraseHeading{margin-bottom:0}
+#eraseScope{font-size:clamp(14px,1.18vw,20px);line-height:1.85;text-align:left;text-wrap:pretty}
+#eraseWarning{font-size:clamp(16px,1.36vw,24px);letter-spacing:.12em}
+#eraseWarning:before,#eraseWarning:after{content:"◆";color:#e58e71;font-size:.67em;vertical-align:.15em;margin:0 1em}
+.eraseActions{display:flex;justify-content:space-between;width:100%;gap:6%}
+.eraseActions button{width:47%;min-width:0;letter-spacing:.06em;font-size:clamp(14px,1.24vw,22px);height:clamp(42px,6.1vh,68px)}
+#cancelErase{color:#442121;text-shadow:0 1px #ffffb7}
+#confirmErase:disabled{opacity:.55}
+#eraseStatus:empty{display:none}
+@media(max-aspect-ratio:94/100){
+ #titlePanel.options button{min-height:min(44px,7.6vh)}
+ #titlePanel.erase .menuSub{width:min(86vw,55vh)}
+ #eraseScope{font-size:clamp(14px,3.55vw,19px)}
+}
+@media(max-width:575px) and (min-aspect-ratio:94/100){
+ #titlePanel.options,#titlePanel.erase{left:50%;width:min(95vw,380px)}
+}
+@media(max-height:540px){
+ #titlePanel.options .menuSub,#titlePanel.erase .menuSub{gap:2.1vh;min-width:min(90vw,270px)}
+ #titlePanel.options button{height:8.6vh;min-height:0}
+ #titlePanel.options .menuSub p{font-size:clamp(10px,3vh,14px)}
+ #titlePanel.erase .menuStat,#eraseScope,#eraseStatus{font-size:clamp(11px,3.35vh,15px);line-height:1.45}
+ #titlePanel.erase .menuStat{padding-bottom:.48em}
+ #eraseWarning{font-size:clamp(13px,3.9vh,18px)}
+ .eraseActions button{height:clamp(32px,10vh,44px)}
+}
 
 /* Desktop groups the chart and its clickable spellbook, clear of the belt.
    On touch, keep the book by the portrait, away from the casting thumb. */
@@ -2035,6 +2089,37 @@ body[data-tutorial=boss] #hud #readout{display:none}
 .tome #priceInfo .overBudget,.tome #priceInfo .overBudget b{color:#a32d21}
 body:not([data-tutorial]) #hud #how.dim{opacity:0}
 body:not([data-tutorial]) #hud #openBook #learned{max-width:10em;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+/* A short opening on the rainy street, before the tutorial clock starts. */
+body:is([data-mode=screening],[data-mode=dawn]) :is(#hud,#shade,#ink,#movie){display:none}
+#overlay.screening #veil{background:#080820}
+#overlay.dawn #veil{background:#fff0c9;z-index:2}
+.dawn .reelCaption span{color:#ffe4a9}
+.dawn .reelCaption small{display:block;margin-top:.62em;text-wrap:balance;font:600 clamp(12px,1.9vh,21px)/1.6 "Microsoft YaHei";letter-spacing:.06em;color:#ffcda6}
+:is(.screening,.dawn) .cinemaBars{background:linear-gradient(180deg,#070714 0 4%,#0507188c 4.1%,transparent 24% 57%,#040514d9 87%,#070714 95%)}
+.reelTitle,.reelCaption{position:absolute;pointer-events:none;text-shadow:0 2px 2px #050414,0 0 12px #150d1a}
+.reelTitle{top:8.2%;left:4.5%;padding-left:1.16em;border-left:3px solid #ffb76a}
+.reelTitle small{font:700 clamp(12px,1.65vh,19px) "Microsoft YaHei";color:#ffcda6;letter-spacing:.23em}
+.reelTitle strong{display:block;font:800 clamp(23px,4.35vh,56px) var(--heading);color:#fff2d7;letter-spacing:.12em}
+.reelCaption{left:14%;bottom:10%;width:72%;text-align:center}
+.reelCaption span{display:flex;align-items:center;justify-content:center;color:#ffa38f;letter-spacing:.17em;font:700 clamp(15px,2.23vh,26px) "Microsoft YaHei";gap:1em}
+.reelCaption span:before,.reelCaption span:after{content:"";width:clamp(27px,5vw,99px);height:1px;background:currentColor;opacity:.68}
+.reelCaption strong{display:block;text-wrap:balance;font:800 clamp(20px,min(2.16vw,3.64vh),43px)/1.53 "STZhongsong",SimSun,serif;letter-spacing:.06em;color:#fff5db;margin-top:.27em}
+.screening[data-cut="1"] #reelSpeaker{color:#9eefff}
+.screening[data-cut="2"] #reelSpeaker{color:#ffe189}
+#lessonCard #reelSpell{margin:.46em auto .18em;padding:.46em 0;border-top:1px solid #ffe4ba38;color:#edd2bd;font-weight:400}
+#lessonCard #reelSpell b{color:#ffdb86}
+@media(max-width:810px){
+ .reelTitle{font-size:10px}
+ .reelCaption{width:90%;left:5%;bottom:17%}
+ .reelCaption strong{font-size:clamp(17px,4.85vw,22px)}
+ .reelCaption span{font-size:14px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .reelTitle{top:7%}.reelTitle strong{font-size:19px}
+ .reelCaption{width:74%;left:13%;bottom:12%}.reelCaption strong{font-size:16px}
+ .reelCaption span{font-size:12px}
+ #lessonCard #reelSpell{padding:3px 0;margin:2px 0}
+}
 
 /* Guided fireball edit. Put the current instruction in the book binding
    and leave the caster, both branches and the real input targets visible. */
@@ -62595,7 +62680,8 @@ const earthFoes=(()=>{
   if(theme===5){
    const q=p.entry
    burst(e,0x302844,16,4)
-   if(!obstacle(q.x,q.z,e.r+.01)){e.x=q.x;e.z=q.z}
+   if(withinWorld(q,e.r)&&!obstacle(q.x,q.z,e.r+.01)&&dist(q,player)>e.r+player.r&&
+    !foes.some(f=>f!==e&&f.hp>0&&dist(f,q)<f.r+e.r)){e.x=q.x;e.z=q.z}
    burst(e,c,14,4)
    eachSide(p.boss?3:1,i=>{
     if(arrows.length<100)arrows.push({x:e.x,z:e.z,a:p.fireAngle+i*.36,t:1.48})
@@ -63452,7 +63538,10 @@ const legions=(()=>{
    if(e.flankUntil>time){
     const a=angle(e,focus)+e.flank*1.13
     const wall=walk(e,(sin(a)*7.25+e.vx)*dt,(cos(a)*7.25+e.vz)*dt)
-    if(wall)e.flank=-e.flank
+    if(wall){
+     if(!(e.turnAt>time)){e.flank=-e.flank;e.turnAt=time+.65}
+     e.flankUntil=time
+    }
     e.vx*=Math.exp(-dt*6);e.vz*=Math.exp(-dt*6)
     e.speed=1
     return true
@@ -65113,6 +65202,53 @@ function hurt(d){
  shake=.14;flame=.43;if(typeof WarAudio!=='undefined'&&!test)WarAudio.hurt()
  float(p,shield===d?'格挡':'−'+(d-shield),shield===d?'#a3faff':'#ffb287',true,2.74+p.y)
 }
+// Segment vs. a footprint expanded by the moving unit's clearance.
+// Return first contact, or Infinity when the entire segment is clear.
+function wallEntry(a,q,b,gap){
+ const u=q.x-a.x,v=q.z-a.z,x=b.x-a.x,z=b.z-a.z,w=b.w*.5+gap,h=b.d*.5+gap
+ if(Math.abs(x)>Math.abs(u)+w||Math.abs(z)>Math.abs(v)+h)return Infinity
+ let lo=0,hi=1
+ if(Math.abs(u)>1e-6){
+  const near=(x-w)/u,far=(x+w)/u
+  lo=Math.max(lo,Math.min(near,far));hi=Math.min(hi,Math.max(near,far))
+ }else if(Math.abs(x)>w)return Infinity
+ if(Math.abs(v)>1e-6){
+  const near=(z-h)/v,far=(z+h)/v
+  lo=Math.max(lo,Math.min(near,far));hi=Math.min(hi,Math.max(near,far))
+ }else if(Math.abs(z)>h)return Infinity
+ return lo<=hi?lo:Infinity
+}
+function combatWall(e,q,gap,height){
+ let found=null,best=Infinity
+ for(const b of land.blocks){
+  if(b.hp<=0||b.h<=height)continue
+  const entry=wallEntry(e,q,b,gap)
+  if(entry<best){best=entry;found=b}
+ }
+ return found
+}
+function detour(e,q,b){
+ const margin=e.r+.24
+ let choice=null,best=Infinity
+ for(const i of [-1,1])for(const j of [-1,1]){
+  const corner={x:b.x+i*(b.w*.5+margin),z:b.z+j*(b.d*.5+margin)}
+  const d=dist(e,corner)
+  if(d<.26||!withinWorld(corner,e.r)||wallEntry(e,corner,b,e.r-.025)<1)continue
+  const score=d+dist(corner,q)+(wallEntry(corner,q,b,e.r)<1?2.4:0)
+  if(score>=best||obstacle(corner.x,corner.z,e.r))continue
+  choice=corner;best=score
+ }
+ return choice
+}
+function approachTarget(e,target,d,bow){
+ if(d>17)return null
+ const path=e.path
+ if(path&&path.target===target&&time<path.until&&(!path.wall||path.wall.hp>0)&&(!path.corner||dist(e,path.corner)>.25))return path
+ const wall=combatWall(e,target,bow?.09:.03,bow?.78:.45)
+ const edge=wall||combatWall(e,target,e.r-.026,.05)
+ e.path={target,wall,corner:edge?detour(e,target,edge):null,until:time+.14+(e.id%7)*.013}
+ return e.path
+}
 function enemyTick(e,dt){
  if(e.hp<=0||Math.abs(e.x-player.x)>68||Math.abs(e.z-player.z)>68)return
  if(e.slow>0)e.slow=Math.max(0,e.slow-dt)
@@ -65129,6 +65265,11 @@ function enemyTick(e,dt){
  const target=waveTarget(e)
  const d=dist(e,target),a=angle(e,target),king=e.k==='k',bow=e.k==='a',big=e.k==='b',orc=e.k==='o'
  const r=bow?10.4:king?4.2:big?2.6:orc?2.45:1.75
+ const route=approachTarget(e,target,d,bow)
+ const blocked=!!route?.wall
+ const crowded=bow&&d<(e.role===4||e.role===8?6.4:4.8)
+ // A guard or an illusion disappearing during a swing cannot transfer the hit.
+ if(e.wind>0&&e.windTarget&&e.windTarget!==target){e.wind=0;e.cd=.32}
  let dx=e.vx*dt,dz=e.vz*dt
  e.vx*=Math.exp(-dt*6);e.vz*=Math.exp(-dt*6)
  if(e.wind>0){
@@ -65136,21 +65277,27 @@ function enemyTick(e,dt){
   if(e.wind<=0){
    e.attack=1;e.cd=king?1.27:bow?1.96:orc?1.46:1.21
    if(bow){
-    arrows.push({x:e.x,z:e.z,a:e.lock,t:1.96});sound('bat',.35)
-   }else{
+    if(arrows.length<110&&!combatWall(e,target,.09,.78))arrows.push({x:e.x,z:e.z,a:e.lock,t:1.96})
+    sound('bat',.35)
+   }else if(!combatWall(e,target,.03,.45)){
     if(target.guard&&d<r+.08)target.block=.18
     if(target===player)wave(e,king?0xff582d:0xfda34b,r,.28,king)
     if(target===player&&d<r+.08&&player.y<1.04)hurt(king?19:big?12:orc?10:7)
     if(king||big||orc){if(target===player)shake=Math.max(shake,king?.2:.09);sound('smash',.48)}
    }
   }
- }else if(d<r*.9&&e.cd<=0){
+ }else if(d<r*.9&&e.cd<=0&&!blocked&&!combatWall(e,target,bow?.09:.03,bow?.78:.45)){
+  e.windTarget=target
   e.wind=e.span=king?.78:bow?.72:big?.64:orc?.53:.43;e.lock=a;e.radius=r
   if(target===player&&(bow||big||orc||king)&&typeof WarAudio!=='undefined'&&!test)WarAudio.warning(bow,clamp((e.x-player.x)/Math.max(2.5,d),-.92,.92))
- }else if(d>r*.73||bow&&d<4){
+ }else if(blocked||d>r*.73||crowded){
   const sprint=d>6&&(time-e.born<1.85||d>20)
-  const v=sprint?(king?3.55:orc?4.62:big?3.66:4.85+.42*sin(e.phase)):bow&&d<4?-1.1:king?2.78:big?2.1:orc?3.52:bow?2.52:2.55+level*.19+sin(e.phase)*.31
-  dx+=sin(a)*v*dt;dz+=cos(a)*v*dt;e.speed=sprint?1:.83
+  const v=sprint?(king?3.55:orc?4.62:big?3.66:4.85+.42*sin(e.phase)):king?2.78:big?2.1:orc?3.52:bow?2.52:2.55+level*.19+sin(e.phase)*.31
+  let heading=a
+  if(route?.corner)heading=angle(e,route.corner)
+  else if(crowded&&!blocked)heading+=e.flank*2.56
+  else if(!e.rank&&!blocked&&d>3&&d<12)heading+=e.flank*(e.role===3?.67:bow?.34:.22)*(1+(e.id%3)*.2)
+  dx+=sin(heading)*v*dt;dz+=cos(heading)*v*dt;e.speed=sprint?1:.83
   if((sprint||orc)&&(e.dust-=dt)<=0){
    e.dust=orc?.115:.18
    bit(e.x-sin(a)*.45,e.z-cos(a)*.45,.1,rand()<.52?0xeec490:0xffedc3,orc?.19:.122,-sin(a),-cos(a),1.25,.33,6)
@@ -65160,18 +65307,31 @@ function enemyTick(e,dt){
  for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){
   const bucket=fightCells.get(key+di+dj*fightStride);if(!bucket)continue
   for(const f of bucket){
-   if(f===e||f.hp<=0||Math.abs(f.x-e.x)>1.7||Math.abs(f.z-e.z)>1.7)continue
-   const l=dist(e,f),extra=e.r+f.r+.22-l
-   if(extra>0){const b=angle(f,e);dx+=sin(b)*extra*6*dt;dz+=cos(b)*extra*6*dt}
+   const space=e.r+f.r+.22
+   if(f===e||f.hp<=0||Math.abs(f.x-e.x)>=space||Math.abs(f.z-e.z)>=space)continue
+   const l=dist(e,f),extra=space-l
+   if(extra>0){
+    const b=l>.001?angle(f,e):(e.id+f.id)*2.39996+(e.id<f.id?pi:0)
+    const separation=extra*(e.rank?2.6:f.rank?9:6)*dt
+    dx+=sin(b)*separation;dz+=cos(b)*separation
+   }
   }
  }
  if(d<e.r+.47){dx-=sin(a)*dt*3;dz-=cos(a)*dt*3}
  const b=walk(e,dx,dz)
  if(b){
-  const side=Math.sign((e.x-b.x)*cos(a)-(e.z-b.z)*sin(a))||1
-  walk(e,side*cos(a)*dt*3.15,-side*sin(a)*dt*3.15)
-  if(b!==e.block){e.block=b;e.blockTime=time}
-  if(time-e.blockTime>1.55){e.blockTime=time;wreck(b,65,a,false)}
+  if(b!==e.block){
+   e.block=b;e.blockTime=time
+   e.wallSide=Math.sign((e.x-b.x)*cos(a)-(e.z-b.z)*sin(a))||e.flank||1
+  }
+  if(Math.abs(dx)>.001&&Math.abs(dz)>.001&&e.speed){
+   const step=dt*1.7*e.wallSide
+   walk(e,cos(a)*step,-sin(a)*step)
+  }
+  if(time-e.blockTime>1.55){
+   e.blockTime=time;e.wallSide*=-1;e.path=null
+   if(king||big||orc)wreck(b,65,a,false)
+  }
  }else e.block=null
 }
 function tickShotsAtPlayer(dt){
@@ -68955,7 +69115,7 @@ const keyAudio=(()=>{
   if(b.matches('#carry'))return 'seal'
   if(b.matches('#openBook,#openLedger,#muster,#catalog,#classics'))return 'open'
   if(b.matches('#battle,#atlasHome,#leaveRun'))return 'close'
-  if(b.matches('#prev,#next,#newPage,#resources,#openProgress,[data-track],[data-family],#closeRoll'))return 'page'
+  if(b.matches('#prev,#next,#newPage,#resources,#openProgress,[data-track],[data-family],#closeRoll,[data-duplicate],[data-cmd="copy"]'))return 'page'
   if(b.matches('[data-world]'))return 'world'
   if(b.matches('[data-stone],[data-equip],[data-memory],.ingredient,[data-effect],[data-value],[data-kind]'))return 'stone'
   if(b.matches('[data-pref],#tune,#music,#pause,#redo,#undo'))return 'toggle'
@@ -69033,7 +69193,7 @@ function pause(){
  shiftMode('pause')
  const r=campaign.data,e=earthFoes.info(r.region),w=earthWeather.info(r.region)
  const orders=r.infinite?('当前位于'+earths[r.region].place+'。每 16 秒敌军增强，每三波有异界法师加入。<br>这里没有灭世仪式。战至阵亡，留下生存纪录。'):
-  '寻找两处敌营，清除精英，逼出'+e.k+'。<br>拾取三枚金色封印，前往法阵守住 24 秒。<br>也可在清除法师后留下来探索。'
+  '探索、开箱和战斗都能追踪目标。<br>沿橙色菱形击败两名精英，追踪'+e.k+'。<br>拾取三枚金色封印，前往法阵守住 24 秒。<br>也可在清除法师后留下来探索。'
  function menu(){
   dialog(earths[r.theme].name,'<p>'+e.hint+'<br>'+w.name+'　'+w.desc+'</p><div class="manual">'+orders+'<br>'+(touch?'左摇杆移动，点水晶施法，点魔法书改写。':'WASD 移动　滚轮缩放　空格跳跃　1 / 2 / 3 施法<br>Tab 改写法术　'+(r.infinite?'':'E 开启仪式　')+'M 静音')+'</div>',
   '<button class="gold" id="resume">继续战斗</button>'+(r.bossDown&&!r.ritual?'<button id="roam">'+(r.travel?'恢复追捕':'自由探索 · 暂停敌军行动')+'</button>':'')+'<button id="muster">敌军图鉴　·　'+earths[r.region].short+'</button><button id="music">主题曲 · '+earths[r.theme].song+'　'+(earthMusic.enabled?'关闭':'开启')+'</button>'+(r.infinite?'':'<button id="abort">放弃本次投放</button>'))
@@ -69570,6 +69730,12 @@ function fillRack(m){
 // The book is a view over the real spell tree. Every colored word binds to
 // a field. Sentence modifiers move existing nodes, never round-trip prose.
 const nib=glyph('M3 21 16 8M5 19l2-8 8-8 6-1-1 6-6 6h-3l-1 3Z')
+const doublePage=glyph('M15 5V3H3v13h3 M8 8h9l4 4v9H8Z M17 8v4h4 M11 15h7 M11 18h5')
+function copyControl(n,ref){
+ if(document.body.dataset.tutorial==='edit'||overlay.hasAttribute('data-lesson'))return ''
+ const label=n.yes?'复制整段，包含两条分支':n.body?'复制整段，包含循环内的指令':'复制这句'
+ return '<button type="button" class="vCopy" data-duplicate="'+ref+'" aria-label="'+label+'，第 '+(ref+1)+' 句" title="'+label+'，插在下方">'+doublePage+(n.yes||n.body?'<span>复制整段</span>':'')+'</button>'
+}
 const elementWords={fire:'火焰',ice:'寒冰',thunder:'雷电',wind:'疾风',water:'流水',light:'圣光',dark:'暗影'}
 const verseForms={ball:'爆裂法球',arrow:'穿透箭矢',beam:'光束',meteor:'陨石',wave:'浪潮'}
 const verseActs={split:'分裂追踪',mana:'汲取法力',fuse:'附着后爆炸',ward:'给自己加护盾',rain:'降下流星雨',repel:'震退敌人',chill:'扩散冰环',chain:'释放连锁闪电',quicken:'加速自己',heal:'为自己治疗',warp:'传送自己'}
@@ -69619,7 +69785,7 @@ function addButton(key,block,index){
 function buildBody(nodes,depth=0,lead=''){
  return nodes.map((n,i)=>{
   const ref=rowRefs.push({n,nodes,i})-1
-  const menu='<button class="vMenu" aria-label="修饰第 '+(ref+1)+' 句" title="给这句加条件、重复或延迟" data-row="'+ref+'">'+nib+'</button>'
+  const menu=copyControl(n,ref)+'<button class="vMenu" aria-label="修饰第 '+(ref+1)+' 句" title="给这句加条件、重复或延迟" data-row="'+ref+'">'+nib+'</button>'
   const word=(id,label,info='')=>'<button class="vWord" data-edit="'+id+'" data-line="'+ref+'" title="'+esc(info||'点按替换')+'">'+esc(label)+'</button>'
   const line=(words,alt=false)=>'<div class="verseLine'+(alt?' alt':'')+'" data-sentence="'+ref+'"><div class="spoken">'+words+'</div>'+(alt?'':menu)+'</div>'
   const branch=(arr,key,prefix='')=>'<div class="clause '+key+'">'+(arr.length?buildBody(arr,depth+1,prefix):'<div class="emptyClause">'+prefix+addButton(key,arr)+'</div>')+'</div>'
@@ -69650,7 +69816,17 @@ function quickIf(m){
  return ifNode('near',[actNode('repel')],[actNode(unlocked(acts,'ward')?'ward':'quicken')])
 }
 function verseTools(m){
- return '<div class="vToolbar">'+addButton('root',m.body)+'<button id="fork">'+branchGlyph+'如果…否则…</button><button id="pauseWord">'+hourGlyph+'等待</button></div><div class="vHelp">点彩色词替换，点句尾的羽毛笔加条件或重复。</div>'
+ return '<div class="vToolbar">'+addButton('root',m.body)+'<button id="fork">'+branchGlyph+'如果…否则…</button><button id="pauseWord">'+hourGlyph+'等待</button></div><div class="vHelp">点彩色词替换，点双页复制，点羽毛笔加条件或重复。</div>'
+}
+function duplicateStatement({n,nodes,i}){
+ // Use the normal insertion path so the whole subtree is a single undo step.
+ insertStatement({block:nodes,index:i+1},copyTree(n))
+ const clone=$('#parchment .step.fresh')
+ if(!clone)return
+ clone.classList.add('vCopied')
+ const leaf=$('#parchment')
+ clone.scrollIntoView({block:clone.offsetHeight>leaf.clientHeight-24?'start':'nearest',inline:'nearest'})
+ clone.querySelector('.vCopy')?.focus({preventScroll:true})
 }
 function rowMenu({n,nodes,i}){
  const unlock=unlocked(grammar,'until'),fixed=unlocked(grammar,'repeat')
@@ -69658,14 +69834,14 @@ function rowMenu({n,nodes,i}){
  const outer=n.type==='if'||n.type==='third'||n.type==='repeat'||n.type==='until'
  const items=cmd('wrapIf','如果…否则…','条件成立才做这件事',branchGlyph)+cmd('wrapDelay','延迟','先等待，再执行这句',hourGlyph)+cmd('wrapRepeat','重复',fixed?'多做几次，每次间隔半秒':requirement(grammar,'repeat'),fixed?ico('reset'):ico('lock'),!fixed)+
   cmd('wrapUntil','重复直到…',unlock?'符合条件就停下':requirement(grammar,'until'),unlock?undoGlyph:ico('lock'),!unlock)
- const order=cmd('up','上移','','',i===0)+cmd('down','下移','','',i===nodes.length-1)+cmd('before','在前面续写')+cmd('after','在后面续写')+cmd('copy','复制这句')+cmd('erase','删除这句')
+ const order=cmd('up','上移','','',i===0)+cmd('down','下移','','',i===nodes.length-1)+cmd('before','在前面续写')+cmd('after','在后面续写')+cmd('copy',outer?'复制整段':'复制这句')+cmd('erase',outer?'删除整段':'删除这句')
  const unwrap=outer?cmd('unwrap','去掉'+(n.body?'重复':'判断'),n.body?'保留内部的所有语句':'两条分支改为依次执行'):''
  function set(list,focus){
   checkpoint();nodes.splice(i,1,...list);drawBook('',focus);benchPulse('add')
  }
  pop('改写「'+esc(phrase)+'」','<div class="pair modify">'+items+'</div><div class="pair vOrder">'+order+'</div>'+unwrap,id=>{
   if(id==='before'||id==='after')return addMenu({block:nodes,index:i+(id==='after'?1:0)})
-  if(id==='copy')return insertStatement({block:nodes,index:i+1},copyTree(n))
+  if(id==='copy')return duplicateStatement({n,nodes,i})
   if(id==='unwrap')return set(n.body||[...n.yes,...n.no],(n.body||n.yes)[0])
   if(id==='wrapIf'||id==='wrapUntil')return selectWord(tests,null,id==='wrapIf'?'什么情况下才执行？':'什么时候停下？',v=>{
    const node=id==='wrapIf'?ifNode(v,[n],[]):{type:'until',test:v,times:3,body:[n]}
@@ -69687,6 +69863,7 @@ function chooseNumber(k,now,done){
 }
 function bindVerse(m){
  if(typeof verseReorder!=='undefined')verseReorder.bind(m)
+ for(const b of $$('[data-duplicate]'))b.onclick=()=>duplicateStatement(rowRefs[+b.dataset.duplicate])
  $('#fork').onclick=()=>insertStatement({block:m.body},quickIf(m))
  $('#pauseWord').onclick=()=>insertStatement({block:m.body},waitNode())
  $('#mainInfo').onclick=()=>mainSpellInfo(m)
@@ -70090,10 +70267,11 @@ const earthRadar=(()=>{
   for(const p of items)if(valid(p)&&(!best||distance(p)<best.dist))best=target(kind,p)
   return best
  }
- function frontier(){
+ function frontier(toward){
   // Scan unexplored cells on concentric rings. No loot positions are used.
+  const heading=valid(toward)?Math.atan2(toward.x-player.x,player.z-toward.z):0
   for(let step=40;step<=960;step+=24)for(let q=0;q<32;q++){
-   const a=(q%2?-1:1)*Math.ceil(q/2)*Math.PI/16
+   const a=heading+(q%2?-1:1)*Math.ceil(q/2)*Math.PI/16
    const x=player.x+step*Math.sin(a),z=player.z-step*Math.cos(a)
    if(Math.abs(x)>358||Math.abs(z)>358)continue
    const col=Math.floor((x+half)/4),row=Math.floor((z+half)/4)
@@ -70110,13 +70288,13 @@ const earthRadar=(()=>{
   else if(s.bossDown)main=target('site',s.site)
   else if(s.bossActive)main=nearest('boss',bosses)||target('boss',s.lair)
   else if((s.elites||0)<2){
-   const camp=nearest('elite',(s.camps||[]).filter(p=>p&&!p.cleared))
+   const camp=nearest('elite',(s.camps||[]).filter(p=>p?.id&&!p.cleared))
    const e=nearest('elite',elites)
    main=e&&e.dist<sight?e:camp||e
   }
   if(!main&&!seals.length){
    const chest=nearest('chest',seen.values())
-   main=chest&&chest.dist<100?chest:frontier()
+   main=chest&&chest.dist<72?chest:frontier(s.camps?.[s.elites]||s.lair)
   }
   return {main,seals,closest:nearest('seal',seals)}
  }
@@ -70383,9 +70561,19 @@ const earthDrop=(()=>{
  const pairs=[null,['ice','light'],['fire','summon'],['dark','ice'],['thunder','wind'],['wind','mind'],['time','thunder'],['mind','dark'],['light','fire'],['summon','time']]
  // A tier is rolled first. Exhausting an ordinary tier cannot promote an
  // ordinary roll into a legendary. A full tier instead restores mana.
- const odds={field:[65,27,7,1],chest:[48,35,15,2],seal:[20,45,30,5],elite:[26,42,27,5],boss:[0,40,50,10]}
+ const odds={field:[65,27.5,7,.5],chest:[48,36,15,1],seal:[20,47.5,30,2.5],elite:[26,44.5,27,2.5],boss:[0,45,50,5]}
  const pools={}
  for(const [type,lines] of Object.entries(fragmentTracks))pools[type]=rarities.map((_,i)=>lines.filter(l=>l.rarity===i))
+ // Use a single roll for both kinds. The opening guarantees replace that
+ // roll entirely, so a single soldier never scatters a second shard.
+ function field(kills,ritual,r){
+  if(kills===1)return 'magic'
+  if(kills===3)return 'logic'
+  const chance=ritual||kills>200?.02:kills>100?.04:.075
+  if(r < chance*(ritual?.65:2/3))return 'magic'
+  if(r < chance)return 'logic'
+  return null
+ }
  function grade(source,r){
   const weights=odds[source]||odds.field
   let p=r*100
@@ -70410,7 +70598,7 @@ const earthDrop=(()=>{
    return '<span class="shardName"><i style="--facet:'+t.color+'"></i>'+t.name+'</span>'
   }).join('')
  }
- return {pairs,grade,draw,info,listing,odds}
+ return {pairs,field,grade,draw,info,listing,odds}
 })()
 
 ;
@@ -72072,6 +72260,7 @@ const demoStreet=(()=>{
  function draw(){
   if(!art)return
   const t=now
+  if(mode==='screening')lastReel.props(t)
   art.actor.set(player.x,player.z)
   scene.fog.near=viewRange+2;scene.fog.far=viewRange+32
   for(const b of art.beacons){
@@ -72337,7 +72526,9 @@ const shardFx=(()=>{
 ;
 // The last three prizes are candidates. Only one can enter a deployment.
 const campaign=(()=>{
- const key='sigil.earth.archive.v1',thresholds=[0,8,22,44,75,115]
+ const key='sigil.earth.archive.v1',thresholds=[0,8,22,52,96,150]
+ // Cumulative leads. Moving to a known target still scouts the next one.
+ const leads=[90,240,430]
  const titles=['未察觉','传闻','搜捕','追猎','围剿','全境戒备']
  let lootRandom
  let archive={saved:[],worlds:[],pending:null,best:{time:0,kills:0,wave:0}},s=null,generator
@@ -72393,7 +72584,7 @@ const campaign=(()=>{
  // combat minutes, as a normal expedition has a finite power ceiling.
  function durability(x,z){
   const minutes=Math.min(5,s.fought/60)
-  const pressure=1+.12*minutes+.042*Math.max(0,minutes-1.5)**2
+  const pressure=1+.07*minutes+.015*Math.max(0,minutes-2)**2
   return pressure*([1,1.13,1.28,1.46][strength(x,z)]+.04*s.alert)
  }
  const formations=[
@@ -72445,6 +72636,7 @@ const campaign=(()=>{
    regionName:theme===10?earths[earthMosaic.zone(0,18)].place:biomes[theme][0],
    lair,camps,chests,clear,drops:[],alert:0,seals:0,bossDown:false,bossActive:false,elites:0,ritual:false,progress:0,
    power:0,stride:0,regen:0,explored:0,combat:0,fought:0,scout:0,
+   hunt:0,activeTime:0,prevX:origin.x,prevZ:origin.z,
    xp:0,goal:growth.goal(1),lv:1,opened:0,spawnTime:12,pulse:0,quiet:0,travel:false,watch:0,seconds:0,toast:0}
  }
  function spawnUnit(p,k,rank='',angry=false,role){
@@ -72454,7 +72646,8 @@ const campaign=(()=>{
    // retain their exact health and maximum when revisiting a district.
    if(!s.infinite){
     const scale=durability(p.x,p.z)
-    e.max=e.hp=Math.round(e.max*scale)
+    const rankHP=rank==='boss'?1.52:rank==='elite'?(s.elites?1.97:1.82):1
+    e.max=e.hp=Math.round(e.max*scale*rankHP)
    }
    e.home={x:e.x,z:e.z};e.engaged=angry;e.plan=generator()*tau
   }
@@ -72474,7 +72667,7 @@ const campaign=(()=>{
    if(!e)continue
    if(pack){
     e.member=member;member.active=true
-    if(member.hp!=null){e.max=member.max;e.hp=member.hp}else member.max=e.max
+    if(member.hp!=null){e.max=member.max;e.hp=member.hp;e.savedByBell=!!member.savedByBell}else member.max=e.max
    }
   }
  }
@@ -72490,8 +72683,8 @@ const campaign=(()=>{
   // refill when the player walks back into an explored region.
   for(let i=foes.length-1;i>=0;i--){
    const e=foes[i]
-   if(e.rank&&!s.infinite||dist(e,player)<64||e.hp<=0)continue
-   if(e.member){e.member.hp=e.hp;e.member.active=false}
+   if(e.rank&&!s.infinite||e.mindControlled||dist(e,player)<64||e.hp<=0)continue
+   if(e.member){e.member.hp=e.hp;e.member.active=false;e.member.savedByBell=e.savedByBell}
    foes.splice(i,1)
   }
   if(s.infinite||s.ritual)return
@@ -72517,8 +72710,9 @@ const campaign=(()=>{
  function disturb(e){
   if(!s||s.travel||s.infinite||s.demo)return
   s.combat=3.3
+  e.lost=0
   if(e.engaged)return
-  for(const f of foes)if(f.hp>0&&dist(e,f)<7+s.alert*.8)f.engaged=true
+  for(const f of foes)if(f.hp>0&&!f.mindControlled&&dist(e,f)<7+s.alert*.8){f.engaged=true;f.lost=0}
  }
  function deploy(theme,seed=Math.floor(Math.random()*4294967296),training=false,memory=null){
   if(archive.pending&&!training)return settle(archive.pending)
@@ -72539,8 +72733,6 @@ const campaign=(()=>{
   legions.reset()
   if(!s.infinite){
    for(const c of s.camps){
-    const e=spawnUnit(c,'b','elite')
-    if(e){e.camp=c;c.id=e.id}
     patrols.push({x:c.x,z:c.z,angle:angle(c,player),team:[2,1,4,7,3,0].map(role=>({role}))})
    }
    population()
@@ -72552,14 +72744,23 @@ const campaign=(()=>{
    s.spawnTime=2.8;s.alert=2;level=2
    for(let j=0;j<2;j++)spawnUnit(polar(player,j*pi,24),'b','elite',true)
    notice('无限地球　·　第 1 波','每三波有异界法师降临　·　奋战至最后一刻',3.6)
-  }else notice('无人察觉','击败敌人，拾取碎片改写法术',2.7)
+  }else notice('无人察觉','探索、开箱和击敌，追踪精英的位置',3.5)
   render()
  }
  function engage(e,dt){
   if(!s||s.travel)return false
   const d=dist(e,player)
   if(!s.infinite&&e.rank&&d>34){e.engaged=false;e.wind=0;e.rite=null;return false}
-  if(e.engaged||d<(e.rank?12:5.6+1.65*s.alert)||s.ritual||mindTarget(e)){
+  const lure=mindTarget(e)
+  // Regular patrols can lose the trail. Hunters and the final siege persist.
+  if(e.member&&e.engaged&&!s.ritual&&!s.infinite){
+   e.lost=!lure&&d>22+1.5*s.alert?(e.lost||0)+dt:0
+   if(e.lost>3){
+    e.engaged=false;e.lost=e.wind=e.attack=e.vx=e.vz=0
+    e.rite=e.order=e.path=e.windTarget=null;e.cd=.65
+   }
+  }
+  if(e.engaged||d<(e.rank?12:5.6+1.65*s.alert)||s.ritual||lure){
    if(!e.engaged)disturb(e)
    if(d<10)s.combat=Math.max(s.combat,1.3)
    return e.engaged=true
@@ -72567,7 +72768,10 @@ const campaign=(()=>{
   if(!e.home)return false
   const t=time*.43+e.plan,p=polar(e.home,t,e.rank?1.5:2.7),a=angle(e,p)
   e.yaw=a;e.speed=.37
-  if(dist(e,p)>.23)walk(e,sin(a)*dt*1.25,cos(a)*dt*1.25)
+  if(dist(e,p)>.23){
+   const v=dist(e,e.home)>4?2.45:1.25
+   walk(e,sin(a)*dt*v,cos(a)*dt*v)
+  }
   return false
  }
  function scatter(at,type,n=1,source=at.rank||'field'){
@@ -72579,7 +72783,7 @@ const campaign=(()=>{
     if(i<0)i=s.drops.findIndex(v=>v.type!=='seal')
     if(i>=0)s.drops.splice(i,1)
    }
-   const p=polar(at,range(0,tau),range(.25,1.25))
+   const p=polar(at,lootRandom()*tau,.25+lootRandom())
    const region=s.infinite?earthMosaic.zone(at.x,at.z):s.theme
    const drop={x:worldCoord(p.x,.6),z:worldCoord(p.z,.6),ox:at.x,oz:at.z,type,n:1,rarity,color,region,age:0,pull:0}
    s.drops.push(drop)
@@ -72619,22 +72823,23 @@ const campaign=(()=>{
   if(e.member){e.member.hp=0;e.member.active=false}
   if(e.camp)e.camp.cleared=true
   exp(e.rank==='boss'?10:e.rank==='elite'?7:e.role===9?3:e.k==='o'||e.k==='b'?2:1)
-  if(s.infinite&&e.rank){
-   scatter(e,'magic',e.rank==='boss'?5:2);scatter(e,'logic',2)
-   if(e.rank==='boss'){s.elites++;notice('击破 · '+e.name,'下一波仍在逼近',1.6)}
-  }else if(e.rank){
-   scatter(e,'seal');scatter(e,'magic',3);scatter(e,'logic',2)
-   if(e.rank==='elite'){
+  if(e.rank){
+   if(!s.infinite)scatter(e,'seal')
+   if(e.rank==='boss'){scatter(e,'magic');scatter(e,'logic')}
+   else scatter(e,lootRandom()<.5?'magic':'logic')
+   if(s.infinite){
+    if(e.rank==='boss'){s.elites++;notice('击破 · '+e.name,'下一波仍在逼近',1.6)}
+   }else if(e.rank==='elite'){
     s.elites++
     notice('精英倒下　'+s.elites+' / 2','靠近金色封印，收取仪式材料',2.2)
-    if(s.elites===2)s.summonAt=time+1.1
+    s.nextLeadAt=time+1.1
    }else{
     s.bossDown=true;s.bossActive=false
     notice('异界法师已清除','拾取金色封印　·　可在暂停菜单选择自由探索',3.8)
    }
   }else{
-   if(generator()<(s.ritual?.035:.145)||stats.kills===1)scatter(e,'magic')
-   if(generator()<(s.ritual?.024:.08)||stats.kills===3)scatter(e,'logic')
+   const type=earthDrop.field(stats.kills,s.ritual,lootRandom())
+   if(type)scatter(e,type)
   }
   const alert=Math.max(thresholds.filter(n=>stats.kills>=n).length-1,s.infinite?2:s.bossDown?4:s.elites*1)
   if(alert>s.alert){
@@ -72673,8 +72878,14 @@ const campaign=(()=>{
  }
  const ready=()=>!s.infinite&&s.bossDown&&s.seals>=3
  function reinforce(){
-  const n=s.ritual?11:3+s.alert*2,cap=s.ritual?115:54+10*s.alert
+  const n=s.ritual?9:3+s.alert,cap=s.ritual?105:54+10*s.alert
   if(foes.length>=cap)return
+  if(!s.ritual){
+   let close=0
+   for(const e of foes)if(e.hp>0&&e.engaged&&dist(e,player)<28){
+    if(e.rank||++close>=20)return
+   }
+  }
   let a=range(0,tau)
   for(let j=0;j<11;j++){
    const p=polar(player,a,s.ritual?range(16,23):range(29,36))
@@ -72682,12 +72893,38 @@ const campaign=(()=>{
    a+=2.4
   }
  }
- function summon(){
-  const e=spawnUnit(s.lair,'k','boss')
-  if(!e)return
-  s.bossActive=true;s.summonAt=null
-  wave(e,0xff6544,5,.55,true);group(s.lair,5)
-  notice('异界法师 · '+earthFoes.info(s.theme).k,'红色骷髅已标在地图上　·　消灭他并夺取封印',3)
+ function hunt(dt,fighting){
+  if(s.bossActive||s.bossDown||s.travel)return
+  // Standing still outside combat, pausing and editing all stop the clock.
+  if(fighting||hypot(player.x-s.prevX,player.z-s.prevZ)>.001)s.activeTime+=dt
+  s.prevX=player.x;s.prevZ=player.z
+  // Rapid mass kills still help, without revealing all three bosses in one rush.
+  const clues=.82*stats.kills+4*s.opened+1.1*Math.max(0,s.explored-1)
+  s.hunt=.8*s.activeTime+clues/(1+clues/(.62*s.activeTime+32))
+  const i=s.elites,site=i===2?s.lair:s.camps[i]
+  if(!site||site.id||s.hunt<leads[i]||time<(s.nextLeadAt||0))return
+  // May already be standing in the camp when its commander arrives.
+  const spot=dist(site,player)<6?polar(site,angle(player,site),6):site
+  const e=i===2?spawnUnit(spot,'k','boss'):spawnUnit(spot,'b','elite')
+  if(!e){s.nextLeadAt=time+.65;return}
+  site.id=e.id
+  if(i===2){
+   s.bossActive=true
+   wave(e,0xff6544,5,.55,true);group(site,5)
+   notice('异界法师 · '+earthFoes.info(s.theme).k,'沿红色骷髅找到法师，夺取最后的封印',3)
+  }else{
+   e.camp=site;wave(e,0xffc86b,4,.55,true)
+   notice((i?'第二名':'第一名')+'精英现身','沿地图上的橙色菱形前往敌营',2.8)
+  }
+ }
+ function escort(e){
+  const boss=e.rank==='boss',step=e.escort||0,at=boss?[.7,.35][step]:[.5][step]
+  if(at===undefined||e.hp>e.max*at||e.hp<=0||dist(e,player)>25)return
+  e.escort=step+1
+  const a=angle(player,e)+(step?-1:1)*.85
+  const p=worldPoint(polar(e,a,8),3)
+  wave(p,0xff8d52,3,.47,true)
+  group(p,boss?6+step:s.elites?6:4,true)
  }
  function startRitual(){
   if(mode!=='field'||s.demo||!ready()||s.ritual||dist(player,s.site)>5||player.hp<=0)return
@@ -72749,10 +72986,11 @@ const campaign=(()=>{
   if(!s||player.hp<=0||test&&s.lab)return
   if((refresh-=dt)<=0){refresh=.48;population()}
   if(!s.infinite){
-   if(!s.travel&&(s.combat>0||s.ritual)&&foes.some(f=>f.hp>0&&f.engaged&&dist(f,player)<28))s.fought+=dt
-   explore(dt)
+   const fighting=!s.travel&&(s.combat>0||s.ritual)&&foes.some(f=>f.hp>0&&f.engaged&&dist(f,player)<28)
+   if(fighting)s.fought+=dt
+   explore(dt);hunt(dt,fighting)
+   if(fighting)for(const e of foes)if(e.rank&&e.hp>0)escort(e)
   }
-  if(s.summonAt&&time>=s.summonAt)summon()
   loot(dt)
   if(!s.travel&&(s.alert>0||s.infinite||s.ritual))earthWeather.tick(dt)
   if(player.hurt>0)s.quiet=0;else s.quiet+=dt
@@ -72761,7 +72999,7 @@ const campaign=(()=>{
   if(s.infinite)endless(dt)
   else if((s.alert>=2||s.ritual)&&(s.spawnTime-=dt)<=0){
    reinforce()
-   s.spawnTime=s.ritual?1.7:[0,0,18,13,9,6.2][s.alert]
+   s.spawnTime=s.ritual?2:[0,0,23,20,18,16][s.alert]
   }
   if(s.ritual&&dist(player,s.site)<=6.5&&player.hp>0){
    s.progress=Math.min(1,s.progress+dt/24)
@@ -72779,7 +73017,7 @@ const campaign=(()=>{
   s.travel=!s.travel
   if(s.travel){
    earthWeather.reset(s.theme,s.seed);arrows.length=0;player.safe=2
-   for(const e of foes){e.rite=null;e.vx=e.vz=e.wind=e.attack=e.speed=0;e.engaged=false}
+   for(const e of foes){e.rite=e.order=e.path=e.windTarget=null;e.vx=e.vz=e.wind=e.attack=e.speed=0;e.engaged=false}
   }
  }
  function resumeBook(){
@@ -72799,8 +73037,11 @@ const campaign=(()=>{
   if(missing.length)return '拾取金色封印'
   if(!s.opened&&!stats.kills)return '击败巡逻兵　·　搜寻宝箱'
   if(!s.alert&&stats.kills<3)return '拾取碎片　·　改写法术'
-  if(s.elites<2)return '击败精英　'+s.elites+' / 2'
-  return s.bossActive?'清除 '+earthFoes.info(s.theme).k:'法师正在现身'
+  if(s.bossActive)return '清除 '+earthFoes.info(s.theme).k
+  const i=s.elites
+  if(s.camps[i]?.id)return '击败精英　'+i+' / 2'
+  const last=i?leads[i-1]:0,pct=Math.floor(100*clamp((s.hunt-last)/(leads[i]-last),0,1))
+  return (i===2?'追踪法师':i?'追踪第二名精英':'追踪首名精英')+'　'+pct+'%'
  }
  function hud(){
   if(!s)return
@@ -73762,7 +74003,7 @@ const voxelHUD=(()=>{
 // focus, drag-and-drop and text layout stay in the hands of the browser.
 ;(()=>{
  const T=THREE,host=document.getElementById('overlay')
- const widgets='button:not(#openProgress):not(#priceInfo):not(.vMenu):not(#mainInfo):not(.vGrip):not(.vGap),.gem,.logo,.coinRune'
+ const widgets='button:not(#openProgress):not(#priceInfo):not(.vMenu):not(.vCopy):not(#mainInfo):not(.vGrip):not(.vGap),.gem,.logo,.coinRune'
  const records=new WeakMap(),pending=new Set()
  let studio,frame=0,held=null,over=null,book=null,failed=false
  const palettes={
@@ -74139,7 +74380,7 @@ const verseReorder=(()=>{
  }
  function pressStart(e){
   if(!e.isPrimary||e.button!==0||e.shiftKey||pane||mode!=='book')return
-  if(e.target.closest('.vMenu,.vAdd,.vGap'))return
+  if(e.target.closest('.vMenu,.vCopy,.vAdd,.vGap'))return
   const row=e.target.closest('.verseLine:not(.alt)')
   if(!row)return
   const source=row.closest('.step'),tree=e.currentTarget
@@ -74213,7 +74454,7 @@ const verseReorder=(()=>{
   const tree=$('#parchment .writing')
   if(!tree||rowRefs.length<2||document.body.dataset.tutorial==='edit'||overlay.hasAttribute('data-lesson'))return
   const help=$('.vHelp')
-  if(help)help.textContent='拖动句首手柄排序，点彩色词替换，点羽毛笔加条件。'
+  if(help)help.textContent='拖动句首手柄排序，点双页复制，点羽毛笔加条件。'
   for(const line of tree.querySelectorAll('.verseLine:not(.alt)')){
    const i=+line.dataset.sentence
    const b=document.createElement('button')
@@ -75542,19 +75783,199 @@ function makeExtinction(spell,preview=false){
 }
 
 ;
+// The last screening. Render the actual tutorial avenue, but animate a
+// separate crowd: no spawns, battle timers or rewards advance during the film.
+const lastReel=(()=>{
+ const lines=[
+  [0,'主世界 · 清剿令','侦测到时间魔法。清除影院放映员。'],
+  [3.2,'阿遥 · 放映员','别动手！这座城已经在片尾死了三十七次。'],
+  [7.35,'见习法师 · 你','第三十八场，结局我来写。']
+ ]
+ const duration=10.8
+ const captions='<div class="reelTitle"><small>丧尸电影地球</small><strong>第三十八场</strong></div>'+
+  '<div class="reelCaption" aria-live="polite"><span id="reelSpeaker"></span><strong id="reelLine"></strong></div>'
+ const actors=Array.from({length:36},(_,i)=>({
+  k:['g','a','o','g','b'][i%5],hp:1,undead:i%5,phase:i*1.44,speed:.83,zFacing:2.49
+ }))
+ const sat=x=>clamp(x,0,1),ease=x=>(x=sat(x),x*x*(3-2*x))
+ function soundCues(start,end){
+  for(const [at,key,vol] of [[.25,'drop',.4],[2.93,'web',.26],[3.28,'select',.35],[6.92,'quake',.24],[7.39,'sonic',.6],[9.93,'chain',.39]]){
+   if(start<at&&end>=at)sound(key,vol)
+  }
+ }
+ function projectionist(t){
+  const skin=0xffbf89,ink=0x211626,hair=0x4d2630,shirt=0xb52e34,trim=0xffc25f,white=0xffe9ca
+  const x=18.82,z=10.78,y=.06+.025*sin(t*5)
+  const box=(u,v,w,a,b,d,c,rz=0)=>vox(x+u,y+v,z+w,a,b,d,c,0,0,rz,true)
+  for(const d of [-1,1]){
+   box(.19*d,.45,0,.32,.8,.37,0x30324e)
+   box(.21*d,.095,.068,.35,.21,.51,ink)
+   box(.21*d,.13,.33,.28,.07,.035,0xc99469)
+  }
+  box(0,1.11,0,.71,.84,.47,shirt)
+  box(0,1.26,.235,.255,.59,.036,white)
+  box(0,.81,.02,.77,.148,.515,ink)
+  box(0,.81,.29,.16,.12,.064,trim)
+  box(0,1.416,.27,.27,.117,.08,ink)
+  box(0,1.417,.32,.091,.09,.038,trim)
+  box(0,1.58,0,.27,.18,.34,skin)
+  // Cinema uniform, cap, glasses and the radio held up to her face.
+  box(0,1.989,-.14,.966,.88,.705,hair)
+  box(0,1.956,.098,.823,.756,.588,skin)
+  const blink=t>4.48&&t<4.61
+  for(const d of [-1,1]){
+   box(.41*d,1.87,.076,.153,.494,.43,hair)
+   box(.192*d,1.991,.414,.346,.249,.062,ink)
+   box(.192*d,1.991,.456,.264,.173,.043,0x526485)
+   box(.185*d,1.992,.481,.084,blink?.022:.135,.022,ink)
+   box(.236*d,2.037,.493,.067,.046,.019,0xb6e6f4)
+   box(.19*d,2.157,.396,.23,.054,.064,hair,.18*d)
+   box(.273*d,1.821,.404,.142,.058,.032,0xd87d59)
+  }
+  box(0,1.998,.427,.162,.053,.076,ink)
+  box(0,1.743,.412,.15,.042+.062*sin(t*14)**2,.02,0x702731)
+  box(0,2.343,.032,1.01,.216,.837,shirt)
+  box(0,2.464,.02,.823,.082,.757,0xeb493b)
+  box(0,2.235,.267,1.029,.08,.612,ink)
+  box(0,2.321,.456,.164,.124,.055,trim,.785)
+  const b=.054*sin(t*4)
+  box(-.457,1.266,.07,.26,.464,.32,shirt,-.24)
+  box(-.487,1.304+b,.31,.24,.373,.27,0x842832,-.34)
+  box(-.37,1.509+b,.505,.185,.37,.17,ink,-.12)
+  box(-.43,1.825+b,.478,.037,.353,.04,ink)
+  box(-.363,1.421+b,.56,.22,.184,.178,skin)
+  vox(x-.372,y+1.61+b,z+.597,.105,.042,.021,0x71ffff)
+  box(.428,1.191,.05,.247,.586,.307,shirt,.08)
+  box(.44,.94,.225,.22,.227,.237,skin)
+  // Two stepped flanges around a spool, with five punched holes.
+  for(let j=-4;j<=4;j++){
+   const w=(9-Math.max(0,Math.abs(j)-1)*1.47)*.080
+   box(.424,.877+.08*j,.462,w,.081,.239,j%2?0xb9853f:0xd09a56)
+  }
+  for(let j=0;j<5;j++){
+   const a=j*tau/5+.21
+   box(.424+.202*sin(a),.877+.202*cos(a),.59,.111,.114,.039,ink,a)
+  }
+  box(.424,.877,.602,.102,.102,.06,white,.78)
+  voxelLight(x-1.6,2.51,z+1.64,0xffd498,5.1,5)
+  voxelLight(x+.6,2.13,z-.96,0xff4058,6,4)
+ }
+ function props(t){
+  if(t<7.35){projectionist(t);return}
+  const f=sat((t-7.35)/3.45),pulse=sin(pi*f)**.66
+  for(let i=0;i<48;i++){
+   const a=i*tau/48+t*.24,dx=sin(a),dz=cos(a),r=1.76+.52*f
+   vox(r*dx,.1,18+r*dz,.18,.041*pulse,.066*pulse,i%3?0xffc45e:0xfffaad,0,a)
+   if(i%3===0){
+    const y=.13+((t*.68+i*.723)%1)*2.62,s=.081*pulse
+    vox(dx*1.68,y,18+dz*1.68,s,s*1.55,s,0xffdf79,t,a,.67)
+   }
+  }
+  voxelLight(-1.33,2.79,19.76,0xffac3f,9*pulse,5)
+ }
+ function draw(clock,reduced){
+  const index=clock<3.2?0:clock<7.35?1:2
+  const [start,speaker,line]=lines[index],end=lines[index+1]?.[0]||duration
+  const t=now=reduced?(start+end)*.5:clock,p=(t-start)/(end-start)
+  const portrait=Math.max(0,1-aspect)
+  const title=$('#reelSpeaker')
+  if(title.textContent!==speaker){
+   title.textContent=speaker;$('#reelLine').textContent=line
+   overlay.dataset.cut=index
+  }
+  $('.reelCaption').style.opacity=reduced?1:Math.min(1,p*10,(1-p)*12)
+  $('#veil').style.opacity=reduced?0:Math.max(1-ease(p*10),.88*ease((p-.94)/.06))
+  const third=index===2
+  puppet.root.visible=foot.visible=third
+  if(index===0){
+   cam.position.set(7.5+p*5.4-portrait*5,9.75-p*3.15+portrait*11,28.3-p*5.75+portrait*13)
+   cam.lookAt(17.75+p,2.4,10.42)
+  }else if(index===1){
+   cam.position.set(16.55+1.58*p,2.36-.36*p,16.38-p*.93+portrait*1.56)
+   cam.lookAt(18.83,1.49+.14*p,10.82)
+  }else{
+   const up=reduced?0:ease((p-.56)/.44)
+   cam.position.set(lerp(4.3-4.74*p,0,up),lerp(1.37+2.8*p,pitch*viewRange,up),
+    lerp(26.15+1.15*p+portrait*7.4,13.65+lift*viewRange,up))
+   cam.lookAt(0,lerp(1.36,0,up),lerp(18,13.65,up))
+   puppet.root.position.set(0,0,18)
+   puppet.root.rotation.y=.34+pi*ease((p-.28)/.53)
+   puppet.pose(t,0,false,.88*sin(pi*p),0,false)
+  }
+  if(third)army.draw(foes,t,player)
+  else{
+   for(const [i,e] of actors.entries()){
+    const row=Math.floor(i/9)
+    e.x=6.53+(i%9)*1.68+sin(i*2)*.41+t*.64
+    e.z=15.1+row*1.94+cos(i*3.3)*.47-t*.65
+    e.zFacing=Math.atan2(18.8-e.x,10.7-e.z)
+   }
+   army.draw(index===0?actors:[],t,player)
+  }
+  drawVoxelFx()
+  scene.fog.near=third?20+viewRange*ease((p-.56)/.44):6
+  scene.fog.far=scene.fog.near+(index===1?10:36)
+  gl.render(scene,cam)
+ }
+ function clear(){
+  delete overlay.dataset.cut
+  now=0;puppet.root.visible=foot.visible=true
+ }
+ // Finish on the framing of the first page in the sanctum.
+ const dawnTime=4.35
+ let shot=null
+ function beginDawn(){
+  const tome=makeVoxelTome(),hemi=scene.children.find(o=>o.isHemisphereLight)
+  scene.add(tome.root)
+  shot={tome,hemi,eye:cam.clone(),start:cam.position.clone(),cx:eyeX,cz:eyeZ,
+   at:now,sky:hemi.color.clone(),key:sun.color.clone(),haze:scene.fog.color.clone(),
+   gold:new T.Color(0xffcf8b),mist:new T.Color(0xffd5ac),rise:new T.Color(0xffebc4)}
+  fx.length=particles.length=labels.length=0;drawBits();spellWake.reset();spellStage.reset()
+  return '<div class="reelTitle"><small>放映员的清剿令已撤销</small><strong>丧尸暴君已击败</strong></div>'+
+   '<div class="reelCaption"><span>阿遥 · 放映员</span><strong>片尾放完了……外面天亮了。</strong>'+
+   '<small>击倒 '+stats.kills+' 只　·　「如果」'+stats.yes+' 次　·　「否则」'+stats.no+' 次</small></div>'
+ }
+ function drawDawn(clock,still){
+  const {tome,hemi,eye,start,cx,cz,at,sky,key,haze,gold,mist,rise}=shot
+  const t=still?2.57:clock,u=ease((t-.08)/4.2),mix=1-(1-u)**3,light=ease(t/2.71)
+  const {x,z}=player
+  now=at+t
+  repaintModels()
+  puppet.root.rotation.y=player.yaw+Math.atan2(sin(.06-player.yaw),cos(.06-player.yaw))*ease(t/1.43)
+  puppet.pose(t,0,false,.64*sin(pi*u),0,false)
+  tome.root.position.set(x+.17,lerp(.12,1.6,ease(t/2.15)),z+1.91)
+  tome.root.scale.setScalar(.414*ease(t/1.35))
+  tome.root.rotation.set(.2,-.47,.08);tome.tick(t-dawnTime,0)
+  eye.position.set(lerp(start.x,x+1.23,mix),lerp(start.y,3.9,mix),lerp(start.z,z+3.43,mix))
+  eye.aspect=aspect;eye.fov=lerp(cam.fov,aspect<.94?63:41,mix);eye.updateProjectionMatrix()
+  eye.lookAt(lerp(cx,x+.14,mix),1.74*mix,lerp(cz,z+1.84,mix))
+  sun.color.copy(key).lerp(gold,light);sun.intensity=1.84+light*1.04
+  hemi.color.copy(sky).lerp(rise,light);hemi.intensity=1.63+.42*light
+  drawVoxelFx()
+  scene.fog.color.copy(haze).lerp(mist,light);scene.background.copy(scene.fog.color)
+  scene.fog.near=lerp(viewRange+2,3.1,mix);scene.fog.far=scene.fog.near+lerp(30,15,mix)
+  gl.render(scene,eye)
+  $('.reelCaption').style.opacity=$('.reelTitle').style.opacity=ease(t/.35)*(1-ease((t-3.49)/.56))
+  $('#veil').style.opacity=.89*ease((t-3.93)/.42)
+ }
+ function endDawn(){shot.tome.dispose();shot=null}
+ return {draw,clear,props,soundCues,captions,duration,beginDawn,drawDawn,endDawn,dawnTime}
+})()
+
+;
 // Cutscenes borrow the game renderer. Only mode "field" advances the simulation.
 const cinema=(()=>{
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const save='sigil.cinema.v1'
- let prefs={seen:false,always:false,travel:true}
+ let prefs={afterBoss:true,travel:true}
  try{
   const raw=JSON.parse(localStorage.getItem(save))
   for(const k in prefs)if(typeof raw?.[k]==='boolean')prefs[k]=raw[k]
  }catch{}
  const persist=()=>{try{localStorage.setItem(save,JSON.stringify(prefs))}catch{}}
- let stage3=null,keys3=null,flight=null,initialMemory=null,target=0,clock=0,last=0,frame=0,page='',force=false,px=0,py=0,x=0,y=0
+ let stage3=null,keys3=null,flight=null,initialMemory=null,target=0,clock=0,last=0,frame=0,page='',force=false,fromDawn=false,px=0,py=0,x=0,y=0
  const introTime=8.4,flightTime=3.2,fallTime=.95
- const active=()=>['intro','menu','voyage','arrival'].includes(mode)
+ const active=()=>['intro','menu','voyage','arrival','screening','dawn'].includes(mode)
  const sat=v=>clamp(v,0,1),smooth=v=>(v=sat(v),v*v*(3-2*v))
  function dispose(){
   cancelAnimationFrame(frame)
@@ -75583,6 +76004,13 @@ const cinema=(()=>{
   if(mode==='intro'){
    for(const [cue,name,power] of [[.48,'web',.32],[1.77,'select',.52],[2.62,'drop',.55],[3.55,'sonic',.62],[4.74,'chain',.5],[5.6,'quake',.31],[7.78,'chain',.55]])if(old<cue&&clock>=cue)sound(name,power)
    if(clock>=introTime){endIntro();return}
+  }else if(mode==='screening'){
+   if(clock>=lastReel.duration){finishScreening();return}
+   lastReel.soundCues(old,clock)
+  }else if(mode==='dawn'){
+   if(old<.52&&clock>=.52)sound('web',.38)
+   if(old<3.62&&clock>=3.62)sound('chain',.49)
+   if(clock>=lastReel.dawnTime){finishDawn();return}
   }else if(mode==='voyage'){
    if(old<.3&&clock>=.3)sound('web',.4)
    if(old<2.63&&clock>=2.63)sound('sonic',.48)
@@ -75609,9 +76037,14 @@ const cinema=(()=>{
      const a=i===scene?smooth(frac*6)*smooth((1-frac)*6):0
      line.style.opacity=a;line.style.transform='translateY('+((1-a)*9)+'px)'
     }
-    $('#veil').style.opacity=Math.max(.75*(1-smooth(t/.37)),.39*Math.exp(-(((t-2.65)/.091)**2)),.32*Math.exp(-(((t-5.65)/.14)**2)))
+    $('#veil').style.opacity=Math.max(fromDawn?.89*(1-smooth(t/.54)):.75*(1-smooth(t/.37)),.39*Math.exp(-(((t-2.65)/.091)**2)),.32*Math.exp(-(((t-5.65)/.14)**2)))
     progress(clock/introTime)
    }
+  }else if(mode==='screening'){
+   lastReel.draw(clock,reduced.matches)
+   progress(clock/lastReel.duration)
+  }else if(mode==='dawn'){
+   lastReel.drawDawn(clock,reduced.matches);progress(clock/lastReel.dawnTime)
   }else if(mode==='voyage'){
    const t=clock/flightTime
    flight.draw(t,aspect)
@@ -75660,12 +76093,72 @@ const cinema=(()=>{
     ['Nine Earths','穿越九个地球，清除异界法师。'],
     ['The Choice','他们的世界能否幸存，由你决定。']
    ].map(([en,cn])=>'<div class="proLine"><small lang="en">'+en+'</small><strong>'+cn+'</strong></div>').join('')+'</section>'
+  if(fromDawn)$('#veil').style.background='#fff0c9'
   $('#skipCine').onclick=endIntro;bindSound();begin()
  }
  function endIntro(){
   if(mode!=='intro')return
-  prefs.seen=true;persist();force=false
+  fromDawn=force=false
   menu()
+ }
+ function screening(){
+  host('screening');keys3=makeTitleKeys()
+  overlay.innerHTML=skip+soundButton+lastReel.captions
+  $('#skipCine').onclick=finishScreening
+  bindSound();begin()
+ }
+ function finishScreening(){
+  if(mode!=='screening')return
+  dispose();lastReel.clear();shiftMode('field');demo.firstTake()
+ }
+ function dawn(){
+  host('dawn');keys3=makeTitleKeys()
+  overlay.innerHTML=skip+soundButton+lastReel.beginDawn()
+  $('#skipCine').onclick=finishDawn
+  bindSound();begin()
+ }
+ function finishDawn(){
+  if(mode!=='dawn')return
+  dispose();lastReel.endDawn();demo.exit()
+ }
+ function summon(){
+  if(prefs.afterBoss&&!reduced.matches){fromDawn=true;intro()}
+  else menu()
+ }
+ function cancelErase(){
+  menu('options')
+  $('#eraseSave').focus({preventScroll:true})
+ }
+ function bindErase(){
+  const cancel=$('#cancelErase'),confirm=$('#confirmErase'),status=$('#eraseStatus')
+  cancel.onclick=cancelErase
+  cancel.focus({preventScroll:true})
+  // Give a double tap on the settings entry time to finish on the new layout.
+  setTimeout(()=>{if(confirm.isConnected)confirm.disabled=false},420)
+  confirm.onclick=()=>{
+   if(mode!=='menu'||page!=='erase'||!confirm.isConnected||confirm.disabled)return
+   const before=[]
+   try{
+    // Archive includes pending chests, memories, worlds and the infinite record.
+    // Keep the preference keys and all other games on this origin intact.
+    for(const key of ['sigil.zombie.lesson.v1','sigil.earth.archive.v1']){
+     const raw=localStorage.getItem(key)
+     if(raw!==null)before.push([key,raw])
+    }
+    for(const [key] of before)localStorage.removeItem(key)
+    if(before.some(([key])=>localStorage.getItem(key)!==null))throw Error('Storage unavailable')
+   }catch{
+    for(const [key,raw] of before){
+     try{if(localStorage.getItem(key)===null)localStorage.setItem(key,raw)}catch{}
+    }
+    status.textContent='删档未完成，请检查浏览器的本地存储权限。'
+    cancel.focus({preventScroll:true});redraw();return
+   }
+   cancel.disabled=confirm.disabled=true
+   status.textContent='存档已删除，正在返回主菜单…'
+   // Recreate both the campaign and tutorial closures from the empty save.
+   location.reload()
+  }
  }
  function menu(which='title'){
   host('menu');atlas.skin(10);prepare()
@@ -75680,15 +76173,24 @@ const cinema=(()=>{
     '<h3>初始记忆 · 投放前任选一段</h3><p>'+(slots.length?slots.map(m=>esc(m.name)).join('　·　'):'完成灭世仪式，开启三个记忆宝箱。')+'</p>'+
     '<h3>无限地球</h3><p>'+(!earthMosaic.unlocked(data.worlds)?'九个地球各完成一次灭世结算后解锁。':best.wave?'生存 '+formatRunTime(best.time)+'　击杀 '+best.kills+'　最高第 '+best.wave+' 波':'已解锁，可在星图中发起挑战。')+'</p><button id="lastVision">预览灭世演出</button>'+back+'</div>'
   }else if(page==='options'){
-   const settings=[['sound','游戏声音',!muted],['music','背景音乐',earthMusic.enabled],['repeat','每次播放序章',prefs.always],['travel','穿越动画',prefs.travel]]
+   const settings=[['sound','游戏声音',!muted],['music','背景音乐',earthMusic.enabled],['repeat','暴君战后播放序章',prefs.afterBoss],['travel','穿越动画',prefs.travel]]
    content='<div class="menuSub"><small lang="en">Settings</small><h2>游戏设置</h2>'+
     settings.map(([action,title,on])=>'<button data-pref="'+action+'" aria-pressed="'+on+'"><span>'+title+'</span><b>'+(on?'开':'关')+'</b></button>').join('')+
-    '<p>'+(reduced.matches?'已跟随系统减少动效，序章可手动重播。':'空格或 Esc 可跳过动画，M 切换声音。')+'</p>'+back+'</div>'
+    '<p>'+(reduced.matches?'已跟随系统减少动效，序章可手动重播。':'空格或 Esc 可跳过动画，M 切换声音。')+'</p>'+
+    '<button id="eraseSave" aria-haspopup="dialog">删除存档</button>'+back+'</div>'
+  }else if(page==='erase'){
+   content='<section class="menuSub" role="alertdialog" aria-modal="true" aria-labelledby="eraseHeading" aria-describedby="eraseScope eraseWarning">'+
+    '<small lang="en">Starbreaker</small><h2 id="eraseHeading">删除存档？</h2>'+
+    '<div class="menuStat"><span>九界通关　'+data.worlds.length+' / 9</span><span>继承记忆　'+slots.length+' 段</span></div>'+
+    '<p id="eraseScope">将永久删除本游戏在当前浏览器中的远征记录、无限地球最高成绩、继承记忆、待领结算和教学进度。<br>保留声音、音乐和动画设置。</p>'+
+    '<strong id="eraseWarning">删除后无法恢复</strong>'+
+    '<div class="eraseActions"><button id="cancelErase" class="primary">取消</button><button id="confirmErase" disabled>确认删除</button></div>'+
+    '<p role="status" id="eraseStatus"></p></section>'
   }else{
    content='<div class="proTitle"><div class="proLatin" lang="en">Starbreaker</div><h1>碎星法师</h1><div class="proRule"><i></i>九界远征<i></i></div></div>'+
     '<div class="proActions">'+demo.menuButtons()+'<button id="openLedger">远征记录</button><button id="openOptions">游戏设置</button><button id="replayIntro">重温序章</button></div>'
   }
-  overlay.innerHTML='<div id="titlePanel" class="'+page+'">'+content+'</div>'+(page!=='options'?soundButton:'')
+  overlay.innerHTML='<div id="titlePanel" class="'+page+'">'+content+'</div>'+(page!=='options'&&page!=='erase'?soundButton:'')
   bindSound()
   if(page==='title'){
    $('#startJourney').onclick=()=>{if(mode!=='menu')return;dispose();campaign.home()}
@@ -75696,14 +76198,16 @@ const cinema=(()=>{
    $('#openLedger').onclick=()=>menu('ledger')
    $('#openOptions').onclick=()=>menu('options')
    $('#replayIntro').onclick=()=>{intro(true)}
-  }else{
+  }else if(page==='erase')bindErase()
+  else{
    $('#backTitle').onclick=()=>menu()
+   if(page==='options')$('#eraseSave').onclick=()=>menu('erase')
    if($('#lastVision'))$('#lastVision').onclick=()=>{dispose();stageFinale(data.worlds.at(-1)||1,true)}
    for(const el of $$('[data-pref]'))el.onclick=()=>{
     const action=el.dataset.pref
     if(action==='sound')toggleMute()
     if(action==='music')earthMusic.toggle()
-    if(action==='repeat')prefs.always=!prefs.always
+    if(action==='repeat')prefs.afterBoss=!prefs.afterBoss
     if(action==='travel')prefs.travel=!prefs.travel
     el.ariaPressed=String(el.ariaPressed!=='true');el.lastElementChild.textContent=el.ariaPressed==='true'?'开':'关'
     persist();redraw()
@@ -75713,8 +76217,7 @@ const cinema=(()=>{
  }
  function boot(){
   if(test||campaign.archive.pending){campaign.home();return}
-  if(reduced.matches||(prefs.seen&&!prefs.always))menu()
-  else intro()
+  menu()
  }
  function back(){
   if(mode!=='atlas'||starMotion.busy)return
@@ -75759,6 +76262,17 @@ const cinema=(()=>{
   if(mode==='atlas'&&k==='Escape'){e.preventDefault();keyAudio.play("close");back();return true}
   if(!active())return false
   if(e.altKey||e.metaKey||e.ctrlKey||e.repeat)return true
+  if(mode==='menu'&&page==='erase'){
+   if(k==='Escape'){
+    e.preventDefault();keyAudio.play('back');cancelErase()
+   }else if(['Tab','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(k)){
+    e.preventDefault()
+    const confirm=$('#confirmErase'),button=!confirm.disabled&&document.activeElement!==confirm?confirm:$('#cancelErase')
+    button.focus({preventScroll:true})
+    redraw()
+   }
+   return true
+  }
   if(k==='KeyM'){toggleMute();soundState();if(page==='options'&&mode==='menu')menu('options');return true}
   if(k==='Tab')return true
   const onButton=e.target.closest?.('button')
@@ -75767,6 +76281,8 @@ const cinema=(()=>{
    e.preventDefault();activate()
    if(mode!=='menu'||k==='Escape'&&page!=='title')keyAudio.play('back')
    if(mode==='intro')endIntro()
+   else if(mode==='screening')finishScreening()
+   else if(mode==='dawn')finishDawn()
    else if(mode==='voyage'||mode==='arrival')skipTravel()
    else if(page!=='title'){if(k==='Escape')menu()}
    else if(k!=='Escape')$('.proActions .primary').click()
@@ -75793,7 +76309,7 @@ const cinema=(()=>{
  })
  overlay.addEventListener('pointerover',e=>{if(active()&&e.target.closest?.('button'))redraw()})
  overlay.addEventListener('pointerout',redraw)
- return {key,boot,back,travel,active,renderScene,title:()=>menu(),ledger:()=>menu('ledger')}
+ return {key,boot,back,travel,screening,dawn,summon,active,renderScene,title:()=>menu(),ledger:()=>menu('ledger')}
 })()
 
 ;
@@ -76146,8 +76662,8 @@ const demo=(()=>{
    prove:['第二幕　·　验证你的判断',touch?'再点火球，观察它的选择':'左键再发一颗火球','击倒就分裂追踪，否则释放连锁闪电'],
    ready:['第三幕　·　全书解锁','自由搭配，试出你的法术','刚才的火球　分裂 '+stats.yes+' 次　闪电 '+stats.no+' 次'],
    horde:['第三幕　·　尸潮来袭','击倒丧尸，引出暴君',tab+' 随时改写法术'],
-   boss:['丧尸电影地球之王','丧尸暴君',''],
-   win:['终幕　·　黎明','丧尸暴君已倒下','']
+   boss:['施法者确认　·　丧尸电影地球之王','丧尸暴君',''],
+   win:['终幕　·　黎明','丧尸暴君已倒下','时间恢复流动']
   }
   const data=steps[phase]
   card.hidden=!data
@@ -76156,7 +76672,7 @@ const demo=(()=>{
   card.innerHTML='<small>'+data[0]+'</small><strong>'+data[1]+(phase==='horde'||phase==='boss'?'<span id="lessonCount"></span>':'')+'</strong>'+
    (data[2]?'<div>'+data[2]+'</div>':'')+
    (phase==='boss'||phase==='horde'?'<div class="lessonBar"><i></i></div>':'')+
-   (phase==='ready'?'<div class="lessonPlay"><button id="tryBook">自由改写</button><button id="unleash">迎战尸潮</button></div>':'')
+   (phase==='ready'?'<div id="reelSpell">魔法书解读出暴君的咒语<br><b>「如果我还活着，就重放这一夜。」</b></div><div class="lessonPlay"><button id="tryBook">自由改写</button><button id="unleash">迎战尸潮</button></div>':'')
   if(phase==='ready'){
    $('#tryBook').onclick=inventory
    $('#unleash').onclick=unleash
@@ -76205,6 +76721,7 @@ const demo=(()=>{
  function start(){
   activate();prevScale=fieldScale;fieldScale=1;lens()
   campaign.deploy(1,0xdead11,true)
+  cinema.screening()
  }
  function setup(s){
   Object.assign(s,{camps:[],chests:[],drops:[],site:null,regen:18})
@@ -76212,7 +76729,12 @@ const demo=(()=>{
   demoStreet.start();zombies.reset();center()
   original=$('#openBook').getAttribute('aria-label')
   $('#openBook').setAttribute('aria-label','打开魔法书');$('#learned').style.color=''
-  stageAt('fire');practice();sound('start')
+  stageAt('screening');practice()
+ }
+ function firstTake(){
+  if(phase!=='screening')return
+  center();stageAt('fire')
+  wave(player,0xffde75,3.6,.56,true);sound('start');render()
  }
  function cast(slot){
   if(phase==='fire'&&slot===0||phase==='prove'&&slot===0||phase==='ice'&&slot===2||phase==='dash'&&slot===1){
@@ -76303,7 +76825,7 @@ const demo=(()=>{
     }
     next=age+(king?4.6:1.48)
    }
-  }else if(phase==='win'&&age>1.55)finish()
+  }else if(phase==='win'&&age>.85)finish()
   // Walking far away or using an unexpected slot must never exhaust targets.
   if((phase==='fire'||phase==='ice'||phase==='prove'&&!doneAt)&&!nearest(player,17))practice()
  }
@@ -76320,18 +76842,18 @@ const demo=(()=>{
   if($('#learned').textContent!==t)$('#learned').textContent=t
  }
  function exit(){
+  const won=phase==='win'
   demoBook.reset();zombies.reset();demoStreet.stop()
   phase='';boss=null;card.hidden=true;delete document.body.dataset.tutorial
   $('#openBook').setAttribute('aria-label',original)
   fieldScale=prevScale;lens();campaign.discardDemo()
-  ctx.clearRect(0,0,W,H);cinema.title()
+  ctx.clearRect(0,0,W,H)
+  if(won)cinema.summon();else cinema.title()
  }
  function finish(){
   mastered=true
   try{localStorage.setItem(stamp,'done')}catch{}
-  shiftMode('pause')
-  dialog('丧尸暴君已击败','<p>丧尸电影地球　·　新手演示完成</p><div class="manual">击倒 '+stats.kills+' 只　·　法术判断 '+stats.rules+' 次<br>触发「如果」'+stats.yes+' 次，「否则」'+stats.no+' 次。<br>正式远征从三枚基础水晶开始，收集碎片再创造法术。</div>','<button id="demoReturn" class="gold">返回主菜单</button>')
-  $('#demoReturn').onclick=exit
+  cinema.dawn()
  }
  function pause(){
   if(phase==='win')return
@@ -76343,15 +76865,12 @@ const demo=(()=>{
  }
  function key(e){
   if(mode==='book')return false
-  if(phase==='win'&&mode==='pause'&&['Escape','Enter','Space'].includes(e.code)){
-   e.preventDefault();if(!e.repeat)exit();return true
-  }
   if(phase==='ready'&&mode==='field'&&['Enter','KeyE'].includes(e.code)&&e.target.id!=='tryBook'){
    e.preventDefault();if(!e.repeat)unleash();return true
   }
   return false
  }
- return {start,menuButtons,setup,cast,tick,hud,key,down,recover,inventory,lessonDone,pause,
+ return {start,menuButtons,setup,firstTake,exit,cast,tick,hud,key,down,recover,inventory,lessonDone,pause,
   state:()=>({phase,total,quota,boss:boss?.id,age}),get phase(){return phase},get frozen(){return frozen()}}
 })()
 
@@ -76591,13 +77110,13 @@ function movement(){
  const r=Math.max(1,hypot(x,z));return {x:x/r,z:z/r}
 }
 function jump(){
- const p=player;if(mode!=='field'||p.hp<=0||p.y>p.ground+.02)return
+ const p=player;if(mode!=='field'||demo.phase==='win'||p.hp<=0||p.y>p.ground+.02)return
  running=true;p.vy=10.75;p.y+=.06;wave(p,0xffefaf,1.37,.24);sound('web',.44)
 }
 function activate(){if(!test){SFX.unlock();WarAudio.unlock()}}
 function toggleMute(){muted=!muted;SFX.mute(muted);WarAudio.mute(muted);activate();soundIcon();remember();earthMusic.adjust();if(muted)keyAudio.stop();else keyAudio.play('toggle')}
 function startSlot(i,id){
- if(mode!=='field')return
+ if(mode!=='field'||demo.phase==='win')return
  sight.select(i)
  holds.set(id,i)
  if(chanting&&i!==chanting.slot){
@@ -76694,7 +77213,7 @@ function tick(dt){
  if((readTime-=dt)<=0)$('#readout').hidden=true
  const p=player
  if(p.hp<=0){if(campaign.data?.demo)return demo.recover();deadTime+=dt;if(deadTime>.6)result(false);return}
- let v=movement()
+ let v=demo.phase==='win'?{x:0,z:0}:movement()
  p.speed=hypot(v.x,v.z)
  if(p.speed>.1)running=true
  if(!running)return
