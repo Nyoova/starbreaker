@@ -2138,37 +2138,68 @@ body[data-tutorial=boss] #hud #readout{display:none}
 .tome #priceInfo .overBudget,.tome #priceInfo .overBudget b{color:#a32d21}
 body:not([data-tutorial]) #hud #how.dim{opacity:0}
 body:not([data-tutorial]) #hud #openBook #learned{max-width:10em;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
-/* A short opening on the rainy street, before the tutorial clock starts. */
 body:is([data-mode=screening],[data-mode=dawn]) :is(#hud,#shade,#ink,#movie){display:none}
-#overlay.screening #veil{background:#080820}
-#overlay.dawn #veil{background:#fff0c9;z-index:2}
-.dawn .reelCaption span{color:#ffe4a9}
-.dawn .reelCaption small{display:block;margin-top:.62em;text-wrap:balance;font:600 clamp(12px,1.9vh,21px)/1.6 "Microsoft YaHei";letter-spacing:.06em;color:#ffcda6}
-:is(.screening,.dawn) .cinemaBars{background:linear-gradient(180deg,#070714 0 4%,#0507188c 4.1%,transparent 24% 57%,#040514d9 87%,#070714 95%)}
-.reelTitle,.reelCaption{position:absolute;pointer-events:none;text-shadow:0 2px 2px #050414,0 0 12px #150d1a}
-.reelTitle{top:8.2%;left:4.5%;padding-left:1.16em;border-left:3px solid #ffb76a}
-.reelTitle small{font:700 clamp(12px,1.65vh,19px) "Microsoft YaHei";color:#ffcda6;letter-spacing:.23em}
-.reelTitle strong{display:block;font:800 clamp(23px,4.35vh,56px) var(--heading);color:#fff2d7;letter-spacing:.12em}
-.reelCaption{left:14%;bottom:10%;width:72%;text-align:center}
-.reelCaption span{display:flex;align-items:center;justify-content:center;color:#ffa38f;letter-spacing:.17em;font:700 clamp(15px,2.23vh,26px) "Microsoft YaHei";gap:1em}
-.reelCaption span:before,.reelCaption span:after{content:"";width:clamp(27px,5vw,99px);height:1px;background:currentColor;opacity:.68}
-.reelCaption strong{display:block;text-wrap:balance;font:800 clamp(20px,min(2.16vw,3.64vh),43px)/1.53 "STZhongsong",SimSun,serif;letter-spacing:.06em;color:#fff5db;margin-top:.27em}
-.screening[data-cut="1"] #reelSpeaker{color:#9eefff}
-.screening[data-cut="2"] #reelSpeaker{color:#ffe189}
-#lessonCard #reelSpell{margin:.46em auto .18em;padding:.46em 0;border-top:1px solid #ffe4ba38;color:#edd2bd;font-weight:400}
-#lessonCard #reelSpell b{color:#ffdb86}
-@media(max-width:810px){
- .reelTitle{font-size:10px}
- .reelCaption{width:90%;left:5%;bottom:17%}
- .reelCaption strong{font-size:clamp(17px,4.85vw,22px)}
- .reelCaption span{font-size:14px}
+body:is([data-tutorial=altar],[data-tutorial=win]) #hud #readout{display:none}
+#lessonCard #igniteRitual{
+ margin:4px auto 3px;min-height:40px;min-width:12em;letter-spacing:.07em;
+ background:linear-gradient(#ffdf88,#f7a62e);border-color:#ffd266;color:#321524;
+ text-shadow:0 1px #ffe798;box-shadow:inset 0 2px #ffefb4,0 3px #994220,0 5px #160d20,0 4px 12px #ffa6346e
 }
-@media(max-height:500px) and (orientation:landscape){
- .reelTitle{top:7%}.reelTitle strong{font-size:19px}
- .reelCaption{width:74%;left:13%;bottom:12%}.reelCaption strong{font-size:16px}
+#lessonCard #igniteRitual:disabled{pointer-events:none;filter:grayscale(.58);opacity:.64;box-shadow:inset 0 2px #ffefb4,0 3px #764636}
+#lessonCard[data-scene=win] .lessonBar i{background:linear-gradient(90deg,#ff9936,#fff1a4 75%,#ecfffe);box-shadow:0 0 11px #ffa147}
+#lessonCard:is([data-scene=win],[data-scene=altar]) strong{font-variant-numeric:tabular-nums}
+@media(max-height:500px){
+ #lessonCard #igniteRitual{margin:0;min-height:32px}
+}
+
+#overlay:is(.screening,.dawn){--tomeLight:#9efff4;--mageLight:#ffdb89}
+:is(.screening,.dawn) #veil{background:#d6ffff;z-index:2}
+:is(.screening,.dawn) #entrySound{z-index:3}
+:is(.screening,.dawn) .cinemaBars{
+ background:linear-gradient(180deg,#070613 0 4.1%,#07071766 4.2%,transparent 23% 57%,#030416c9 88%,#050514 96%)
+}
+.reelPlace,.reelCaption{position:absolute;opacity:0;pointer-events:none;text-shadow:0 2px 4px #04021c,0 0 16px #050215c4}
+.reelPlace{left:5.2%;top:10%;border-left:2px solid #f9ba68;padding-left:1.24em}
+.reelPlace small{display:block;font:600 clamp(11px,1.65vh,22px) "Microsoft YaHei",sans-serif;color:#ffd58b;letter-spacing:.32em}
+.reelPlace strong{display:block;font:800 clamp(19px,3.5vh,47px)/1.6 var(--heading);letter-spacing:.1em;color:#fff2d7}
+.reelCaption{--speaker:var(--tomeLight);bottom:10%;width:72%;left:14%;text-align:center}
+.reelCaption[data-speaker=mage]{--speaker:var(--mageLight)}
+.reelCaption span{
+ display:flex;align-items:center;justify-content:center;gap:.86em;
+ font:700 clamp(15px,2.32vh,30px)/1.4 "Microsoft YaHei",sans-serif;color:var(--speaker);letter-spacing:.16em
+}
+.reelCaption span::before,.reelCaption span::after{
+ content:"";display:block;width:min(9vw,116px);height:7px;
+ background:linear-gradient(to left,currentColor,transparent) left center/calc(100% - 9px) 1px no-repeat,
+ radial-gradient(closest-side,currentColor 97%,transparent) right center/5px 5px no-repeat
+}
+.reelCaption span::after{transform:rotate(180deg)}
+.reelCaption strong{
+ display:block;text-wrap:balance;font:800 clamp(18px,min(2.28vw,3.85vh),52px)/1.5 "STZhongsong",SimSun,serif;
+ color:#fff5df;letter-spacing:.06em;margin-top:.26em
+}
+@media(max-aspect-ratio:1/1){
+ .reelCaption{width:92%;left:4%;bottom:16.4%}
+ .reelCaption strong{font-size:clamp(16px,4.8vw,28px);letter-spacing:.015em}
+ .reelPlace{top:11%;font-size:10px}
+}
+@media(max-height:500px){
+ .reelPlace{top:8%;font-size:10px}
+ .reelPlace strong{font-size:18px}
  .reelCaption span{font-size:12px}
- #lessonCard #reelSpell{padding:3px 0;margin:2px 0}
+ .reelCaption strong{font-size:16px}
+ .reelCaption{bottom:11.75%}
 }
+@media(prefers-reduced-motion:no-preference){
+ #overlay.homecoming::after{content:"";position:absolute;inset:0;background:#120f22;pointer-events:none;animation:libraryLight .72s ease-out both}
+ @keyframes libraryLight{from{opacity:1}to{opacity:0}}
+}
+.screening #hearStory{
+ position:absolute;top:6.6vh;right:calc(4vw + clamp(32px,4.8vh,54px) + 10px);z-index:3;
+ font-size:clamp(11px,1.65vh,17px);letter-spacing:.06em;padding:.45em .72em;
+ background:#181328cc;color:#ffedc8;border:1px solid #ffdb896b
+}
+@media(max-aspect-ratio:1/1){.screening #hearStory{top:5.6vh}}
 
 /* Guided fireball edit. Put the current instruction in the book binding
    and leave the caster, both branches and the real input targets visible. */
@@ -72604,7 +72635,7 @@ const demoStreet=(()=>{
  function draw(){
   if(!art)return
   const t=now
-  if(mode==='screening')lastReel.props(t)
+  if(mode==='screening')skyHorde.props(t)
   art.actor.set(player.x,player.z)
   scene.fog.near=viewRange+2;scene.fog.far=viewRange+32
   for(const b of art.beacons){
@@ -73370,7 +73401,7 @@ const campaign=(()=>{
  }
  function draw(){
   if(!s)return
-  if(s.demo){demoStreet.draw();zombies.draw();return}
+  if(s.demo){demoStreet.draw();zombies.draw();demo.draw();return}
   earthProps.draw(s);shardFx.draw();if(!s.travel){legions.draw();earthWeather.draw()}
  }
  function objectiveText(){
@@ -75932,7 +75963,7 @@ function makeRealmFlight(id){
 // The ground pass uses the live battlefield and the same glyph as the planet.
 function makeExtinction(spell,preview=false){
  const color=magicColor(spell),run=campaign.data,space=makeApocalypse(color,run.seed,run.theme)
- const keys=makeTitleKeys(),p=player,at=new T.Vector3(p.x,p.ground,p.z),tip=new T.Vector3()
+ const keys=run.demo?null:makeTitleKeys(),p=player,at=new T.Vector3(p.x,p.ground,p.z),tip=new T.Vector3()
  const smooth=(a,b,t)=>{let k=clamp((t-a)/(b-a),0,1);return k*k*(3-2*k)}
  const camera=new T.PerspectiveCamera(44,aspect,.07,960)
  const holder=new T.Group()
@@ -76062,16 +76093,18 @@ function makeExtinction(spell,preview=false){
   army.draw(survivors,now+t*.2,p)
  }
  const ui=$('#overlay')
- ui.hidden=false;ui.className='entryStage apocalypse'
- ui.innerHTML='<div class="cinemaBars"></div><section id="endTitle"><small lang="en"></small><strong></strong></section><div id="flare"></div><div class="cineTrack"><i id="cineTime"></i></div><button id="skipCine">跳过　»</button>'
- $('#skipCine').onclick=endExtinction
- const caption=$('#endTitle'),top=caption.firstElementChild,line=caption.lastElementChild
- const audio=test?null:new Audio('data:audio/mpeg;base64,'+finaleTrack)
+ if(!run.demo){
+  ui.hidden=false;ui.className='entryStage apocalypse'
+  ui.innerHTML='<div class="cinemaBars"></div><section id="endTitle"><small lang="en"></small><strong></strong></section><div id="flare"></div><div class="cineTrack"><i id="cineTime"></i></div><button id="skipCine">跳过　»</button>'
+  $('#skipCine').onclick=endExtinction
+ }
+ const caption=$('#endTitle'),top=caption?.firstElementChild,line=caption?.lastElementChild
+ const audio=test||!earthMusic.enabled?null:new Audio('data:audio/mpeg;base64,'+finaleTrack)
  let played=false
  const silence=()=>{if(document.hidden)audio?.pause()}
  document.addEventListener('visibilitychange',silence)
  function sync(t){
-  if(!audio)return
+  if(!audio||t>=14.5)return
   audio.muted=muted
   if(document.hidden){if(!audio.paused)audio.pause();return}
   if(!played||audio.paused&&!audio.ended||Math.abs(audio.currentTime-t)>.19){
@@ -76103,6 +76136,10 @@ function makeExtinction(spell,preview=false){
     gl.autoClear=false;gl.render(blendScene,ortho);gl.autoClear=true
    }
   }
+  const flash=.48*Math.exp(-Math.abs(t-1.87)*12)+.26*Math.exp(-((t-3.67)**2)/.054)
+  $('#flare').style.opacity=flash
+  // The tutorial keeps its own dialogue, film controls and timeline in orbit.
+  if(run.demo)return
   const end=t>10.9
   if(caption.dataset.end!==String(end)){
    caption.dataset.end=end
@@ -76111,201 +76148,748 @@ function makeExtinction(spell,preview=false){
   }
   caption.style.opacity=end?smooth(11.43,12.46,t)*(1-smooth(14,14.5,t)):smooth(.02,.38,t)*(1-smooth(1.39,1.96,t))
   $('#cineTime').style.transform='scaleX('+clamp(t/14.5,0,1)+')'
-  const flash=.48*Math.exp(-Math.abs(t-1.87)*12)+.26*Math.exp(-((t-3.67)**2)/.054)
-  $('#flare').style.opacity=flash
   keys.draw(t,false)
  }
  function dispose(){
   document.removeEventListener('visibilitychange',silence)
   if(audio){audio.pause();audio.removeAttribute('src');audio.load()}
-  ui.innerHTML='';ui.hidden=true;ui.className=''
+  if(!run.demo){ui.innerHTML='';ui.hidden=true;ui.className=''}
   scene.remove(holder);scene.fog=before.fog;scene.background=before.sky
   bits.visible=before.bits;foot.visible=before.foot
   holder.traverse(m=>{m.material?.dispose();if(m.isInstancedMesh)m.dispose()})
   quad.dispose();block.dispose();rt.dispose();plate.material.dispose()
-  keys.dispose();space.dispose()
+  keys?.dispose();space.dispose()
  }
  return {draw,dispose,preview}
 }
 
 ;
-// The last screening. Render the actual tutorial avenue, but animate a
-// separate crowd: no spawns, battle timers or rewards advance during the film.
-const lastReel=(()=>{
- const lines=[
-  [0,'主世界 · 清剿令','侦测到时间魔法。清除影院放映员。'],
-  [3.2,'阿遥 · 放映员','别动手！这座城已经在片尾死了三十七次。'],
-  [7.35,'见习法师 · 你','第三十八场，结局我来写。']
- ]
- const duration=10.8
- const captions='<div class="reelTitle"><small>丧尸电影地球</small><strong>第三十八场</strong></div>'+
-  '<div class="reelCaption" aria-live="polite"><span id="reelSpeaker"></span><strong id="reelLine"></strong></div>'
- const actors=Array.from({length:36},(_,i)=>({
-  k:['g','a','o','g','b'][i%5],hp:1,undead:i%5,phase:i*1.44,speed:.83,zFacing:2.49
- }))
- const sat=x=>clamp(x,0,1),ease=x=>(x=sat(x),x*x*(3-2*x))
- function soundCues(start,end){
-  for(const [at,key,vol] of [[.25,'drop',.4],[2.93,'web',.26],[3.28,'select',.35],[6.92,'quake',.24],[7.39,'sonic',.6],[9.93,'chain',.39]]){
-   if(start<at&&end>=at)sound(key,vol)
+// A reversible shot in the library. Everything except the cached wizard bones
+// belongs to this set. Neither camera nor light state is shared with the field.
+const libraryGate=(()=>{
+ let set
+ function make(){
+  const T=THREE,S=new T.Scene(),C=new T.PerspectiveCamera(44,1,.04,70)
+  const {sin,cos,PI,abs,max,min}=Math,tau=PI*2
+  const ease=t=>(t=max(0,min(1,t)),t*t*(3-2*t))
+  const cube=new T.BoxGeometry(),wood=new T.MeshLambertMaterial(),lit=new T.MeshBasicMaterial()
+  const pen=new T.Object3D(),ink=new T.Color()
+  let seed=634
+  const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+  const coffee=0x341625,oak=0x713329,honey=0xbd6d2d,gold=0xffb64d,pale=0xffe4a1
+  const blues=[0x452754,0x154269,0x284585,0x2e665e,0x1d737a,0x412580]
+  const spines=[...blues,0x95223d,0xb13537,0x855324,0xe58d38,0x663433,0x9a6242]
+  function batch(build,m=wood){
+   const cells=[]
+   build((...a)=>cells.push(a))
+   const mesh=new T.InstancedMesh(cube,m,cells.length)
+   cells.forEach(([x,y,z,w,h,d,c,rz=0,ry=0,rx=0],i)=>{
+    pen.position.set(x,y,z);pen.scale.set(w,h,d);pen.rotation.set(rx,ry,rz);pen.updateMatrix()
+    mesh.setMatrixAt(i,pen.matrix);mesh.setColorAt(i,ink.set(c))
+   })
+   S.add(mesh);return mesh
   }
+  // Hand-shaped additive light falloff for lanterns, embers and the staff.
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=128
+  const g=canvas.getContext('2d'),fade=g.createRadialGradient(64,64,0,64,64,64)
+  for(const [r,v] of [[0,1],[.13,.66],[.33,.33],[.6,.1],[1,0]])fade.addColorStop(r,'rgba(255,255,255,'+v+')')
+  g.fillStyle=fade;g.fillRect(0,0,128,128)
+  const bloom=new T.CanvasTexture(canvas)
+  function glow(x,y,z,s,color=0xff952e,k=.88){
+   const l=new T.Sprite(new T.SpriteMaterial({color,map:bloom,depthWrite:false,transparent:true,opacity:k,blending:T.AdditiveBlending}))
+   l.position.set(x,y,z);l.scale.set(s,s,1);S.add(l);return l
+  }
+  const light=(x,y,z,c,i,d)=>{
+   const a=new T.PointLight(c,i,d);a.position.set(x,y,z);S.add(a);return a
+  }
+  S.background=new T.Color(0x321931);S.fog=new T.FogExp2(0x39192e,.032)
+  const sun=new T.DirectionalLight(0xffd9a1,1.72);sun.position.set(-4,7,5)
+  S.add(sun,new T.HemisphereLight(0xffe0ba,0xb89ddb,1.33))
+  const rift=light(0,2,1,0x61dbff,40,9),page=light(0,0,0,0xffb134,4,4)
+  // Vertical stacks on the transept and long side galleries.
+  function stacks(x,z,n,rot){
+   const bank=batch(b=>{
+    b(0,6,-.43,n*3,12,.18,0x1f111e)
+    for(let j=0;j<14;j++){
+     const y=.32+j*.82
+     b(0,y,0,n*3,.105,.85,oak)
+     b(0,y+.015,.44,n*3,.037,.04,j%4===0?honey:0x9a4e33)
+     for(let k=0;k<n;k++){
+      let u=3*(k-n*.5)+.127
+      const end=u+2.766
+      while(u<end-.16){
+       const w=min(.092+.175*rnd(),end-u),h=.4+.3*rnd(),v=.21+.105*rnd(),c=spines[Math.floor(rnd()*spines.length)]
+       b(u+w/2,y+.061+h*.5,v-.245,w-.009,h,.49,c)
+       if(rnd()<.8)b(u+w/2,y+.061+h*.78,v+.005,w-.011,.032,.018,rnd()<.5?honey:pale)
+       if(rnd()<.34)b(u+w/2,y+.132,v+.005,w-.011,.041,.018,honey)
+       u+=w
+      }
+     }
+    }
+    for(let k=0;k<=n;k++){
+     const a=3*(k-n*.5)
+     b(a,6,.04,.23,12,1,coffee)
+     b(a,6,.555,.15,12,.032,oak)
+     b(a,6,.58,.035,12,.032,honey)
+     for(let j=0;j<4;j++){
+      b(a,.24+3.28*j,.17,.36,.34,1.01,oak)
+      b(a,.33+3.28*j,.18,.38,.05,1.05,gold)
+     }
+    }
+   })
+   bank.rotation.y=rot;bank.position.set(x,0,z)
+  }
+  for(const s of [-1,1]){
+   stacks(s*5.42,-.51,2,0)
+   stacks(s*8.03,6.95,5,-s*PI/2)
+   light(5.3*s,4,1.7,0xff932f,10,7);light(6.3*s,4,7.5,0xff9b33,16,9)
+  }
+  batch(b=>{
+   // Polished inlaid tile, carpet and gilded guide stars.
+   for(let i=-8;i<=8;i++)for(let j=0;j<21;j++){
+    b(i,-.09,j,.996,.16,.996,(i+j)%2===0?0x502738:0x603034)
+    if(abs(i)>1)b(i+.5,.001,j+.5,.128,.014,.128,honey,PI/4)
+   }
+   b(0,.014,9,3.9,.04,18,0x6e132e);b(0,.032,9,3.26,.01,18,0x972339)
+   for(const s of [-1,1]){
+    for(const d of [1.52,1.65,1.84])b(d*s,.041,9,d===1.65?.053:.021,.014,18,gold)
+    for(let j=0;j<36;j++)b(s*1.75,.05,j*.5+.17,.094,.012,.094,pale,0,PI/4)
+    // Deep piers and a brass-faced arch around the two hinged leaves.
+    b(s*2.44,5.7,-.36,.79,11.4,.7,coffee)
+    b(s*2.43,1.78,.28,.43,3.56,.85,oak)
+    for(let j=-1;j<=1;j++)b(s*2.43+j*.13,1.78,.712,.056,3.5,.08,j===0?gold:honey)
+    b(s*2.075,1.8,.427,.10,3.6,.23,gold)
+    for(const y of [.23,3.24]){
+     b(s*2.43,y,.36,.72,.42,.9,coffee)
+     for(const dy of [-.21,.14])b(s*2.43,y+dy,.36,.77,.09,.97,gold)
+    }
+    // Gallery stanchions and high vaulted beams.
+    for(let j=0;j<5;j++){
+     const z=.88+j*3
+     b(s*6.94,5,z,.38,10,.49,oak)
+     b(s*6.72,4,z,.11,8,.17,honey)
+     for(let k=0;k<11;k++)b(s*(6.91-.64*k),6.55+.46*k,z,.69,.74,.47,coffee)
+    }
+    for(const y of [3.53,6.8]){
+     b(s*6.46,y,7,2.59,.24,14.5,oak)
+     for(const h of [.06,1.08])b(s*5.14,y+h,7,.15,.105,14.5,gold)
+     for(let i=0;i<42;i++)b(s*5.14,y+.6,.34*i,.095,.93,.085,honey)
+    }
+    // Small piles of closed books break the perfect symmetry of the aisle.
+    for(let j=0;j<17;j++){
+     const u=s*(2.9+2.63*rnd()),z=.81+rnd()*12
+     for(let k=0;k<1+rnd()*5;k++){
+      const a=rnd()-.5,c=spines[Math.floor(rnd()*spines.length)]
+      b(u,.113+k*.22,z,.68,.16,.48,0xffd295,0,a)
+      for(const h of [.025,.199])b(u,h+k*.22,z,.731,.039,.511,c,0,a)
+     }
+    }
+   }
+   b(0,8,-.46,4.35,4.91,.69,coffee)
+   // A brass astrolabe above the lintel, visible in the tall framing.
+   for(let i=0;i<72;i++){
+    const a=i*tau/72,x=cos(a),y=sin(a)
+    b(1.53*x,8.12+1.53*y,-.04,i%6?.045:.196,.134,.1,i%6?honey:gold,a)
+    b(1.32*x,8.12+1.32*y,-.04,.028,.115,.1,honey,a)
+    if(i%9===0)b(.86*x,8.12+.86*y,.01,i%18?.45:.84,.12,.09,pale,a)
+   }
+   for(const [r,c,z] of [[.69,gold,.02],[.56,coffee,.055],[.32,0x69ddf9,.1]])b(0,8.12,z,r,r,.044,c,PI/4)
+   for(let i=0;i<36;i++){
+    const a=(i+.5)*PI/36,x=cos(a),y=sin(a)
+    for(const [r,h,c] of [[2.07,.096,gold],[2.354,.476,i%2?oak:coffee],[2.64,.066,honey]])
+     b(r*x,3.55+r*y,.24,h,.089*r,1,c,a)
+    if(i%3===1)b(2.38*x,3.55+2.38*y,.761,.171,.171,.056,gold,a+PI/4)
+   }
+   for(const [size,z,c] of [[.84,.77,honey],[.66,.83,gold],[.55,.88,coffee],[.37,.93,0x40a2be]])b(0,5.94,z,size,size,.091,c,PI/4)
+  })
+  // Floating votives above the stacks.
+  const flames=[]
+  batch(b=>{
+   for(const s of [-1,1]){
+    for(const [u,y,z] of [[2.98,2.76,1.23],[4.79,5.75,1.6],[4.89,2.05,4.36],[4.39,4.3,7.5],[4.85,2.94,10.66],[3.78,6.3,9]]){
+     const x=u*s
+     b(x,y+4.53,z,.029,8,.029,honey)
+     for(const v of [-1,1]){
+      b(x,y+.435*v,z,.55,.12,.55,honey)
+      b(x,y+.558*v,z,.313,.16,.313,gold)
+      for(const d of [-1,1])b(x+.204*v,y,z+d*.204,.057,.8,.057,oak)
+     }
+     flames.push([x,y,z])
+     glow(x,y,z+.27,3.8,0xff841d,.85)
+    }
+   }
+  })
+  batch(b=>{
+   for(const [x,y,z] of flames)b(x,y,z,.397,.756,.397,0xffec9f)
+   for(const s of [-1,1])for(let i=0;i<12;i++){
+    const x=1.35*s,z=1.5*i+.36
+    b(x,.051,z,.126,.012,.126,gold,0,PI/4)
+   }
+   b(0,5.94,1,.245,.245,.062,0xb7ffff,PI/4)
+  },lit)
+  const doors=[-1,1].map(s=>{
+   const door=batch(b=>{
+    const q=(x,...rest)=>b(s*(x-2),...rest)
+    for(let j=0;j<12;j++){
+     const x=(j+.5)/6,h=3.55+Math.sqrt(4-x*x)
+     q(x,h*.5,0,.168,h,.32,j%2?0x5e2631:0x522031)
+    }
+    for(const x of [.065,1.86])q(x,x<1?2.75:2,.122,.13,x<1?5.5:4,.24,honey)
+    for(const y of [.28,1.27,3.86]){
+     q(1,y,.17,2,.27,.113,coffee)
+     for(let j=0;j<6;j++)q(.16+j*.33,y,.244,.09,.09,.053,gold,PI/4)
+    }
+    for(let j=0;j<24;j++){
+     const a=(j+.5)*PI/24
+     q(1.25*sin(a),2.57+1.25*cos(a),.242,.154,.084,.081,gold,-s*a)
+     q(.98*sin(a),2.57+.98*cos(a),.255,.125,.037,.056,honey,-s*a)
+    }
+    for(const a of [-1,1])q(.357,2.57+.36*a,.262,.063,1.026,.11,gold,s*a*PI/4)
+    q(.275,2.57,.33,.239,.239,.142,pale,PI/4)
+   })
+   door.position.set(s*2,0,.12);return door
+  })
+  // A narrowing, turning corridor of stars is revealed behind the leaves.
+  const whirl=new T.ShaderMaterial({
+   uniforms:{clock:{value:0}},
+   vertexShader:'varying vec2 pos;void main(){pos=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+   fragmentShader:`
+    varying vec2 pos;uniform float clock;
+    void main(){
+     vec2 p=floor(pos*29.)/29.;p.y*=.74;
+     float r=max(.001,length(p)),a=atan(p.y,p.x);
+     float wave=sin(11.*r+3.*a+clock*3.+1.8*sin(4.*a+6.*r+clock));
+     float phase=sin(27.*r+4.*a+wave*1.4+clock*5.);
+     float v=.47+wave*.21+phase*.09+.19*sin(clock+4.*a-6.*r);
+     vec3 col=mix(vec3(.044,.014,.32),vec3(.011,.54,.95),v);
+     col+=vec3(.32,.79,.98)*(pow(max(0.,v),3.)+.13/r+smoothstep(1.56,2.2,r)*.67);
+     col+=.74*exp(-r*r*3.);
+     gl_FragColor=vec4(col,1.);
+     #include <colorspace_fragment>
+    }`
+  })
+  const portal=new T.Mesh(new T.PlaneGeometry(4.5,5.96),whirl)
+  portal.position.set(0,2.8,-.38);S.add(portal)
+  const motes=batch(b=>{
+   for(let i=0;i<454;i++)b(0,0,0,1,1,1,i<240?i%4?pale:gold:0xbaeeff)
+  },lit)
+  motes.frustumCulled=false
+  const mage=makePuppet('wizard'),hero=mage.root,tome=makeVoxelTome(),book=tome.root
+  hero.scale.setScalar(1.12);book.scale.setScalar(.311);S.add(hero,book)
+  const gem=glow(0,0,0,1.81),leaf=glow(0,0,0,1.56,0xffbf48,.56),shine=glow(0,2.64,.36,7,0x45dfff)
+  const shade=new T.Mesh(new T.CircleGeometry(1,28),new T.MeshBasicMaterial({color:0x1b0c1b,transparent:true,opacity:.54,depthWrite:false}))
+  shade.rotation.x=-PI/2;S.add(shade)
+  function draw(progress,back,reduced){
+   const t=reduced?(back?.74:progress<.48?.22:.66):progress
+   const sec=t*(back?4.6:4),q=back?1-ease((t-.34)/.35):ease((t-.28)/.33)
+   const move=back?ease((t-.036)/.56):ease((t-.25)/.69),stride=sin(move*PI)
+   const ratio=aspect,small=max(0,1-ratio),leap=back?0:ease((t-.53)/.27)
+   const z=back?-1.48+6.93*move:8.24-2.56*t-7.64*move
+   // Compress the pair into the vanishing point as they cross the threshold.
+   const body=ease((z+.97)/2.13),scale=max(.001,body)
+   const focusZ=max(z,.05+.71*body),nod=back?sin(PI*ease((t-.64)/.18)):0
+   const cast=back?.16*stride:.84*sin(PI*ease((t-.14)/.59))
+   doors.forEach((d,i)=>d.rotation.y=(i?1:-1)*q*1.84)
+   whirl.uniforms.clock.value=sec
+   rift.intensity=14*q;shine.material.opacity=(.53+.81*(1-body))*q
+   hero.position.set(-.38*body,(.061+leap*1.08)*body+2.72*(1-body),focusZ)
+   hero.scale.setScalar(1.12*scale)
+   hero.rotation.set(back?.058*nod:-.55*leap,back?.67*ease((t-.53)/.24):PI+.15-.14*move,-.12*leap-.062*nod)
+   mage.pose(sec*.86,back?stride*.87:.52+stride*.43,leap>.2,cast,0,false)
+   mage.tip.getWorldPosition(gem.position)
+   gem.material.opacity=(.59+.34*cast)*body
+   shade.position.set(hero.position.x,.072,focusZ);shade.scale.set(1,.68,1);shade.material.opacity=(.47-.35*leap)*body
+   const beside=back?0:(1-ease((t-.4)/.28))
+   book.position.set((1.18+.14*sin(sec*3)+.103*beside)*body,(1.37+.12*cos(sec*3)+leap+.139*beside)*body+2.72*(1-body),focusZ+(back?.294:-.68+1.12*beside)*body)
+   book.scale.setScalar(.311*scale)
+   book.rotation.set(.39+.064*sin(sec*4),-.4+.22*cos(sec*2),.113*sin(sec*3))
+   tome.tick(sec,ease((t-(back?.58:.1))/.27))
+   page.position.copy(book.position);page.position.y+=.61;page.intensity=3.3*body
+   leaf.position.copy(book.position);leaf.position.y+=.27;leaf.material.opacity=.56*body
+   const rush=ease((t-.61)/.44)
+   const cameraZ=back?10.36+small*4:13.74-6*t-7.82*rush+small*2*(1-rush)
+   for(let i=0;i<motes.count;i++){
+    const near=i<240,v=(i*.754877+sec*(near?.083:.32))%1,a=i*2.4+sec*.77
+    let w=(.012+.027*(i%13)/13)*sin(v*PI)
+    if(near)w*=min(1,abs(6+6*cos(i*.59)-cameraZ)*.48)
+    if(near)pen.position.set(6*sin(i*41)+.34*cos(a),v*7,6+6*cos(i*.59))
+    else{
+     const r=1.94*(1-v*.9)
+     pen.position.set(r*cos(a+v),2.67+r*sin(a+v)*1.25,.15+v*4.33)
+     w*=q*1.52
+    }
+    pen.rotation.set(a,v,a);pen.scale.setScalar(w);pen.updateMatrix();motes.setMatrixAt(i,pen.matrix)
+   }
+   motes.instanceMatrix.needsUpdate=true
+   C.aspect=ratio
+   if(back){
+    const a=ease((t-.13)/.87)
+    C.position.set(-2.87+4.05*a,1.11+1.85*a,cameraZ)
+    C.lookAt(.12,2.02-.56*a,hero.position.z+.52*a)
+    C.fov=48-5*a+31*small
+   }else{
+    C.position.set(-4.01*(1-ease(t/.75)),2.09+1.85*sin(t*PI),cameraZ)
+    C.lookAt(.14,2.41+.29*rush,5.49-7.14*t)
+    C.fov=46+9*rush+27*small
+    C.rotateZ(-.047*sin(t*PI)+.32*rush*rush)
+   }
+   C.updateProjectionMatrix();gl.render(S,C)
+  }
+  function dispose(){
+   tome.dispose()
+   mage.tip.material.dispose();hero.removeFromParent()
+   S.traverse(o=>{if(o.isSprite)o.material.dispose();if(o.isInstancedMesh)o.dispose()})
+   for(const m of [cube,bloom,wood,lit,shade.geometry,shade.material,portal.geometry,whirl])m.dispose()
+  }
+  return {draw,dispose}
  }
- function projectionist(t){
-  const skin=0xffbf89,ink=0x211626,hair=0x4d2630,shirt=0xb52e34,trim=0xffc25f,white=0xffe9ca
-  const x=18.82,z=10.78,y=.06+.025*sin(t*5)
-  const box=(u,v,w,a,b,d,c,rz=0)=>vox(x+u,y+v,z+w,a,b,d,c,0,0,rz,true)
-  for(const d of [-1,1]){
-   box(.19*d,.45,0,.32,.8,.37,0x30324e)
-   box(.21*d,.095,.068,.35,.21,.51,ink)
-   box(.21*d,.13,.33,.28,.07,.035,0xc99469)
+ function draw(t,returning=false,reduced=false){(set||(set=make())).draw(t,returning,reduced)}
+ function dispose(){set?.dispose();set=null}
+ return {draw,dispose}
+})()
+
+;
+// The tutorial avenue opens south into the dead city. The distant crowd
+// belongs to the shot, never to the combat list, kill count or loot stream.
+const skyHorde=(()=>{
+ let rig=null
+ const sat=x=>clamp(x,0,1),ease=x=>(x=sat(x),x*x*(3-2*x))
+ const gold=0xffbe5a,ivory=0xfff3ac,fire=0xff6133
+ function stage(){
+  let seed=0x42414e
+  const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+  const range=(a,b)=>lerp(a,b,rnd()),pick=a=>a[Math.floor(rnd()*a.length)]
+  const set=new T.Group(),eye=cam.clone(),book=makeVoxelTome(),cube=new T.BoxGeometry()
+  const shade=new T.MeshLambertMaterial(),lit=new T.MeshBasicMaterial(),tint=new T.Color(),pose=new T.Object3D()
+  const still=[],lights=[],extras=[],fires=[],near=[],age={value:0},horizon=[]
+  const block=(...b)=>still.push(b),glow=(...b)=>lights.push(b)
+  const hemi=scene.children.find(o=>o.isHemisphereLight)
+  const sky=scene.background.clone(),fog=scene.fog.clone()
+  const warmth=new T.Color(0xffb076),cold=new T.Color(0x8fa8e9)
+  const rim=new T.DirectionalLight(0xff9961,1.68)
+  rim.position.set(-2,1,5);set.add(rim)
+  block(0,-.34,35,310,.56,300,0x182735)
+  for(let z=48;z<164;z+=3)for(const d of [-1,1]){
+   block(d*15,.05,z,.38,.2,3,0x685467)
+   glow(d*14.8,.32,z,.12,.09,1.7,z%12?0xe37836:0xffd58d)
   }
-  box(0,1.11,0,.71,.84,.47,shirt)
-  box(0,1.26,.235,.255,.59,.036,white)
-  box(0,.81,.02,.77,.148,.515,ink)
-  box(0,.81,.29,.16,.12,.064,trim)
-  box(0,1.416,.27,.27,.117,.08,ink)
-  box(0,1.417,.32,.091,.09,.038,trim)
-  box(0,1.58,0,.27,.18,.34,skin)
-  // Cinema uniform, cap, glasses and the radio held up to her face.
-  box(0,1.989,-.14,.966,.88,.705,hair)
-  box(0,1.956,.098,.823,.756,.588,skin)
-  const blink=t>4.48&&t<4.61
-  for(const d of [-1,1]){
-   box(.41*d,1.87,.076,.153,.494,.43,hair)
-   box(.192*d,1.991,.414,.346,.249,.062,ink)
-   box(.192*d,1.991,.456,.264,.173,.043,0x526485)
-   box(.185*d,1.992,.481,.084,blink?.022:.135,.022,ink)
-   box(.236*d,2.037,.493,.067,.046,.019,0xb6e6f4)
-   box(.19*d,2.157,.396,.23,.054,.064,hair,.18*d)
-   box(.273*d,1.821,.404,.142,.058,.032,0xd87d59)
+  // Layers of damaged high-rises, broken parapets and beacons.
+  for(const d of [-1,1])for(let layer=0;layer<4;layer++){
+   for(let i=-6;i<13;i++){
+    const z=i*13+range(-2,2)
+    if(!layer&&z<56&&z>-54)continue
+    const x=d*((layer?45+(layer-1)*17:23)+range(-2,3))
+    const w=range(10,15),h=range(9,32)+layer*6,k=range(10,14)
+    const c=pick([0x15243b,0x233348,0x353549,0x243048,0x252944])
+    block(x,h/2,z,w,h,k,c)
+    block(x,h-.23,z,w+.28,.65,k+.3,0x192137)
+    block(x+1,h+.7,z,w*.49,1.4,k*.68,c)
+    if(rnd()<.44){
+     block(x,h+3,z,.22,5,.22,0x24283d);glow(x,h+5.55,z,.31,.36,.31,0xff3d33)
+    }
+    if(!layer&&rnd()<.42)fires.push([x-d*w*.43,h,z])
+    for(let j=3;j<h-1;j+=2.6){
+     if(rnd()<.32)block(x,j,z,w+.1,.22,k+.1,0x0f1527)
+     for(let n=-2;n<=2;n++){
+      if(rnd()<.31)glow(x-d*w*.5,j,z+n*1.83,.19,1.14,1,pick([0x697ba6,0xe77145,0xb97a60,0xfcb472,0x64849c]))
+      if(rnd()<.19)glow(x+n*1.8,j,z-Math.sign(z)*k*.5,1.12,1,.19,pick([0xffc07f,0x9b7680,0xff6548]))
+     }
+    }
+   }
   }
-  box(0,1.998,.427,.162,.053,.076,ink)
-  box(0,1.743,.412,.15,.042+.062*sin(t*14)**2,.02,0x702731)
-  box(0,2.343,.032,1.01,.216,.837,shirt)
-  box(0,2.464,.02,.823,.082,.757,0xeb493b)
-  box(0,2.235,.267,1.029,.08,.612,ink)
-  box(0,2.321,.456,.164,.124,.055,trim,.785)
-  const b=.054*sin(t*4)
-  box(-.457,1.266,.07,.26,.464,.32,shirt,-.24)
-  box(-.487,1.304+b,.31,.24,.373,.27,0x842832,-.34)
-  box(-.37,1.509+b,.505,.185,.37,.17,ink,-.12)
-  box(-.43,1.825+b,.478,.037,.353,.04,ink)
-  box(-.363,1.421+b,.56,.22,.184,.178,skin)
-  vox(x-.372,y+1.61+b,z+.597,.105,.042,.021,0x71ffff)
-  box(.428,1.191,.05,.247,.586,.307,shirt,.08)
-  box(.44,.94,.225,.22,.227,.237,skin)
-  // Two stepped flanges around a spool, with five punched holes.
-  for(let j=-4;j<=4;j++){
-   const w=(9-Math.max(0,Math.abs(j)-1)*1.47)*.080
-   box(.424,.877+.08*j,.462,w,.081,.239,j%2?0xb9853f:0xd09a56)
+  for(const d of [-1,1])for(let i=-3;i<=3;i++){
+   const h=range(12,27)
+   block(i*13,h/2,d>0?164:-85,13.2,h,12,0x263550)
   }
-  for(let j=0;j<5;j++){
-   const a=j*tau/5+.21
-   box(.424+.202*sin(a),.877+.202*cos(a),.59,.111,.114,.039,ink,a)
+  // Unlit pixel sun, streaks of cloud and a stepped corona. The vista
+  // remains legible even when the field renderer is set to low resolution.
+  for(const d of [-1,1])for(let i=-17;i<=17;i++){
+   const w=Math.sqrt(18*18-i*i)
+   horizon.push([-d*10,48+i,d*161,w*2,1.05,.2,i>5?0xffefaa:i>-5?0xffcd7b:0xff9962])
   }
-  box(.424,.877,.602,.102,.102,.06,white,.78)
-  voxelLight(x-1.6,2.51,z+1.64,0xffd498,5.1,5)
-  voxelLight(x+.6,2.13,z-.96,0xff4058,6,4)
+  for(let i=0;i<48;i++){
+   const d=i%2?1:-1
+   horizon.push([range(-80,80),range(32,83),d*158,range(7,52),range(.33,1.8),.2,pick([0xdf7764,0xc7636b,0xd5696a])])
+  }
+  // First ranks use the gameplay skeletons. Further back, one GPU batch
+  // carries the entire crowd. Each walker has its own stride and sway.
+  for(let i=0;i<105;i++){
+   const x=(i%15-7)*1.77+range(-.53,.53)
+   const n=pick([0,0,0,1,1,2,3,3,4])
+   near.push({k:['g','a','o','g','b'][n],undead:n,hp:1,phase:rnd()*tau,speed:range(.71,1.08),
+    x,base:34+Math.floor(i/15)*1.45+range(-.64,.64),zFacing:pi-x*.027})
+  }
+  for(let i=0;i<101;i++)for(let j=-10;j<=10;j++){
+   const z=43+i*1.14+range(-.46,.46),x=j*1.36+range(-.42,.42),p=tau*rnd()
+   const size=range(.79,1.25),coat=pick([0xab482a,0x4a4166,0x622933,0x215887,0x92aeac,0x343d51])
+   const skin=pick([0xa4c992,0x82976b,0x97b096,0x6c9680])
+   const b=(u,v,q,w,h,k,c,stride=0)=>extras.push([x+u*size,v*size,z+q*size,w*size,h*size,k*size,c,p,stride])
+   b(0,1,0,.76,.84,.48,coat)
+   b(0,1.74,-.22,.78,.75,.74,skin)
+   b(.013,2.09,-.16,.81,.17,.68,0x281f32)
+   b(0,1.76,-.61,.52,.1,.045,0xffbe3d)
+   for(const d of [-1,1]){
+    b(d*.42,1.28,-.36,.19,.25,.93,skin,d)
+    b(d*.2,.37,0,.27,.74,.31,0x201f30,d)
+   }
+  }
+  const stride=new T.MeshLambertMaterial()
+  stride.onBeforeCompile=s=>{
+   s.uniforms.time=age
+   s.vertexShader='uniform float time; attribute vec2 gait;\n'+s.vertexShader.replace('#include <project_vertex>',`
+    vec4 crowd=instanceMatrix*vec4(transformed,1.);
+    float stepCycle=sin(gait.x+time*6.);
+    crowd.y+=abs(stepCycle)*.106+gait.y*stepCycle*.11;
+    crowd.x+=.135*sin(gait.x+time*2.1);
+    crowd.z+=gait.y*stepCycle*.19-time*(.73+.094*cos(gait.x));
+    vec4 mvPosition=modelViewMatrix*crowd;
+    gl_Position=projectionMatrix*mvPosition;
+   `)
+  }
+  const heavens=new T.MeshBasicMaterial({fog:false})
+  let crowd
+  for(const [parts,material] of [[still,shade],[lights,lit],[extras,stride],[horizon,heavens]]){
+   const mesh=new T.InstancedMesh(material===stride?cube.clone():cube,material,parts.length)
+   mesh.frustumCulled=false
+   const gait=material===stride?new Float32Array(parts.length*2):null
+   parts.forEach(([x,y,z,w,h,k,c,p,l],i)=>{
+    pose.position.set(x,y,z);pose.scale.set(w,h,k);pose.updateMatrix()
+    mesh.setMatrixAt(i,pose.matrix);mesh.setColorAt(i,tint.setHex(c))
+    if(gait){gait[i*2]=p;gait[i*2+1]=l}
+   })
+   if(gait){
+    mesh.geometry.setAttribute('gait',new T.InstancedBufferAttribute(gait,2))
+    crowd=mesh
+   }
+   set.add(mesh)
+  }
+  scene.add(set,book.root)
+  return {eye,saveEye:cam.clone(),book,set,crowd,age,near,fires,sky,fog,hemi,warmth,cold,sunColor:sun.color.clone(),skyColor:hemi.color.clone()}
  }
  function props(t){
-  if(t<7.35){projectionist(t);return}
-  const f=sat((t-7.35)/3.45),pulse=sin(pi*f)**.66
-  for(let i=0;i<48;i++){
-   const a=i*tau/48+t*.24,dx=sin(a),dz=cos(a),r=1.76+.52*f
-   vox(r*dx,.1,18+r*dz,.18,.041*pulse,.066*pulse,i%3?0xffc45e:0xfffaad,0,a)
-   if(i%3===0){
-    const y=.13+((t*.68+i*.723)%1)*2.62,s=.081*pulse
-    vox(dx*1.68,y,18+dz*1.68,s,s*1.55,s,0xffdf79,t,a,.67)
+  if(!rig)return
+  const {book,fires}=rig
+  const {x,y,z}=book.root.position,body=puppet.root.position
+  const speaking=t>2&&t<5||t>8.5&&t<11.7
+  const fade=1-ease((t-14.73)/.75)
+  if(fade){
+   const pulse=speaking?.8+.2*sin(t*16):.58
+   voxelLight(x,y+1.1,z,0xffbc55,3.7*pulse,3)
+   voxelLight(body.x-1.2,body.y+2.1,body.z+1.45,0xffbf76,4.6,4.5)
+   // A little star rises out of the spine whenever the book speaks.
+   const cy=y+.86+.1*sin(t*3.8),r=(.115+pulse*.103)*fade
+   vox(x,cy,z,r*.87,r*.87,r*.87,gold,.785,t,.785)
+   vox(x,cy,z,r*.21,r*2.37,r*.21,ivory,0,t*1.4)
+   for(let j=0;j<20;j++){
+    const a=t+j*tau/20
+    vox(x+sin(a)*r*1.57,cy+cos(a)*r*.33,z+cos(a)*r*1.57,r*.46,r*.09,r*.09,j%5?gold:ivory,0,a)
+   }
+   for(let i=0;i<32;i++){
+    const a=i*2.4+t*1.42,u=(t*.58+i*.29)%1,k=sin(pi*u)*.042*fade
+    vox(x+cos(a)*(.82-u*.37),y+.21+u*.92,z+sin(a)*.41,k,k*1.52,k,i%3?gold:ivory,t,a,.4)
+   }
+   for(const [u,v,w] of fires)for(let j=0;j<68;j++){
+    const a=j*2.4,b=(j*.41+t*.31)%1,k=.4+b*2.15
+    vox(u+sin(a)*1.66+b*b*5,v+b*17,w+cos(a)*1.54,k,k*1.63,k,b<.1?gold:b<.24?fire:b<.42?0x9b3e39:0x343144,t*.55,a,b)
+   }
+   for(let i=0;i<282;i++){
+    const a=i*2.4,u=(i*.618+t*.16)%1,k=.02+.025*sin(i*4)**2
+    vox(16*sin(a)+u*3,9+u*19,18+14*cos(i),k,k*2.45,k,i%3?0xf68a52:ivory,0,a,-.67)
    }
   }
-  voxelLight(-1.33,2.79,19.76,0xffac3f,9*pulse,5)
+  const portal=1-ease((t-.17)/1.52)
+  if(portal)for(let j=0;j<112;j++){
+   const a=t*.82+j*tau/112,d=(2.9+(j%4===0?.23:0))*portal
+   vox(1.5+sin(a)*d,22.55+cos(a)*d,13.3,.073,.2*portal,.072,j%4?gold:ivory,0,0,-a)
+  }
+  const contact=ease((t-15.72)/.61)
+  if(contact)for(let j=0;j<62;j++){
+   const a=j*tau/62,r=.6+contact*6,k=.1*(1-contact)
+   vox(sin(a)*r,.15+sin(contact*pi)*.47,18+cos(a)*r,.48,k*2,k,j%4?gold:ivory,0,a)
+  }
  }
- function draw(clock,reduced){
-  const index=clock<3.2?0:clock<7.35?1:2
-  const [start,speaker,line]=lines[index],end=lines[index+1]?.[0]||duration
-  const t=now=reduced?(start+end)*.5:clock,p=(t-start)/(end-start)
-  const portrait=Math.max(0,1-aspect)
-  const title=$('#reelSpeaker')
-  if(title.textContent!==speaker){
-   title.textContent=speaker;$('#reelLine').textContent=line
-   overlay.dataset.cut=index
-  }
-  $('.reelCaption').style.opacity=reduced?1:Math.min(1,p*10,(1-p)*12)
-  $('#veil').style.opacity=reduced?0:Math.max(1-ease(p*10),.88*ease((p-.94)/.06))
-  const third=index===2
-  puppet.root.visible=foot.visible=third
-  if(index===0){
-   cam.position.set(7.5+p*5.4-portrait*5,9.75-p*3.15+portrait*11,28.3-p*5.75+portrait*13)
-   cam.lookAt(17.75+p,2.4,10.42)
-  }else if(index===1){
-   cam.position.set(16.55+1.58*p,2.36-.36*p,16.38-p*.93+portrait*1.56)
-   cam.lookAt(18.83,1.49+.14*p,10.82)
+ function draw(time,reduced){
+  if(!rig)rig=stage()
+  const {eye,book,set,near,age,sky,fog,hemi,warmth,cold,sunColor,skyColor}=rig
+  const t=now=reduced?(time<5?3.1:time<8.5?6.2:time<11.7?9.9:time<14.7?13.1:16.75):time
+  const port=sat((1.27-aspect)/.85),drop=ease((t-14.7)/1.07),settle=ease((t-15.7)/1.1)
+  const start=1-ease(t/1.62),look=ease((t-3.2)/2),turn=ease((t-13.79)/1.03)
+  const mage=puppet.root,fly=1-drop
+  const mx=(1.48+.16*sin(t*1.5))*fly,my=(21+sin(t*2.31)*.16+start*1.13)*fly,mz=18-4.5*start
+  mage.position.set(mx,my,mz)
+  const reply=t<5?0:.97-.35*ease((t-9)/3)+.25*ease((t-12.27)/.48)
+  mage.rotation.set(.27*start+.13*sin(drop*pi)+.078*sin(t*2)*fly+.12*Math.exp(-(((t-12.24)/.26)**2)),
+   lerp(-.4-1.56*look+reply,-pi,turn),-.3*start+.03*sin(t*3.1)*fly,'YXZ')
+  mage.visible=true;foot.visible=t>15.69
+  puppet.pose(t,.2*start,t<15.72,.2+.12*sin(3*t),0,false)
+  const bx=-1.45+.16*sin(t*1.8),by=my+1.57+.17*sin(t*3.78)
+  book.root.position.set(bx,by,mz+.12+.3*sin(t*1.4))
+  book.root.scale.setScalar(.49*(1-ease((t-14.7)/.57)))
+  book.root.rotation.set(.55+.068*cos(t*4),2.58-1.62*look+.16*sin(t*1.2),.09*sin(t*5),'YXZ')
+  book.tick(t,t<6?ease((t-2.43)/.91):ease((t-8.59)/1.04))
+  age.value=t
+  set.visible=t<15.7
+  let x,y,z,u,v,w,fov,roll=0
+  if(t<5){
+   const p=ease(t/5),q=1-ease(t/2.66)
+   x=1.77+q*3.34-p*3.2;y=25.2+q*2.4+port*4;z=10.73+q*3.3-port*5.7
+   u=.3;v=22.47+.5*q;w=18.8
+   fov=52+q*12-p*5+port*9;roll=.15*q-.034*p
+  }else if(t<8.5){
+   const p=(t-5)/3.5
+   x=-2.26+1.72*p;y=23.19-.44*p;z=23.87-.81*p+port*3.55
+   u=lerp(.39+.42*p,1.3,port);v=22.56;w=18.37;fov=41+port*7
+  }else if(t<11.7){
+   const p=(t-8.5)/3.2
+   x=1.87-.76*p;y=24.4+.54*p;z=20.65+.94*p+port*2.52
+   u=lerp(-1.12-.17*p,bx,port);v=22.79;w=18.17;fov=36+port*14
+  }else if(t<14.7){
+   const p=(t-11.7)/3
+   x=-1.75-.7*p;y=23.31+.67*p;z=20.87+1.92*p+port*4.78
+   u=lerp(1.26-p*.81,1.36,port);v=22.83;w=18;fov=39+p*6+port*12
   }else{
-   const up=reduced?0:ease((p-.56)/.44)
-   cam.position.set(lerp(4.3-4.74*p,0,up),lerp(1.37+2.8*p,pitch*viewRange,up),
-    lerp(26.15+1.15*p+portrait*7.4,13.65+lift*viewRange,up))
-   cam.lookAt(0,lerp(1.36,0,up),lerp(18,13.65,up))
-   puppet.root.position.set(0,0,18)
-   puppet.root.rotation.y=.34+pi*ease((p-.28)/.53)
-   puppet.pose(t,0,false,.88*sin(pi*p),0,false)
+   const s=settle
+   x=lerp(-4.38+drop*3.1,0,s);y=lerp(my+4.8+drop*2,pitch*viewRange,s)
+   z=lerp(25.47+port*5,13.65+lift*viewRange,s)
+   u=mx;v=lerp(my+1.43,0,s);w=lerp(17.34,13.65,s)
+   fov=lerp(46+port*8+14*sin(drop*pi),30,s);roll=-.098*sin(drop*pi)
   }
-  if(third)army.draw(foes,t,player)
-  else{
-   for(const [i,e] of actors.entries()){
-    const row=Math.floor(i/9)
-    e.x=6.53+(i%9)*1.68+sin(i*2)*.41+t*.64
-    e.z=15.1+row*1.94+cos(i*3.3)*.47-t*.65
-    e.zFacing=Math.atan2(18.8-e.x,10.7-e.z)
-   }
-   army.draw(index===0?actors:[],t,player)
-  }
+  eye.position.set(x,y,z);eye.lookAt(u,v,w);eye.rotateZ(roll)
+  eye.fov=fov;eye.aspect=aspect;eye.updateProjectionMatrix()
+  rig.crowd.visible=t<5
+  if(t<5)for(const e of near)e.z=e.base-t*.82
+  // Army culling uses the field lens. Lend it this shot's frustum only
+  // for the duration of the draw, preserving the player camera on skip.
+  rig.saveEye.copy(cam);cam.copy(eye)
+  try{army.draw(t<5?near:foes,t,player)}finally{cam.copy(rig.saveEye)}
   drawVoxelFx()
-  scene.fog.near=third?20+viewRange*ease((p-.56)/.44):6
-  scene.fog.far=scene.fog.near+(index===1?10:36)
-  gl.render(scene,cam)
+  scene.background.setHex(0xf48b70).lerp(sky,drop)
+  scene.fog.color.setHex(0xac6271).lerp(fog.color,drop)
+  scene.fog.near=lerp(14,viewRange+2,drop);scene.fog.far=lerp(143,viewRange+32,drop)
+  sun.color.copy(warmth).lerp(sunColor,drop);hemi.color.copy(cold).lerp(skyColor,drop)
+  gl.render(scene,eye)
+ }
+ function dispose(){
+  if(!rig)return
+  const {set,book,sky,fog,hemi,sunColor,skyColor}=rig
+  book.dispose();set.removeFromParent()
+  const resources=new Set()
+  for(const o of set.children)if(o.isInstancedMesh){
+   o.dispose();resources.add(o.geometry);resources.add(o.material)
+  }
+  for(const r of resources)r.dispose()
+  scene.background.copy(sky);scene.fog.color.copy(fog.color)
+  scene.fog.near=fog.near;scene.fog.far=fog.far
+  sun.color.copy(sunColor);hemi.color.copy(skyColor)
+  puppet.root.rotation.set(0,pi,0,'XYZ');puppet.root.visible=foot.visible=true
+  rig=null
+ }
+ return {draw,props,dispose}
+})()
+
+;
+// The player and the codex share a single trip. Neither film advances
+// combat; only the player's completed ritual can bring us to the last shot.
+const lastReel=(()=>{
+ const doorTime=4,duration=doorTime+16.8
+ const captions='<div class="reelPlace"><small></small><strong></strong></div>'+
+  '<div class="reelCaption" aria-live="polite" aria-atomic="true"><span id="reelSpeaker"></span><strong id="reelLine"></strong></div>'
+ const opening=[
+  [2,5,'魔典','这里已经没有救了，对吗？'],
+  [5,8.5,'你','丧尸电影本来就该是这样吧。'],
+  [8.5,11.7,'魔典','那我们为什么会摧毁掉这里？'],
+  [11.7,14.7,'你','……因为我讨厌丧尸？']
+ ]
+ const returning=[[.6,4.19,'魔典','其实我还挺喜欢丧尸电影的。'],[8.54,10.48,'你','谁不喜欢呢？']]
+ const ease=(t,a,b)=>{const x=clamp((t-a)/(b-a),0,1);return x*x*(3-2*x)}
+ const fade=(t,a,b,d)=>ease(t,a,a+d)*(1-ease(t,b-d,b))
+ function subtitle(lines,t,still){
+  const el=$('.reelCaption'),who=$('#reelSpeaker'),line=$('#reelLine')
+  const cut=lines.find(q=>q[0]<=t&&t<q[1])
+  if(!cut){el.style.opacity=0;return}
+  const [a,b,name,words]=cut
+  const text=words.startsWith('……')&&t<a+.61?'……':words
+  if(who.textContent!==name)who.textContent=name
+  if(line.textContent!==text)line.textContent=text
+  el.dataset.speaker=name==='魔典'?'book':'mage'
+  el.style.opacity=still?1:fade(t,a,b,.18)
+ }
+ function place(t){
+  const el=$('.reelPlace'),here=t<doorTime
+  if(el.dataset.place!==String(here)){
+   el.dataset.place=here
+   el.firstElementChild.textContent=here?'主世界':'异界'
+   el.lastElementChild.textContent=here?'魔法图书馆':'丧尸电影地球'
+  }
+  el.style.opacity=here?fade(t,.22,3.42,.43):fade(t,4.22,7.04,.37)
+ }
+ function cues(start,end,sequence){
+  for(const [at,key,volume] of sequence)if(start<at&&end>=at)sound(key,volume)
+ }
+ function soundCues(start,end){
+  cues(start,end,[[.38,'select',.28],[1.28,'web',.52],[2.45,'chain',.44],[3.67,'sonic',.7],
+   [4.32,'quake',.26],[6,'select',.29],[12.5,'select',.21],[18.8,'web',.46],[20.48,'drop',.78]])
+  if(start<doorTime&&end>=doorTime&&!test)earthMusic.play(3)
+ }
+ let street=false
+ function draw(t,still){
+  const u=t-doorTime
+  if(u<0)libraryGate.draw(t/doorTime,false,still)
+  else{
+   if(!street){libraryGate.dispose();street=true}
+   skyHorde.draw(u,still)
+  }
+  subtitle(opening,u,still);place(t)
+  const veil=$('#veil')
+  veil.style.opacity=still?0:fade(t,3.67,4.47,.33)
+  $('.cinemaBars').style.opacity=1-ease(u,15.9,16.8)
  }
  function clear(){
-  delete overlay.dataset.cut
+  libraryGate.dispose();skyHorde.dispose();street=false
   now=0;puppet.root.visible=foot.visible=true
  }
- // Finish on the framing of the first page in the sanctum.
- const dawnTime=4.35
- let shot=null
- function beginDawn(){
-  const tome=makeVoxelTome(),hemi=scene.children.find(o=>o.isHemisphereLight)
-  scene.add(tome.root)
-  shot={tome,hemi,eye:cam.clone(),start:cam.position.clone(),cx:eyeX,cz:eyeZ,
-   at:now,sky:hemi.color.clone(),key:sun.color.clone(),haze:scene.fog.color.clone(),
-   gold:new T.Color(0xffcf8b),mist:new T.Color(0xffd5ac),rise:new T.Color(0xffebc4)}
-  fx.length=particles.length=labels.length=0;drawBits();spellWake.reset();spellStage.reset()
-  return '<div class="reelTitle"><small>放映员的清剿令已撤销</small><strong>丧尸暴君已击败</strong></div>'+
-   '<div class="reelCaption"><span>阿遥 · 放映员</span><strong>片尾放完了……外面天亮了。</strong>'+
-   '<small>击倒 '+stats.kills+' 只　·　「如果」'+stats.yes+' 次　·　「否则」'+stats.no+' 次</small></div>'
+
+ // Render the pair and a door in front of the receding orbital debris.
+ // The panels pivot around separate hinges as the wand lifts.
+ function makePassage(){
+  const world=new T.Scene(),eye=new T.PerspectiveCamera(41,1,.02,64)
+  const mage=makePuppet('wizard'),tome=makeVoxelTome(),gate=new T.Group()
+  const blue=new T.PointLight(0x8bdeff,4,6),torch=new T.PointLight(0xffb65b,14,8)
+  const rim=new T.DirectionalLight(0xffba70,2.8)
+  rim.position.set(1.8,2,-2)
+  world.add(mage.root,tome.root,gate,new T.HemisphereLight(0xfff3ec,0x91a8ff,1.77),blue,torch,rim)
+  const cube=new T.BoxGeometry(),lit=new T.MeshBasicMaterial(),plank=new T.MeshLambertMaterial()
+  const hinges=[new T.Group(),new T.Group()],parts=new Map()
+  function box(parent,x,y,z,w,h,d,c,shine=false,roll=0){
+   const key=parent.id+(shine?'lit':'wood')
+   if(!parts.has(key))parts.set(key,{parent,shine,boxes:[]})
+   parts.get(key).boxes.push([x,y,z,w,h,d,c,roll])
+  }
+  gate.add(...hinges)
+  const gold=0xd28c36,ivory=0xffe297,wood=0x603134,trim=0x391930
+  box(gate,0,0,0,2.66,3.56,.05,0xfff3be,true)
+  for(let i=0;i<12;i++){
+   const a=i*2.4
+   box(gate,1.21*sin(a),1.67*cos(a),.035,.36,.31,.02,0xffdb7a,true)
+  }
+  for(const sign of [-1,1]){
+   const leaf=hinges[sign<0?0:1]
+   leaf.position.set(sign*1.32,0,.056)
+   box(gate,1.42*sign,0,0,.24,3.87,.3,trim)
+   box(gate,1.42*sign,0,.17,.168,3.68,.08,gold)
+   box(gate,1.35*sign,0,.228,.036,3.65,.035,ivory,true)
+   box(gate,1.48*sign,0,.206,.047,3.75,.052,0x945947)
+   box(gate,0,1.83*sign,0,3.16,.21,.48,gold)
+   box(gate,0,1.756*sign,.262,2.74,.046,.046,ivory,true)
+   box(gate,0,1.94*sign,-.08,3.35,.12,.53,trim)
+   box(gate,0,2.01*sign,-.08,2.91,.044,.51,ivory,true)
+   for(const j of [-1,1]){
+    box(gate,1.405*sign,1.83*j,.26,.34,.34,.12,trim,false,.785)
+    box(gate,1.405*sign,1.83*j,.34,.22,.22,.095,gold,false,.785)
+    box(gate,1.405*sign,1.83*j,.412,.115,.115,.04,0x56edff,true,.785)
+    box(leaf,-sign*.657,j*.815,.124,1.05,1.36,.024,trim)
+    box(leaf,-sign*.657,j*.815,.15,.9,1.23,.032,wood)
+    for(const edge of [-1,1]){
+     box(leaf,-sign*.657+edge*.42,j*.815,.197,.03,1.09,.022,gold)
+     box(leaf,-sign*.657,j*.815+edge*.55,.197,.87,.028,.02,gold)
+    }
+    box(leaf,-sign*.657,j*.815,.198,.26,.26,.045,0xe5a04c,false,.785)
+    box(leaf,-sign*.657,j*.815,.229,.15,.15,.025,0x71fffd,true,.785)
+   }
+   box(leaf,-sign*.657,0,.065,1.306,3.49,.085,wood)
+   box(leaf,-sign*1.292,0,.128,.06,3.44,.07,gold)
+   box(leaf,-sign*1.13,-.04,.202,.175,.175,.175,ivory,true,.785)
+  }
+  const tmp=new T.Object3D(),ink=new T.Color(),meshes=[]
+  for(const {parent,shine,boxes} of parts.values()){
+   const im=new T.InstancedMesh(cube,shine?lit:plank,boxes.length)
+   boxes.forEach(([x,y,z,w,h,d,c,a],i)=>{
+    tmp.position.set(x,y,z);tmp.scale.set(w,h,d);tmp.rotation.set(0,0,a);tmp.updateMatrix()
+    im.setMatrixAt(i,tmp.matrix);im.setColorAt(i,ink.setHex(c))
+   })
+   parent.add(im);meshes.push(im)
+  }
+  const embers=new T.InstancedMesh(cube,lit,135);world.add(embers);embers.frustumCulled=false
+  for(let i=0;i<135;i++)embers.setColorAt(i,ink.setHex(i%4===0?0x94f4ff:i%3?0xffcb6a:0xfff3c0))
+  function draw(t,still){
+   if(still)t=t<4.17?2.4:5.3
+   const enter=ease(t,0,1.16),turn=ease(t,3.57,4.61),summon=ease(t,3.98,4.78),open=ease(t,4.71,5.49),go=ease(t,5.29,6.13)
+   const compact=Math.min(1,aspect),zoom=1+.09*enter-.26*turn+.34*go
+   eye.aspect=aspect;eye.fov=360/pi*Math.atan(.371/compact/zoom)
+   eye.position.set(.38-.51*turn,.42+.42*turn,7.1)
+   eye.lookAt(0,.09,0);eye.updateProjectionMatrix()
+   const x=lerp(-1.46,-1.98,turn),y=-1.45-4*(1-enter)
+   mage.root.position.set(lerp(x,1.28,go),y+.073*sin(2.85*t)+.57*go,-1.36*go)
+   mage.root.rotation.set(.03-.41*go,2.77-.68*enter-.81*turn+1.7*go,-.09*turn)
+   mage.pose(t,0,true,.89*fade(t,3.74,5.47,.57),0,false)
+   const rise=ease(t,.25,1.30)
+   tome.root.position.set(1.18-.95*turn+.9*go,.063+.141*sin(t*3.7)-4*(1-rise)+.55*go,.92-1.76*go)
+   tome.root.rotation.set(.54+.09*sin(t*3.7),-.57-.71*turn,.125*sin(3*t))
+   tome.root.scale.setScalar(.474-.13*turn);tome.tick(t,ease(t,.97,2.07))
+   blue.position.copy(tome.root.position);blue.position.y+=.91;blue.position.z+=.43
+   blue.intensity=3.3+2.17*sin(4.92*t)**2
+   gate.visible=summon>0;gate.position.set(1.34,.14,-1.54)
+   gate.scale.set(.005+.995*summon,1,1);gate.rotation.y=-.24
+   hinges[0].rotation.y=1.95*open;hinges[1].rotation.y=-1.95*open
+   torch.position.set(1.27,1,-.54);torch.intensity=summon*(3+22*open)
+   for(let i=0;i<135;i++){
+    const u=(t*.44+i*.618)%1,a=i*3.59+t,r=.75+u*1.72
+    const size=(.013+.024*sin(i*3.77)**2)*sin(u*pi)*enter
+    tmp.position.set(1+sin(a)*r+(i%3===0?-2:0),u*4.5-2,cos(a)*r*.76)
+    tmp.rotation.set(t,i,t+i);tmp.scale.set(size,size*(1+1.7*summon),size);tmp.updateMatrix()
+    embers.setMatrixAt(i,tmp.matrix)
+   }
+   embers.instanceMatrix.needsUpdate=true
+   gl.autoClear=false;gl.clearDepth();gl.render(world,eye);gl.autoClear=true
+  }
+  function dispose(){
+   for(const m of meshes)m.dispose()
+   embers.dispose();cube.dispose();lit.dispose();plank.dispose()
+   // makePuppet shares its bone geometries with every other wizard.
+   mage.tip.material.dispose();tome.dispose();world.clear()
+  }
+  return {draw,dispose}
+ }
+ let blast=null,passage=null,full=true,orbital=11.57,home=false
+ const threshold=6.05,homeTime=4.85
+ function beginDawn(longTake){
+  full=longTake;orbital=longTake?11.57:2.22;home=false
+  fx.length=particles.length=labels.length=0;drawBits();spellWake.reset();spellStage.reset();drawVoxelFx()
+  blast=makeExtinction(spells[lastSlot]||spells[0])
+  passage=makePassage()
+ }
+ function returnCues(a,b){
+  const q=orbital
+  cues(a,b,[[q+.88,'select',.29],[q+4.04,'chain',.51],[q+4.74,'web',.44],[q+5.58,'sonic',.51],[q+8.45,'select',.24]])
+ }
+ function clearBlast(){
+  passage?.dispose();passage=null
+  blast?.dispose();blast=null
  }
  function drawDawn(clock,still){
-  const {tome,hemi,eye,start,cx,cz,at,sky,key,haze,gold,mist,rise}=shot
-  const t=still?2.57:clock,u=ease((t-.08)/4.2),mix=1-(1-u)**3,light=ease(t/2.71)
-  const {x,z}=player
-  now=at+t
-  repaintModels()
-  puppet.root.rotation.y=player.yaw+Math.atan2(sin(.06-player.yaw),cos(.06-player.yaw))*ease(t/1.43)
-  puppet.pose(t,0,false,.64*sin(pi*u),0,false)
-  tome.root.position.set(x+.17,lerp(.12,1.6,ease(t/2.15)),z+1.91)
-  tome.root.scale.setScalar(.414*ease(t/1.35))
-  tome.root.rotation.set(.2,-.47,.08);tome.tick(t-dawnTime,0)
-  eye.position.set(lerp(start.x,x+1.23,mix),lerp(start.y,3.9,mix),lerp(start.z,z+3.43,mix))
-  eye.aspect=aspect;eye.fov=lerp(cam.fov,aspect<.94?63:41,mix);eye.updateProjectionMatrix()
-  eye.lookAt(lerp(cx,x+.14,mix),1.74*mix,lerp(cz,z+1.84,mix))
-  sun.color.copy(key).lerp(gold,light);sun.intensity=1.84+light*1.04
-  hemi.color.copy(sky).lerp(rise,light);hemi.intensity=1.63+.42*light
-  drawVoxelFx()
-  scene.fog.color.copy(haze).lerp(mist,light);scene.background.copy(scene.fog.color)
-  scene.fog.near=lerp(viewRange+2,3.1,mix);scene.fog.far=scene.fog.near+lerp(30,15,mix)
-  gl.render(scene,eye)
-  $('.reelCaption').style.opacity=$('.reelTitle').style.opacity=ease(t/.35)*(1-ease((t-3.49)/.56))
-  $('#veil').style.opacity=.89*ease((t-3.93)/.42)
+  const t=clock-orbital
+  if(t<threshold){
+   const movie=full?clock:still?(t<-.95?8.55:11.57):9.35+clock
+   blast.draw(t>0?11.57+t*.63:movie)
+   if(t>0)passage.draw(t,still)
+  }else{
+   if(!home){
+    clearBlast();home=true
+    $('#flare').style.opacity=0
+    if(!test){earthMusic.title();earthMusic.mode('dawn')}
+   }
+   libraryGate.draw((t-threshold)/homeTime,true,still)
+  }
+  subtitle(returning,t,still)
+  const veil=$('#veil')
+  veil.style.background=t>10?'#120f22':'#fff1c4'
+  veil.style.opacity=still?0:Math.max(fade(t,5.57,6.6,.46),ease(t,10.34,10.9))
  }
- function endDawn(){shot.tome.dispose();shot=null}
- return {draw,clear,props,soundCues,captions,duration,beginDawn,drawDawn,endDawn,dawnTime}
+ function endDawn(){
+  clearBlast();libraryGate.dispose()
+ }
+ return {draw,clear,soundCues,captions,duration,beginDawn,drawDawn,endDawn,returnCues,
+  get dawnTime(){return orbital+threshold+homeTime}}
 })()
 
 ;
@@ -76319,7 +76903,7 @@ const cinema=(()=>{
   for(const k in prefs)if(typeof raw?.[k]==='boolean')prefs[k]=raw[k]
  }catch{}
  const persist=()=>{try{localStorage.setItem(save,JSON.stringify(prefs))}catch{}}
- let stage3=null,keys3=null,flight=null,initialMemory=null,target=0,clock=0,last=0,frame=0,page='',force=false,fromDawn=false,px=0,py=0,x=0,y=0
+ let stage3=null,keys3=null,flight=null,initialMemory=null,target=0,clock=0,last=0,frame=0,page='',force=false,px=0,py=0,x=0,y=0
  const introTime=8.4,flightTime=3.2,fallTime=.95
  const active=()=>['intro','menu','voyage','arrival','screening','dawn'].includes(mode)
  const sat=v=>clamp(v,0,1),smooth=v=>(v=sat(v),v*v*(3-2*v))
@@ -76354,8 +76938,7 @@ const cinema=(()=>{
    if(clock>=lastReel.duration){finishScreening();return}
    lastReel.soundCues(old,clock)
   }else if(mode==='dawn'){
-   if(old<.52&&clock>=.52)sound('web',.38)
-   if(old<3.62&&clock>=3.62)sound('chain',.49)
+   lastReel.returnCues(old,clock)
    if(clock>=lastReel.dawnTime){finishDawn();return}
   }else if(mode==='voyage'){
    if(old<.3&&clock>=.3)sound('web',.4)
@@ -76383,7 +76966,7 @@ const cinema=(()=>{
      const a=i===scene?smooth(frac*6)*smooth((1-frac)*6):0
      line.style.opacity=a;line.style.transform='translateY('+((1-a)*9)+'px)'
     }
-    $('#veil').style.opacity=Math.max(fromDawn?.89*(1-smooth(t/.54)):.75*(1-smooth(t/.37)),.39*Math.exp(-(((t-2.65)/.091)**2)),.32*Math.exp(-(((t-5.65)/.14)**2)))
+    $('#veil').style.opacity=Math.max(.75*(1-smooth(t/.37)),.39*Math.exp(-(((t-2.65)/.091)**2)),.32*Math.exp(-(((t-5.65)/.14)**2)))
     progress(clock/introTime)
    }
   }else if(mode==='screening'){
@@ -76439,37 +77022,45 @@ const cinema=(()=>{
     ['Nine Earths','穿越九个地球，清除异界法师。'],
     ['The Choice','他们的世界能否幸存，由你决定。']
    ].map(([en,cn])=>'<div class="proLine"><small lang="en">'+en+'</small><strong>'+cn+'</strong></div>').join('')+'</section>'
-  if(fromDawn)$('#veil').style.background='#fff0c9'
   $('#skipCine').onclick=endIntro;bindSound();begin()
  }
  function endIntro(){
   if(mode!=='intro')return
-  fromDawn=force=false
+  force=false
   menu()
  }
  function screening(){
   host('screening');keys3=makeTitleKeys()
   overlay.innerHTML=skip+soundButton+lastReel.captions
+  if(!test)earthMusic.title()
+  if(!muted&&!navigator.userActivation?.hasBeenActive){
+   const tip=document.createElement('button')
+   tip.id='hearStory';tip.textContent='点击开启声音'
+   overlay.appendChild(tip)
+   tip.onclick=()=>{activate();earthMusic.adjust();tip.remove()}
+  }
   $('#skipCine').onclick=finishScreening
   bindSound();begin()
  }
  function finishScreening(){
   if(mode!=='screening')return
-  dispose();lastReel.clear();shiftMode('field');demo.firstTake()
+  lastReel.clear();dispose();shiftMode('field');earthMusic.play(3);demo.firstTake()
  }
  function dawn(){
   host('dawn');keys3=makeTitleKeys()
-  overlay.innerHTML=skip+soundButton+lastReel.beginDawn()
+  overlay.innerHTML=skip+soundButton+'<div id="flare"></div>'+lastReel.captions
+  earthMusic.mode('movie')
+  lastReel.beginDawn(prefs.afterBoss&&!reduced.matches)
   $('#skipCine').onclick=finishDawn
   bindSound();begin()
  }
  function finishDawn(){
   if(mode!=='dawn')return
-  dispose();lastReel.endDawn();demo.exit()
+  lastReel.endDawn();dispose();demo.exit()
  }
  function summon(){
-  if(prefs.afterBoss&&!reduced.matches){fromDawn=true;intro()}
-  else menu()
+  menu()
+  overlay.classList.add('homecoming')
  }
  function cancelErase(){
   menu('options')
@@ -76501,7 +77092,7 @@ const cinema=(()=>{
     cancel.focus({preventScroll:true});redraw();return
    }
    cancel.disabled=confirm.disabled=true
-   status.textContent='存档已删除，正在返回主菜单…'
+   status.textContent='存档已删除，正在进入图书馆…'
    // Recreate both the campaign and tutorial closures from the empty save.
    location.reload()
   }
@@ -76519,11 +77110,11 @@ const cinema=(()=>{
     '<h3>初始记忆 · 投放前任选一段</h3><p>'+(slots.length?slots.map(m=>esc(m.name)).join('　·　'):'完成灭世仪式，开启三个记忆宝箱。')+'</p>'+
     '<h3>无限地球</h3><p>'+(!earthMosaic.unlocked(data.worlds)?'九个地球各完成一次灭世结算后解锁。':best.wave?'生存 '+formatRunTime(best.time)+'　击杀 '+best.kills+'　最高第 '+best.wave+' 波':'已解锁，可在星图中发起挑战。')+'</p><button id="lastVision">预览灭世演出</button>'+back+'</div>'
   }else if(page==='options'){
-   const settings=[['sound','游戏声音',!muted],['music','背景音乐',earthMusic.enabled],['repeat','暴君战后播放序章',prefs.afterBoss],['travel','穿越动画',prefs.travel]]
+   const settings=[['sound','游戏声音',!muted],['music','背景音乐',earthMusic.enabled],['repeat','教学爆星长镜头',prefs.afterBoss],['travel','穿越动画',prefs.travel]]
    content='<div class="menuSub"><small lang="en">Settings</small><h2>游戏设置</h2>'+
     settings.map(([action,title,on])=>'<button data-pref="'+action+'" aria-pressed="'+on+'"><span>'+title+'</span><b>'+(on?'开':'关')+'</b></button>').join('')+
     '<button id="openBindings" aria-haspopup="dialog"><span>键位设置</span><b>›</b></button>'+
-    '<p>'+(reduced.matches?'已跟随系统减少动效，序章可手动重播。':'按 Esc 跳过动画，'+esc(bindings.label('mute'))+' 切换声音。')+'</p>'+
+    '<p>'+(reduced.matches?'已跟随系统减少动效，教学剧情保留对白。':'按 Esc 跳过动画，'+esc(bindings.label('mute'))+' 切换声音。')+'</p>'+
     '<button id="eraseSave" aria-haspopup="dialog">删除存档</button>'+back+'</div>'
   }else if(page==='erase'){
    content='<section class="menuSub" role="alertdialog" aria-modal="true" aria-labelledby="eraseHeading" aria-describedby="eraseScope eraseWarning">'+
@@ -76535,7 +77126,7 @@ const cinema=(()=>{
     '<p role="status" id="eraseStatus"></p></section>'
   }else{
    content='<div class="proTitle"><div class="proLatin" lang="en">Starbreaker</div><h1>碎星法师</h1><div class="proRule"><i></i>九界远征<i></i></div></div>'+
-    '<div class="proActions">'+demo.menuButtons()+'<button id="openLedger">远征记录</button><button id="openOptions">游戏设置</button><button id="replayIntro">重温序章</button></div>'
+    '<div class="proActions">'+demo.menuButtons()+'<button id="openLedger">远征记录</button><button id="openOptions">游戏设置</button><button id="replayIntro">重温密令</button></div>'
   }
   overlay.innerHTML='<div id="titlePanel" class="'+page+'">'+content+'</div>'+(page!=='options'&&page!=='erase'?soundButton:'')
   bindSound()
@@ -76567,7 +77158,15 @@ const cinema=(()=>{
  }
  function boot(){
   if(test||campaign.archive.pending){campaign.home();return}
-  menu()
+  // Old campaigns and completed lessons keep their normal menu. A fresh
+  // visit goes straight through the library door, even after a save reset.
+  const stamp='sigil.zombie.lesson.v1'
+  let first=true
+  try{first=!localStorage.getItem(stamp)&&!localStorage.getItem('sigil.earth.archive.v1')}catch{}
+  if(first||new URLSearchParams(location.search).get('story')==='1'){
+   demo.start(true)
+   if(first)try{localStorage.setItem(stamp,'seen')}catch{}
+  }else menu()
  }
  function back(){
   if(mode!=='atlas'||starMotion.busy)return
@@ -76646,7 +77245,8 @@ const cinema=(()=>{
   return true
  }
  function wake(){
-  if((mode==='intro'||mode==='menu')&&!muted&&earthMusic.enabled)earthMusic.adjust()
+  if(active()&&!muted&&earthMusic.enabled)earthMusic.adjust()
+  if(mode==='screening')$('#hearStory')?.remove()
  }
  addEventListener('pointerdown',wake);addEventListener('keydown',wake)
  addEventListener('pointermove',e=>{if(mode==='menu'){x=e.clientX/innerWidth-.5;y=e.clientY/innerHeight-.5}})
@@ -76987,7 +77587,7 @@ const demoBook=(()=>{
 // A short, replayable expedition with its own arena and director. It uses the
 // normal spell interpreter, book, resources and crystals, never archive writes.
 const demo=(()=>{
- const stamp='sigil.zombie.lesson.v1',quota=160
+ const stamp='sigil.zombie.lesson.v1',quota=160,channelTime=3.2,altarRadius=3
  const skin=['街头丧尸','疾奔者','感染警员','失控病患','重装感染者']
  const card=document.createElement('section')
  card.id='lessonCard';card.hidden=true;$('#hud').appendChild(card)
@@ -76999,7 +77599,7 @@ const demo=(()=>{
   const learn=entry('startDemo','新手演示',!mastered),play=entry('startJourney','开始远征',mastered)
   return mastered?play+learn:learn+play
  }
- const free=()=>['ready','horde','boss'].includes(phase)
+ const free=()=>['ready','horde','boss','altar'].includes(phase)
  const frozen=()=>!['horde','boss'].includes(phase)
  const bookTip=()=>touch?'点魔法书':'按 '+bindings.label('book')
  const moveTip=()=>touch?'拖动左下摇杆移动':bindings.moveHint()+' 移动　'+bindings.label('jump')+' 跳跃'
@@ -77013,17 +77613,21 @@ const demo=(()=>{
    prove:['第二幕　·　验证你的判断',touch?'再点火球，观察它的选择':'按左键或 '+keys[0]+' 再发一颗火球','击倒就分裂追踪，否则释放连锁闪电'],
    ready:['第三幕　·　全书解锁','自由搭配，试出你的法术','刚才的火球　分裂 '+stats.yes+' 次　闪电 '+stats.no+' 次'],
    horde:[flanked?'第二波　·　小心两侧':'第三幕　·　尸潮来袭','击倒丧尸，引出暴君',tab+' 随时改写法术'],
-   boss:['施法者确认　·　丧尸电影地球之王','丧尸暴君',''],
-   win:['终幕　·　黎明','丧尸暴君已倒下','时间恢复流动']
+   boss:['丧尸电影地球之王','丧尸暴君',''],
+   altar:['终幕　·　丧尸暴君已倒下','走进金色法阵',''],
+   win:['终幕　·　爆星仪式','正在吟诵灭世魔法','']
   }
   const data=steps[phase]
   card.hidden=!data
   if(!data)return
   card.dataset.scene=phase
-  card.innerHTML='<small>'+data[0]+'</small><strong>'+data[1]+(phase==='horde'||phase==='boss'?'<span id="lessonCount"></span>':'')+'</strong>'+
+  const meter=['horde','boss','win'].includes(phase)
+  card.innerHTML='<small>'+data[0]+'</small><strong>'+data[1]+(meter?'<span id="lessonCount"></span>':'')+'</strong>'+
    (data[2]?'<div>'+data[2]+'</div>':'')+
-   (phase==='boss'||phase==='horde'?'<div class="lessonBar"><i></i></div>':'')+
-   (phase==='ready'?'<div id="reelSpell">魔法书解读出暴君的咒语<br><b>「如果我还活着，就重放这一夜。」</b></div><div class="lessonPlay"><button id="tryBook">自由改写</button><button id="unleash">迎战尸潮</button></div>':'')
+   (meter?'<div class="lessonBar"><i></i></div>':'')+
+   (phase==='altar'?'<button id="igniteRitual" disabled>'+(touch?'':esc(bindings.label('ritual'))+'　')+'启动爆星仪式</button>':'')+
+   (phase==='ready'?'<div class="lessonPlay"><button id="tryBook">自由改写</button><button id="unleash">迎战尸潮</button></div>':'')
+  if(phase==='altar')$('#igniteRitual').onclick=ignite
   if(phase==='ready'){
    $('#tryBook').onclick=inventory
    $('#unleash').onclick=unleash
@@ -77033,7 +77637,7 @@ const demo=(()=>{
   phase=id;age=deadline=doneAt=0
   document.body.dataset.tutorial=id
   clearInput();describe()
-  $('#status b').textContent=free()?'大法师':'见习法师'
+  $('#status b').textContent=free()||id==='win'?'大法师':'见习法师'
   $('#learned').textContent=free()?'全部碎片可用':id==='write'?'点击改写火球':'新手演示'
   if(!free()){player.mp=manaCap();cool.fill(0);player.safe=1.5}
  }
@@ -77058,6 +77662,11 @@ const demo=(()=>{
    spawnAt(player.x+side*7.1,player.z-11.3,1,24)
   }
   if(trial){line(7,player.z-13.4);line(8,player.z-15.5)}
+  else if(phase==='screening'){
+   // Continue the airborne crowd right down the avenue. Leave a clean lane
+   // to the first target so one spell still opens the lesson.
+   for(let i=0;i<5;i++)line(15,player.z-12.8-i*1.91,1.78,i%2?.4:-.4)
+  }
  }
  function center(){
   Object.assign(player,{x:0,y:0,z:18,yaw:pi,mp:manaCap(),hp:100,vy:0,ground:0})
@@ -77069,8 +77678,9 @@ const demo=(()=>{
   cool.fill(0);chanting=null
   if(!test)WarAudio.cancel()
  }
- function start(){
-  activate();prevScale=fieldScale;fieldScale=1;lens()
+ function start(auto=false){
+  if(!auto)activate()
+  prevScale=fieldScale;fieldScale=1;lens()
   campaign.deploy(1,0xdead11,true)
   cinema.screening()
  }
@@ -77137,6 +77747,101 @@ const demo=(()=>{
   }
   wave(player,0x91eaff,7,.5,true);float(player,'演示保护 · 恢复生命','#affaff',true,3)
  }
+ function revealAltar(){
+  // Keep the glyph on the open road even if the tyrant fell on a sidewalk.
+  // At the north boundary, guide the player sideways rather than off the map.
+  const site={x:clamp(player.x,-10,10),z:Math.max(-5.5,player.z-5.5)}
+  if(dist(site,player)<5)site.x=player.x-Math.sign(player.x||1)*5.5
+  Object.assign(campaign.data,{site,bossDown:true,seals:3})
+  stageAt('altar')
+  for(const e of foes){burst(e,0xffcb52,4,3);e.hp=0}
+  clearStage();wave(boss,0xffb84a,22,1.2,true);burst(boss,0xffc330,80,8,2)
+  hitPause=.14;shake=.48;flash=.32;player.hp=100
+  if(!test)WarAudio.boom(1)
+ }
+ function ignite(){
+  if(phase!=='altar'||mode!=='field')return
+  const s=campaign.data
+  if(dist(player,s.site)>altarRadius){
+   float(player,'先走进金色法阵','#ffdb72',true,3)
+   return
+  }
+  clearStage();stageAt('win')
+  s.ritual=true;s.progress=0
+  wave(s.site,0xffdd85,5.8,.65,true)
+  if(!test)WarAudio.charge(spells[lastSlot],channelTime)
+ }
+ function channel(dt){
+  const s=campaign.data,{x,z}=s.site
+  const pull=Math.min(1,dt*10)
+  player.x=lerp(player.x,x,pull);player.z=lerp(player.z,z,pull)
+  player.yaw+=Math.atan2(-sin(player.yaw),cos(player.yaw))*pull
+  player.attack=.54+.09*sin(age*4)
+  const beat=Math.floor(s.progress*3)
+  s.progress=Math.min(1,age/channelTime)
+  if(Math.floor(s.progress*3)>beat){
+   wave(s.site,0xffd254,4.3+beat*1.2,.6,true)
+   burst(s.site,0xffef9b,16,4,2)
+   shake=.1+beat*.07
+   if(!test)WarAudio.element(['light','thunder','fire'][beat],0)
+  }
+  if(s.progress>=1)finish()
+ }
+ // A scaled-down street ritual. The three seals rise in sequence and their
+ // strands meet at a single spark above the caster as the camera takes over.
+ function draw(){
+  if(phase!=='altar'&&phase!=='win')return
+  const {site,progress:p}=campaign.data,{x,z}=site
+  const gold=0xffb036,cream=0xfff3a8,white=0xffffed,ink=0x361a31,blue=0x78eeff
+  const channeling=phase==='win',inside=channeling||dist(site,player)<=altarRadius
+  const r=altarRadius,t=now,axis=.16*t+p*p*pi
+  for(let i=0;i<48;i++){
+   const a=i*tau/48,s=sin(a),c=cos(a),X=x+s*r,Z=z+c*r
+   const long=i%4===0
+   vox(X,.07,Z,.41,.08,long?.67:.34,ink,0,a)
+   vox(X,.125,Z,.33,.066,long?.49:.18,i<48*p?white:long?cream:gold,0,a)
+   const b=a+axis
+   vox(x+sin(b)*2.56,.08,z+cos(b)*2.56,.32,.072,.067,inside?blue:cream,0,b)
+  }
+  for(let i=0;i<6;i++){
+   const a=axis+i*pi/3,b=a+tau/3
+   voxLine(x+sin(a)*2.48,.13,z+cos(a)*2.48,x+sin(b)*2.48,.13,z+cos(b)*2.48,.087,i%2?gold:cream)
+  }
+  // The orbital shot keeps the street ring, then takes over the spark
+  // itself. Its close camera would otherwise look through a fixed seal.
+  if(mode==='dawn')return
+  const h=3.45+1.22*p+.14*sin(t*4)
+  for(let i=0;i<3;i++){
+   const a=pi+i*tau/3,s=sin(a),c=cos(a),X=x+s*r,Z=z+c*r
+   const k=clamp(3*p-i,0,1),y=1.16+.16*sin(t*3+i)+2.16*k
+   vox(X,.25,Z,.62,.31,.62,ink,0,pi/4)
+   vox(X,.43,Z,.48,.11,.48,cream,0,pi/4)
+   vox(X,y,Z,.62,.62,.22,k>0?blue:gold,0,.38*sin(t+i),pi/4)
+   vox(X,y,Z,.36,.36,.32,white,0,.38*sin(t+i),pi/4)
+   if(k>0){
+    voxLine(X,.47,Z,X,y,Z,.065+.054*k,blue)
+    voxLine(X,y,Z,lerp(X,x,k),lerp(y,h,k),lerp(Z,z,k),.093,cream)
+   }
+  }
+  if(!inside){
+   const a=angle(player,site),d=dist(player,site)-r
+   for(let v=1.08+(t*1.9)%1.2;v<d-.09;v+=1.2){
+    const u=player.x+sin(a)*v,w=player.z+cos(a)*v
+    for(const k of [-.74,.74])voxLine(u,.19,w,u-.53*sin(a+k),.19,w-.53*cos(a+k),.13,cream)
+   }
+  }else if(channeling){
+   const w=.27+.64*p
+   vox(x,h,z,w,w,w,white,t*2,t*3,pi/4)
+   vox(x,h,z,w*.27,2.44*w,w*.26,cream)
+   vox(x,h,z,2.37*w,w*.23,w*.27,cream)
+  }
+  for(let i=0;i<(channeling?72:18);i++){
+   const f=(.69*t+i*.432)%1,a=i*2.4+t+f*2.1
+   const radius=channeling?r*(1-f):r+.15*sin(a),w=.119*sin(f*pi)
+   vox(x+sin(a)*radius,.19+(channeling?h:1.83)*f,z+cos(a)*radius,w,1.8*w,w,i%3?cream:blue,0,a,.46)
+  }
+  voxelLight(x,2,z,0xffb328,7+8*p+sin(t*4),7.5)
+ }
  function tick(dt){
   age+=dt
   player.x=clamp(player.x,-20,20);player.z=clamp(player.z,-8,26)
@@ -77151,12 +77856,8 @@ const demo=(()=>{
    if(!doneAt)doneAt=age+1.75
    if(age>doneAt)unlock()
   }else if(phase==='horde'||phase==='boss'){
-   if(complete){
-    stageAt('win')
-    for(const e of foes){burst(e,0xffcb52,4,3);e.hp=0}
-    clearStage();wave(boss,0xffb84a,22,1.2,true);burst(boss,0xffc330,80,8,2)
-    hitPause=.14;shake=.48;flash=.32;player.hp=100
-   }else if(phase==='horde'&&total>=quota)summonKing()
+   if(complete)revealAltar()
+   else if(phase==='horde'&&total>=quota)summonKing()
    else if(phase==='horde'&&!flanked&&total>=68){
     flanked=true
     for(const side of [-1,1])for(let i=0;i<27;i++){
@@ -77176,14 +77877,24 @@ const demo=(()=>{
     }
     next=age+(king?4.6:1.48)
    }
-  }else if(phase==='win'&&age>.85)finish()
+  }else if(phase==='win')channel(dt)
   // Walking far away or using an unexpected slot must never exhaust targets.
   if((phase==='fire'||phase==='ice'||phase==='prove'&&!doneAt)&&!nearest(player,17))practice()
  }
  function hud(){
-  if(phase==='horde'||phase==='boss'){
-   const king=phase==='boss',v=king?boss.hp:Math.min(total,quota),max=king?boss.max:quota
-   const label=king?Math.ceil(100*v/max)+'%':v+' / '+max
+  if(phase==='altar'){
+   const button=$('#igniteRitual'),d=dist(player,campaign.data.site),inside=d<=altarRadius
+   if(button.disabled===inside){
+    button.disabled=!inside
+    if(inside&&mode==='field')sound('selectUI',.65)
+   }
+   const label=inside?'法阵已就绪':'走进金色法阵　'+Math.ceil(d-altarRadius)+' 格'
+   if(card.querySelector('strong').textContent!==label)card.querySelector('strong').textContent=label
+  }
+  if(phase==='horde'||phase==='boss'||phase==='win'){
+   const king=phase==='boss',casting=phase==='win'
+   const v=king?boss.hp:casting?campaign.data.progress:Math.min(total,quota),max=king?boss.max:casting?1:quota
+   const label=casting?Math.floor(v*100)+'%':king?Math.ceil(100*v/max)+'%':v+' / '+max
    const count=$('#lessonCount')
    if(count&&count.textContent!==label){
     count.textContent=label;$('.lessonBar i').style.width=100*v/max+'%'
@@ -77193,7 +77904,7 @@ const demo=(()=>{
   if($('#learned').textContent!==t)$('#learned').textContent=t
  }
  function exit(){
-  const won=phase==='win'
+  const won=phase==='win'&&campaign.data.progress>=1
   demoBook.reset();zombies.reset();demoStreet.stop()
   phase='';boss=null;card.hidden=true;delete document.body.dataset.tutorial
   $('#openBook').setAttribute('aria-label',original)
@@ -77207,12 +77918,13 @@ const demo=(()=>{
   cinema.dawn()
  }
  function pause(){
-  if(phase==='win')return
   if(mode==='pause'){overlay.hidden=true;overlay.innerHTML='';shiftMode('field');return}
   if(mode!=='field')return
   shiftMode('pause')
   function menu(){
-   dialog('丧尸电影地球','<p>新手演示　·　不会改变远征存档</p><div class="manual">'+moveTip()+'<br>'+(free()?bookTip()+' 可随时改写，击败丧尸暴君。':'完成施法练习，给火球写下第一条判断。')+'</div>','<button class="gold" id="resume">继续演示</button><button id="pauseBindings">键位设置</button><button id="exitDemo">返回主菜单</button>')
+   const goal=phase==='altar'?'走进金色法阵，'+(touch?'点按钮':'按 '+esc(bindings.label('ritual')))+' 启动爆星仪式。':
+    phase==='win'?'继续演示，完成爆星仪式。':free()?bookTip()+' 可随时改写，击败丧尸暴君。':'完成施法练习，给火球写下第一条判断。'
+   dialog('丧尸电影地球','<p>新手演示　·　不会改变远征存档</p><div class="manual">'+moveTip()+'<br>'+goal+'</div>','<button class="gold" id="resume">继续演示</button><button id="pauseBindings">键位设置</button><button id="exitDemo">返回主菜单</button>')
    $('#resume').onclick=pause;$('#exitDemo').onclick=exit
    $('#pauseBindings').onclick=()=>bindings.open(()=>{describe();hud();menu()})
   }
@@ -77220,13 +77932,18 @@ const demo=(()=>{
  }
  function key(e){
   if(mode==='book')return false
+  if(phase==='altar'&&mode==='field'&&bindings.matches('ritual',e.code)){
+   e.preventDefault()
+   if(!e.repeat){activate();ignite()}
+   return true
+  }
   if(phase==='ready'&&mode==='field'&&(e.code==='Enter'||bindings.matches('ritual',e.code))&&e.target.id!=='tryBook'){
    e.preventDefault();if(!e.repeat)unleash();return true
   }
   return false
  }
- return {start,menuButtons,setup,firstTake,exit,cast,tick,hud,key,down,recover,inventory,lessonDone,pause,
-  state:()=>({phase,total,quota,boss:boss?.id,age}),get phase(){return phase},get frozen(){return frozen()}}
+ return {start,menuButtons,setup,firstTake,exit,cast,tick,hud,draw,key,down,recover,inventory,lessonDone,pause,
+  state:()=>({phase,total,quota,boss:boss?.id,age,site:phase?campaign.data?.site:null}),get phase(){return phase},get frozen(){return frozen()}}
 })()
 
 ;
