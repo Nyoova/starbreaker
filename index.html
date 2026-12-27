@@ -61119,7 +61119,7 @@ function shapeList(school){return [...new Set(schools[school][3].flatMap(id=>pat
 const tests={
  startNear:['起步时有敌人',0,'记住释放瞬间，出发点周围 4 格内是否有活着的敌人。'],
  kill:['击倒目标',0,'这次直接命中是否击倒了目标？'],
- wet:['目标已浸湿',0,'命中前已被水浸湿。'],
+ wet:['目标已浸湿',0,'涉水或中了水系法术，命中前仍处于浸湿状态。'],
  burn:['目标在燃烧',0,'命中前正处于燃烧状态。'],
  marked:['目标有破绽',0,'预言系揭示的弱点仍在生效。'],
  summoned:['有召唤物',0,'场上还有我方召唤物。'],
@@ -63042,6 +63042,7 @@ const earthFoes=(()=>{
   if(e.sigTimer>0||e.wind>0||e.cd>0||e.ice>0||e.mindControlled||e.k!=='k'&&time<next)return false
   const focus=waveTarget(e),d=focus?dist(e,focus):Infinity
   if(!focus||focus.guard||d>[0,15,9.65,11,13,11,15,3.4,12.5,10][theme])return false
+  if((theme===2||theme===6||theme===7||theme===9)&&typeof combatWall==='function'&&combatWall(e,focus,.07,.65))return false
   begin(e,d,focus)
   return true
  }
@@ -63457,7 +63458,7 @@ const legions=(()=>{
  ]
  const duties=[
   '近身缠斗，成群包围施法者。','保持距离，沿瞄准线发射投射物。','正面减伤，同时掩护附近同伴。绕后或冻结可破盾。',
-  '先从侧翼包抄，再沿红线突刺。','优先治疗附近生命比例最低的同伴。','沿警示线冲破障碍，落地重击。跳起可避开。',
+  '绕开掩体，从侧翼沿红线突刺。','寻找前排掩护，优先治疗视野内重伤同伴。','留出助跑距离再沿警示线冲锋，落地重击。跳起可避开。',
   '在脚下布置减速陷阱，跳过触发时刻。','鼓舞周围同伴，加快移动和攻击。','从远处轰击标记区域，爆炸会破坏掩体。'
  ]
  const special=[
@@ -63490,7 +63491,8 @@ const legions=(()=>{
  const base={g:26,a:36,o:68,b:96},defaultRole={g:0,a:1,o:2,b:5}
  const tint=[0,0x64dcff,0xfca637,0x5affae,0xffe688,0xe99fff,0x4ce5ff,0xff477c,0xffb43d,0xff6c19]
  let nextThreat=0,nextAce=0
- function reset(){nextThreat=nextAce=0;player.slow=0}
+ const warnings=[],posts=new WeakMap(),captains=new WeakMap()
+ function reset(){nextThreat=nextAce=0;warnings.length=0;player.slow=0}
  function init(e,role){
   if(e.rank||e.k==='k')return e
   const n=Number.isInteger(role)&&role>=0&&role<=9?role:defaultRole[e.k]??0
@@ -63507,16 +63509,35 @@ const legions=(()=>{
  }
  const able=e=>e&&e.hp>0&&!e.mindControlled&&!e.rank
  const ready=e=>able(e)&&!(e.ice>0)&&!(e.lift>.55)
+ const front=f=>f.role===2||f.role===0||f.role===5||f.role===9&&(f.earth===2||f.earth===9)
+ const rear=f=>f.role===1||f.role===4||f.role===6||f.role===7||f.role===8
+ const sight=(a,b)=>!combatWall(a,b,.09,.78)
+ function command(f){
+  const c=captains.get(f)
+  if(!c)return false
+  if(c.leader.order===c.order&&ready(c.leader)&&time-c.order.last<=.2&&ready(f))return true
+  captains.delete(f)
+  return false
+ }
+ const available=f=>ready(f)&&f.role!==9&&!f.order&&!f.rite&&!f.wind&&!command(f)
  function allies(e,range,limit,filter,score){
-  // Only called on a pulse / skill wind-up, never per projectile or per tick.
-  const nearby=[]
+  // Formation pulses only need the best few candidates. Score each actor
+  // once and keep a sorted shortlist, even in large endless-mode waves.
+  const nearby=[],scores=[]
   for(const f of foes){
    if(f===e||!able(f)||!f.engaged||Math.abs(f.x-e.x)>range||Math.abs(f.z-e.z)>range)continue
-   if(dist(f,e)>range||filter&&!filter(f))continue
-   nearby.push(f)
+   const d=(e.x-f.x)**2+(e.z-f.z)**2
+   if(d>range*range||filter&&!filter(f))continue
+   const value=score?score(f):d
+   let i=nearby.length
+   if(i===limit&&value>=scores[i-1])continue
+   if(i===limit)i--
+   while(i>0&&value<scores[i-1]){
+    nearby[i]=nearby[i-1];scores[i]=scores[i-1];i--
+   }
+   nearby[i]=f;scores[i]=value
   }
-  if(nearby.length>1)nearby.sort((a,b)=>score?score(a)-score(b):dist(a,e)-dist(b,e))
-  return nearby.slice(0,limit)
+  return nearby
  }
  function heal(f,amount){
   const n=Math.min(f.max-f.hp,Math.ceil(amount))
@@ -63527,7 +63548,7 @@ const legions=(()=>{
  }
  function cover(e){
   const g=e.escort
-  return e.coverUntil>time&&ready(g)&&dist(e,g)<4.6?g:null
+  return e.coverUntil>time&&ready(g)&&dist(e,g)<4.6&&dist(g,player)<dist(e,player)+.85?g:null
  }
  function damage(e,d,source){
   if(!able(e)||d<=0)return d
@@ -63553,18 +63574,27 @@ const legions=(()=>{
  }
  function assist(e,r){
   if(r===2){
-   for(const f of allies(e,4.1,4,f=>f.role!==2)){
+   const team=allies(e,4.1,7,f=>f.role!==2&&(!cover(f)||f.escort===e),
+    f=>dist(e,f)+(rear(f)?-3:0)+f.hp/f.max)
+   let count=0
+   for(const f of team){
+    if(!sight(e,f))continue
     f.escort=e;f.coverUntil=time+.76
+    if(++count===4)break
    }
    e.tactic=.51
   }else if(r===4){
-   const f=allies(e,11,1,f=>f.hp<f.max,f=>f.hp/f.max)[0]
+   // Reserve a real wound before spending a healer's long cooldown. A
+   // second healer can pick a different ally during the same update.
+   const f=allies(e,11,5,f=>f.max-f.hp>=Math.min(7,.18*f.max)&&!(f.treated>time),
+    f=>f.hp/f.max).find(f=>sight(e,f))
    if(!f){e.tactic=.48;return}
-   e.tactic=3.35;e.attack=1
+   e.tactic=3.35;e.attack=1;f.treated=time+.72
    streak({...e,y:1.8},f,0x6fffcc,.36,false)
    heal(f,8+f.max*.15)
   }else if(r===7){
-   const friends=allies(e,8,6,f=>f.banner<=time)
+   const friends=allies(e,8,8,f=>ready(f)&&f.role!==7&&f.banner<=time)
+    .filter(f=>sight(e,f)).slice(0,6)
    if(!friends.length){e.tactic=.7;return}
    e.tactic=5.8;e.attack=1
    for(const f of friends){
@@ -63574,25 +63604,78 @@ const legions=(()=>{
    wave(e,0xffd249,7.9,.47);float(e,'鼓舞','#ffe478',true,2.74)
   }
  }
+ // Pick a nearby partner on a staggered pulse. Use a short local step
+ // only when exposed, then hand steering and obstacle avoidance back.
+ function formation(e,focus,d,dt){
+  const r=e.role,shield=r===2
+  if(d>15||e.recoverAt>time||shield&&d<3)return false
+  if((shield||r===4||r===7||r===6||r===8)&&!(e.postAt>time)){
+    e.postAt=time+.53+.034*(e.id%7)
+    const pick=shield?
+     allies(e,7,3,f=>ready(f)&&rear(f)&&(!cover(f)||f.escort===e),
+      f=>dist(e,f)+(f.role===4?-2:0)+f.hp/f.max):
+     allies(e,9,3,f=>ready(f)&&front(f),f=>dist(e,f)+(f.role===2?-4:0))
+    posts.set(e,pick.find(f=>sight(e,f)))
+  }
+  const partner=posts.get(e),f=ready(partner)&&partner.engaged?partner:null
+  const gap=r===8?7.1:r===4?5.9:r===6?4.9:r===7&&f?3.7:r===9&&(e.earth===1||e.earth===6)?4.8:0
+  let a,speed=2.52
+  if(e.slideUntil>time){
+   a=angle(e,focus)+e.flank*1.37
+  }else if(gap&&d<gap){
+   // Share the standard archer's retreat window. Getting chased cannot
+   // suppress a ranged unit's attack forever.
+   if(!(e.anchorUntil>time)){e.retreatUntil=time+.42;e.anchorUntil=time+1.72}
+   if(e.cd<=0&&!(e.retreatUntil>time))return false
+   a=angle(focus,e)+e.flank*.48
+  }else if(f&&shield&&dist(f,focus)<d+1.55){
+   // Intercept on the ally's threatened side rather than chasing their back.
+   const q=polar(f,angle(f,focus),2.23)
+   if(dist(e,q)<.62)return false
+   a=angle(e,q);speed=3.52
+  }else if(f&&gap&&dist(f,focus)<=d+1&&dist(f,focus)>2.4){
+   const q=polar(f,angle(focus,f)+e.flank*.48,2.81)
+   if(dist(e,q)<1.46||dist(q,focus)>10.5||e.k==='a'&&e.cd<=0&&d<9.3&&!(e.path?.wall))return false
+   a=angle(e,q)
+  }else return false
+  const wall=walk(e,dt*(e.vx+speed*sin(a)),dt*(e.vz+speed*cos(a)))
+  e.vx*=Math.exp(-dt*6);e.vz*=Math.exp(-dt*6);e.speed=.82
+  if(wall){
+   e.flank=-e.flank;e.recoverAt=time+.46;e.postAt=0;e.path=null
+  }
+  return true
+ }
  const point=p=>({x:p.x,z:p.z})
  function line(a,b,r=.62){return {a:point(a),b:point(b),r}}
  const circle=(p,r)=>({a:point(p),r})
  const free=(e,q)=>withinWorld(q,e.r)&&!obstacle(q.x,q.z,e.r+.025)
+ const lane=(e,q)=>!combatWall(e,q,e.r-.01,.05)
+ function sidestep(e){
+  // Do not poll every wall on every tick. Briefly change the angle, then
+  // let the shared pathfinder take over if no clear lane opens.
+  e.tactic=.47+.04*(e.id%4)
+  if(!(e.slideAt>time)){
+   e.slideUntil=time+.32;e.slideAt=time+1.45
+  }
+  return false
+ }
  function prepareAce(e,p){
   const q=p.aim,t=e.earth,a=p.dir
   const nearest=f=>dist(f,q)
   switch(t){
    case 1:
-    p.team=[e,...allies(e,11,3,ready,nearest)]
+    p.team=[e,...allies(e,11,6,available,nearest).filter(f=>sight(f,q)).slice(0,3)]
     p.zones=p.team.map(f=>line(f,q,.25))
     break
    case 2:
-    p.team=[e,...allies(e,9,3,f=>ready(f)&&f.k!=='a'&&!f.order&&!f.rite,nearest)]
+    p.team=[e,...allies(e,9,6,f=>available(f)&&front(f)&&nearest(f)>=2.6&&nearest(f)<=11,nearest)
+     .filter(f=>lane(f,q)).slice(0,3)]
     p.zones=p.team.map(f=>line(f,worldPoint(polar(f,angle(f,q),Math.min(12,dist(f,q)+1.5)),f.r),1.05))
     break
    case 3:{
-    const team=allies(e,11,3,f=>!f.savedByBell&&!(f.bell>time),f=>f.hp/f.max)
-    if(!team.length&&!e.savedByBell)team.push(e)
+    const team=allies(e,11,6,f=>!f.savedByBell&&!(f.bell>time),f=>f.hp/f.max)
+     .filter(f=>sight(e,f)).slice(0,3)
+    if(!team.length&&!e.savedByBell&&!(e.bell>time))team.push(e)
     for(const f of team){
      f.bell=time+7
      streak({...e,y:2.4},f,tint[3],.35,false);wave(f,tint[3],1.48,.37)
@@ -63602,7 +63685,7 @@ const legions=(()=>{
     return false
    }
    case 4:{
-    const n=allies(e,10,4,ready).length
+    const n=allies(e,10,4,ready).filter(f=>sight(f,e)).length
     for(const i of [0,-1,1,-2,2].slice(0,1+n)){
      const m=polar(q,a+pi/2,i*2.55)
      p.zones.push(line(polar(m,a,-5.5),polar(m,a,5.5),.69))
@@ -63610,31 +63693,60 @@ const legions=(()=>{
     break
    }
    case 5:{
-    p.partner=allies(e,12,1,f=>ready(f)&&!f.order&&!f.rite&&free(e,f)&&free(f,e),nearest)[0]
+    p.partner=allies(e,12,4,f=>available(f)&&front(f)&&nearest(f)+1<dist(e,q),nearest)
+     .find(f=>free(e,f)&&free(f,e)&&sight(f,q))
     const rear=polar(q,a,3.6)
-    p.exit=point(p.partner||(free(e,rear)?rear:e))
+    p.exit=point(p.partner||(free(e,rear)&&sight(rear,q)?rear:e))
+    if(!sight(p.exit,q))return sidestep(e)
     p.zones.push(circle(p.exit,1.5))
     break
    }
    case 6:{
-    const nodes=[e,...allies(e,13,3,ready,nearest),q]
-    for(let j=0;j<nodes.length;j++)p.zones.push(line(nodes[j],nodes[(j+1)%nodes.length],.62))
+    let node=e
+    for(const f of allies(e,13,5,available,nearest)){
+     if(!sight(node,f)||!sight(f,q))continue
+     p.zones.push(line(node,f));node=f
+     if(p.zones.length===3)break
+    }
+    p.zones.push(line(node,q))
+    if(node!==e)p.zones.push(line(q,e))
     break
    }
    case 7:p.zones.push(circle(q,3.3));break
    case 8:p.zones.push(circle(q,4.2));break
    case 9:
-    p.team=[e,...allies(e,11,3,ready,nearest)]
+    p.team=[e,...allies(e,11,3,available,nearest)]
     p.zones=p.team.map((f,i)=>circle(f,i?2.88:5.25))
+    if(!p.zones.some(z=>inside(z,q))){e.tactic=.37;return false}
     break
   }
   return true
  }
  function begin(e,focus,d){
   const r=e.role,t=e.earth,ace=r===9
+  const charge=r===3||r===5||ace&&t===2
+  if(charge&&d<(r===3?2.15:3.15)){e.tactic=.28;return false}
+  // Share a brief warning window per area, not a map-wide cooldown. A
+  // charge from a different flank can still complement a frontal rush.
+  const aimed=(r===8||r===6)&&typeof fieldBrain!=='undefined'&&e.id%2===0?
+   fieldBrain.lead(e,focus,r===8?.58:.37,r===8?2.55:1.65):focus
+  const key=charge?3:ace?10+t:r,dir=angle(e,aimed)
+  for(let i=warnings.length-1;i>=0;i--){
+   const w=warnings[i]
+   if(time>=w.until){warnings.splice(i,1);continue}
+   if(w.key===key&&dist(w.aim,aimed)<(charge?3:4)&&(!charge||cos(dir-w.dir)>.58)){
+    e.tactic=.21+(e.id%4)*.035;return false
+   }
+  }
+  // Artillery may fire indirectly if a nearby spotter sees the target.
+  // Soul bells and ninja exchanges check the participant's sight below.
+  const blocked=charge?!lane(e,focus):!(ace&&(t===3||t===5))&&!sight(e,aimed)
+  if(blocked){
+   if(r!==8||!allies(e,12,3,ready,f=>dist(f,aimed)).some(f=>sight(f,aimed)))return sidestep(e)
+  }
   const length=ace?[0,1.06,.99,.5,1.18,.94,1.27,1.05,1.6,1.31][t]:
    r===3?.49:r===5?.83:r===6?.94:1.38
-  const p={focus,aim:point(focus),start:point(e),dir:angle(e,focus),zones:[],left:length,length,last:time}
+  const p={focus,aim:point(aimed),start:point(e),dir,zones:[],left:length,length,last:time}
   if(ace){
    if(!prepareAce(e,p))return false
   }else if(r===3||r===5){
@@ -63643,6 +63755,9 @@ const legions=(()=>{
    if(r===5)p.zones.push(circle(end,2.5))
   }else p.zones.push(circle(p.aim,r===6?2.48:3.05))
   e.order=p;e.attack=.4
+  warnings.push({key,dir,aim:p.aim,until:time+length+.22})
+  if(p.team)for(const f of p.team)if(f!==e)captains.set(f,{leader:e,order:p})
+  if(p.partner)captains.set(p.partner,{leader:e,order:p})
   if(ace)nextAce=time+.62
   nextThreat=time+(ace?.29:r===3?.14:.25)
   if(typeof WarAudio!=='undefined'&&!test)WarAudio.warning(r===8||r===6,stereo(e.x))
@@ -63712,12 +63827,16 @@ const legions=(()=>{
   }
   switch(t){
    case 1:
-    for(const f of p.team)if(ready(f))shoot(f,q,f===e?1:0)
+    for(let i=0;i<p.team.length;i++){
+     const f=p.team[i]
+     if(!ready(f)||dist(f,p.zones[i].a)>.88||!sight(f,q))continue
+     shoot(f,q,f===e?1:0);f.cd=Math.max(f.cd,.72)
+    }
     break
    case 2:
     for(let i=0;i<p.team.length;i++){
      const f=p.team[i],z=p.zones[i]
-     if(!ready(f)||dist(f,z.a)>1.5||f!==e&&(f.order||f.rite))continue
+     if(!ready(f)||dist(f,z.a)>.88||f!==e&&(f.order||f.rite))continue
      if(rush(f,z,true)&&ground)strike(12)
      impact(f,1.03,c)
     }
@@ -63732,13 +63851,13 @@ const legions=(()=>{
     break
    case 5:{
     const f=p.partner
-    if(free(e,p.exit)&&(!f||ready(f)&&free(f,e))){
+    if(free(e,p.exit)&&(!f||ready(f)&&free(f,e)&&dist(f,p.exit)<.88)){
      burst(e,c,15,3.3)
      if(f){f.x=e.x;f.z=e.z;f.wind=0;f.cd=.42}
      e.x=p.exit.x;e.z=p.exit.z
      wave(e,c,1.5,.28,true)
     }
-    shoot(e,q,2)
+    if(sight(e,q))shoot(e,q,2)
     break
    }
    case 6:
@@ -63749,6 +63868,7 @@ const legions=(()=>{
     const drained=marked?strike(13):0
     impact(q,3.3,c)
     if(drained>0)for(const f of [e,...allies(e,10,4,g=>g.hp<g.max)]){
+     if(f.hp>=f.max||f!==e&&!sight(e,f))continue
      streak(player,f,c,.33,false)
      heal(f,drained*1.34)
     }
@@ -63759,7 +63879,7 @@ const legions=(()=>{
     if(marked&&ground)strike(10,.92)
     break
    case 9:
-    for(let i=0;i<p.team.length;i++)if(ready(p.team[i])){
+    for(let i=0;i<p.team.length;i++)if(ready(p.team[i])&&dist(p.team[i],p.zones[i].a)<.88){
      const z=p.zones[i]
      impact(z.a,z.r,c);smash(z.a,z.r)
      if(inside(z,player)&&ground)strike(15)
@@ -63793,18 +63913,28 @@ const legions=(()=>{
   if(e.rank||r==null)return false
   if(e.order)return charging(e,e.order,dt)
   if(e.rite||!ready(e))return false
+  // Squad attacks telegraph fixed positions. Hold the participants there
+  // through wind-up, but let player knockback or crowd control disrupt them.
+  if(command(e)){
+   if(Math.abs(e.vx)+Math.abs(e.vz)>.03){
+    walk(e,e.vx*dt,e.vz*dt)
+    e.vx*=Math.exp(-dt*6);e.vz*=Math.exp(-dt*6)
+   }
+   return true
+  }
   const inspired=e.banner>time
   e.tactic-=dt*(inspired?1.42:1)
   if(inspired)e.cd-=dt*.48
   if(e.wind>0)return false
   if(e.tactic<=0&&(r===2||r===4||r===7))assist(e,r)
-  if(!inspired&&(r<3||r===4||r===7))return false
+  if(!inspired&&r<2)return false
   const focus=waveTarget(e),d=dist(e,focus)
-  if(inspired&&d>(e.k==='a'?9:2.48)){
+  if((r===2||r===4||r===6||r===7||r===8||r===9||e.slideUntil>time)&&formation(e,focus,d,dt))return true
+  if(inspired&&d>(rear(e)?9:2.48)){
    const boost=dt*1.24/d
    walk(e,(focus.x-e.x)*boost,(focus.z-e.z)*boost)
   }
-  if(e.tactic>0||e.cd>0||d>23)return false
+  if(r<3||r===4||r===7||e.tactic>0||e.cd>0||d>23)return false
   if(r===3&&d>2.2&&d<12){
    if(!(e.flankUntil>time-1.1))e.flankUntil=time+.51
    if(e.flankUntil>time){
@@ -63927,6 +64057,13 @@ const earthLand=(()=>{
  // raster spans 1024 units, including 152 units of scenery past each edge.
  // Gameplay stays on y=0: the water is shallow and every ford is passable.
  const HALF=360,SIZE=40,PIXELS=2048,CENTRE=1024
+ // One byte per ground texel. The paint pass is authoritative even at the
+ // irregular ends of bridges and at seams in the nine-biome atlas.
+ let surfaces
+ function surface(x,z){
+  const ix=CENTRE+floor(x*2),iz=CENTRE+floor(z*2)
+  return surfaces&&ix>=0&&ix<PIXELS&&iz>=0&&iz<PIXELS?surfaces[iz*PIXELS+ix]:0
+ }
  function tierAt(x,z){
   const d=x*x+(z-18)*(z-18)
   return d<75*75?0:d<167*167?1:d<262*262?2:3
@@ -64009,10 +64146,14 @@ const earthLand=(()=>{
     const {X,Z,path,coast,high,wave,grain}=inspect(x,z)
     const p=path-roadWidth,n=roll(),s=n*5-.5
     const water=coast<0,sw=X<Z,along=sw?iz:ix,across=sw?ix:iz
+    const roadPixel=p<.52&&(gridded||p<n*.95-.46||water||p<-.22)
+    const bridge=roadPixel&&coast<.93,index=iz*PIXELS+ix
+    surfaces[index]=bridge?2:water?1:0
+    if(!buffer)continue
     let c
-    if(p<.52&&(gridded||p<n*.95-.46||water||p<-.22)){
+    if(roadPixel){
      c=texel(paving,1+9*n+2*wave)
-     if(water||coast<.93){
+     if(bridge){
       c=p>-.34?rail:along%3===0?abgr(0x835332):plank
       if(gridded&&p<-.65)c=texel(paving,11+9*n)
      }else if(gridded){
@@ -64042,7 +64183,7 @@ const earthLand=(()=>{
      h-=min(1,(x*x+(z-18)*(z-18))*.000011)*5.5
      c=texel(high>1.98&&!gridded?ridges:soil,h)
     }
-    buffer[iz*PIXELS+ix]=c
+    buffer[index]=c
    }
   }
   return {id,seed,lo,hi,haze,dust,roadWidth,inspect,paint}
@@ -64498,7 +64639,11 @@ const earthLand=(()=>{
   }
   return {seed,populate}
  }
- let motes,baseMap
+ let motes,baseMap,marker
+ function rasterize(plans,buffer){
+  surfaces??=new Uint8Array(PIXELS*PIXELS)
+  for(const p of plans)p.paint(buffer)
+ }
  function ground(group,plans,mixed,seed){
   let map
   baseMap=null
@@ -64508,7 +64653,7 @@ const earthLand=(()=>{
    const g=canvas.getContext('2d',{alpha:false})
    const pixels=g.createImageData(PIXELS,PIXELS)
    const raster=new Uint32Array(pixels.data.buffer)
-   for(const p of plans)p.paint(raster)
+   rasterize(plans,raster)
    g.putImageData(pixels,0,0)
    const roll=sequence(seed^0x6a21bf8d)
    // Telltale prints appear only in the monster district. Broken dashes
@@ -64544,7 +64689,7 @@ const earthLand=(()=>{
    }
    map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace
    map.magFilter=T.NearestFilter;map.minFilter=T.LinearMipmapLinearFilter
-  }
+  }else rasterize(plans)
   const material=new T.MeshLambertMaterial(map?{map}:{color:plans[0].lo})
   // A second finer, deterministic block scale reads at eye level. Suppress
   // it as pixels grow during the final pullback, leaving the atlas intact.
@@ -64560,15 +64705,19 @@ const earthLand=(()=>{
   }
   const mesh=new T.Mesh(new T.PlaneGeometry(1024,1024),material)
   mesh.rotation.x=-PI/2;mesh.receiveShadow=true;group.add(mesh)
-  return ()=>{mesh.geometry.dispose();material.dispose();map?.dispose();scene.remove(group)}
+  return ()=>{mesh.geometry.dispose();material.dispose();map?.dispose();scene.remove(group);surfaces=null}
  }
- function expedition(theme,seed,clearings){
-  const mixed=theme===10,plans=(mixed?earthMosaic.grid:[theme]).map((id,i)=>{
+ function terrain(theme,seed){
+  const mixed=theme===10
+  return (mixed?earthMosaic.grid:[theme]).map((id,i)=>{
    const col=i%3,row=floor(i/3)
    const cut=[0,784,1264,PIXELS]
    return geography(id,seed,mixed?{left:cut[col],right:cut[col+1],top:cut[row],bottom:cut[row+1]}:
     {left:0,right:PIXELS,top:0,bottom:PIXELS})
   })
+ }
+ function expedition(theme,seed,clearings){
+  const mixed=theme===10,plans=terrain(theme,seed)
   const byId=[]
   for(const p of plans)byId[p.id]=p
   const group=new T.Group(),cube=new T.BoxGeometry()
@@ -64640,11 +64789,13 @@ const earthLand=(()=>{
   focus(0,18)
   return {blocks,focus,update,hit,reset,dispose}
  }
- const marker=new T.Object3D()
  function reset(theme,seed,clearings=[]){
+  // Standalone simulation can build the same surface data without a renderer.
+  if(typeof T==='undefined'||typeof land==='undefined')return rasterize(terrain(theme,seed))
   land.dispose()
   Object.assign(land,expedition(theme,seed,clearings))
   if(!motes){
+   marker=new T.Object3D()
    motes=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshBasicMaterial({transparent:true,opacity:.67,depthWrite:false}),90)
    motes.frustumCulled=false;motes.instanceMatrix.setUsage(T.DynamicDrawUsage);scene.add(motes)
   }
@@ -64673,7 +64824,7 @@ const earthLand=(()=>{
   }
   motes.instanceMatrix.needsUpdate=true
  }
- return {reset,update,get map(){return baseMap},color(id){return scenes[id]?.[0]??0x805bb2}}
+ return {reset,update,surface,get map(){return baseMap},color(id){return scenes[id]?.[0]??0x805bb2}}
 })()
 
 ;
@@ -65359,6 +65510,303 @@ const earthProps=(()=>{
 })()
 
 ;
+// Combat line of sight and movement clearance are different. A bow may fire
+// through a gap that its owner cannot walk through. Keep those answers separate.
+const fieldNav=(()=>{
+ const {abs,min,max,round,ceil,floor,SQRT2}=Math
+ const R=19,N=R*2+1,total=N*N,start=R*N+R
+ const dirs=[1,-1,N,-N,N+1,N-1,-N+1,-N-1]
+ // Shared scratch space for one small, bounded A* at a time.
+ const blocked=new Uint8Array(total),state=new Uint8Array(total)
+ const cost=new Float32Array(total),score=new Float32Array(total)
+ const parent=new Int16Array(total),open=new Int16Array(total)
+ const nearby=[],look={x:0,z:0},point={x:0,z:0}
+ let clock=0,generation=0,rays=0,plans=0,step=.75
+ function tick(dt){
+  clock+=dt
+  rays=32;plans=5
+ }
+ function reset(){generation++;clock=0;nearby.length=0;tick(0)}
+ function weight(x,z){
+  if(typeof river==='undefined')return 1
+  const t=river.surface(x,z)
+  return t===2?.95:t===1?river.open(x,z)?1.33:1.4:1
+ }
+ // Only plan a crossing when there really is a bridge near the direct line.
+ // A shallow ford beats a long detour, and a frozen river is still traversable.
+ function crossing(e,to,len){
+  if(typeof river==='undefined'||len<3.5)return false
+  const u=(to.x-e.x)/len,v=(to.z-e.z)/len
+  for(let i=.65;i<len;i+=1.15){
+   const x=e.x+i*u,z=e.z+i*v
+   if(river.surface(x,z)!==1)continue
+   for(let j=1.25;j<=3.75;j+=1.25){
+    if(river.surface(x+v*j,z-u*j)===2||river.surface(x-v*j,z+u*j)===2)return true
+   }
+  }
+  return false
+ }
+ function raster(e){
+  blocked.fill(0);nearby.length=0
+  const pad=e.r+.07,extent=R*step+pad
+  for(const b of land.blocks){
+   if(b.hp<=0||b.h<=.06)continue
+   const x=b.x-e.x,z=b.z-e.z
+   if(abs(x)>extent+b.w*.5||abs(z)>extent+b.d*.5)continue
+   nearby.push(b)
+   const w=b.w*.5+pad,h=b.d*.5+pad
+   const x0=max(0,R+ceil((x-w)/step)),x1=min(N,R+floor((x+w)/step)+1)
+   const z0=max(0,R+ceil((z-h)/step)),z1=min(N,R+floor((z+h)/step)+1)
+   for(let j=z0;j<z1;j++)blocked.fill(1,N*j+x0,N*j+x1)
+  }
+  if(typeof WORLD_EDGE!=='undefined'){
+   const edge=WORLD_EDGE-e.r
+   for(let j=0;j<N;j++){
+    if(abs(e.z+(j-R)*step)>edge)blocked.fill(1,j*N,(j+1)*N)
+    if(abs(e.x+(j-R)*step)>edge)for(let k=j;k<total;k+=N)blocked[k]=1
+   }
+  }
+  // A unit pressed against a wall must still be able to step away from it.
+  blocked[start]=0
+ }
+ function distance(x,z){
+  x=abs(x);z=abs(z)
+  return max(x,z)+(SQRT2-1)*min(x,z)
+ }
+ function shortcut(e,to,budget,wet){
+  for(const b of nearby)if(wallEntry(e,to,b,e.r)<=1)return false
+  if(!wet)return true
+  const dx=to.x-e.x,dz=to.z-e.z,len=Math.sqrt(dx*dx+dz*dz)
+  const n=ceil(len/step)
+  let sum=0
+  for(let i=.5;i<n;i++)sum+=weight(e.x+dx*i/n,e.z+dz*i/n)
+  return len*sum/n<=budget*step+.12
+ }
+ function plan(e,to,wet,edge){
+  raster(e)
+  const gx=R+round((to.x-e.x)/step),gz=R+round((to.z-e.z)/step)
+  state.fill(0);open[0]=start;cost[start]=0;state[start]=1
+  let size=1,best=start,nearest=Infinity
+  for(let visited=0;size&&visited<384;visited++){
+   // Short frontier; no objects, neighbor lists or sorts per expanded node.
+   let k=0
+   for(let j=1;j<size;j++)if(score[open[j]]<score[open[k]])k=j
+   const i=open[k],x=i%N,z=floor(i/N)
+   open[k]=open[--size];state[i]=2
+   const h=distance(gx-x,gz-z)
+   if(h<nearest){nearest=h;best=i}
+   if(!h)break
+   for(let j=0;j<8;j++){
+    const v=i+dirs[j]
+    if(v<0||v>=total||blocked[v]||state[v]===2)continue
+    const a=v%N,b=floor(v/N)
+    if(abs(a-x)>1)continue
+    if(j>=4&&(blocked[z*N+a]||blocked[b*N+x]))continue
+    const d=cost[i]+(j>=4?SQRT2:1)*weight(e.x+(a-R)*step,e.z+(b-R)*step)
+    if(state[v]&&cost[v]<=d)continue
+    parent[v]=i;cost[v]=d;score[v]=d+distance(gx-a,gz-b)*1.07
+    if(!state[v]){state[v]=1;open[size++]=v}
+   }
+  }
+  // A wall may extend beyond both sides of the search window. Follow its
+  // reachable end instead of returning repeatedly to the closest blocked cell.
+  if(nearest>1.5&&edge){
+   const end=detour(e,to,edge)
+   if(end&&shortcut(e,end,0,false))return end
+  }
+  // Skip visible grid steps, but never cut a wall corner or straighten a
+  // cheap bridge route into a costly swim. Replan at the next actual bend.
+  for(let i=best;i!==start;i=parent[i]){
+   point.x=e.x+(i%N-R)*step;point.z=e.z+(floor(i/N)-R)*step
+   if(withinWorld(point,e.r)&&shortcut(e,point,cost[i],wet))return {x:point.x,z:point.z}
+  }
+  return null
+ }
+ function route(e,target,d,bow){
+  if(!(d>.001))return null
+  const p=e.path,valid=p&&p.generation===generation&&p.target===target&&p.bow===bow&&
+   (!p.wall||p.wall.hp>0)&&(!p.edge||p.edge.hp>0)
+  const reached=valid&&p.corner&&dist(e,p.corner)<(e.r>.6?.15:.22)
+  const shifted=valid&&abs(p.tx-target.x)+abs(p.tz-target.z)>2.5
+  const stuck=valid&&e.block&&clock-p.checked>.12
+  if(valid&&!reached&&!shifted&&!stuck&&clock<p.until)return p
+  // Exhausted agents keep following their previous usable bend. Spread new
+  // requests across later ticks without doing a large scan for every actor.
+  if(!rays)return valid&&!reached?p:null
+  rays--
+  // Larger foes need to see around wider clusters of inflated footprints.
+  // Change spacing rather than increasing the cell or expansion budget.
+  step=e.r>1?1.15:e.r>.6?.91:.75
+  const len=min(floor(17*step),d),id=e.id||0
+  look.x=e.x+(target.x-e.x)*len/d
+  look.z=e.z+(target.z-e.z)*len/d
+  const wall=combatWall(e,look,bow?.09:.03,bow?.78:.45)
+  const edge=wall||combatWall(e,look,e.r,.06)
+  const path=valid?p:{target,bow,generation,corner:null}
+  const wet=!edge&&crossing(e,look,len)
+  // Commit through a bend even when another wall now blocks the attack ray.
+  // Reversing at every new occluder can trap units between staggered walls.
+  const keep=valid&&!reached&&!shifted&&!stuck&&p.corner&&clock<p.hold&&
+   (edge||wet)&&!!p.edge===!!edge
+  let wait=(d>17?.4:.16)+(id%7)*.013
+  if(!keep){
+   path.tx=target.x;path.tz=target.z
+   if(!edge&&!wet&&!stuck)path.corner=null
+   else if(plans){
+    plans--
+    path.corner=plan(e,look,wet,edge)
+    if(!path.corner&&edge)path.corner=detour(e,look,edge)
+    path.hold=clock+2.8
+    if(!path.corner)wait=.25+(id%7)*.016
+   }else{
+    if(reached||shifted)path.corner=null
+    path.hold=0;wait=.04+(id%5)*.014
+   }
+  }
+  path.wall=wall;path.edge=edge
+  path.checked=clock;path.until=clock+wait
+  return e.path=path
+ }
+ reset()
+ return {reset,tick,route}
+})()
+
+;
+// Read motion from the visible world only. Every chosen attack angle is
+// committed before the warning starts. Reversing or dodging still works.
+const fieldBrain=(()=>{
+ const melee=[],occupied=new Uint8Array(10)
+ let px,pz,vx,vz,review,nextShot,nextSwing,volley,swings,hazards=[]
+ function reset(){
+  px=pz=null;vx=vz=review=nextShot=nextSwing=volley=swings=0
+  melee.length=0;hazards.length=0
+ }
+ reset()
+ function tick(dt){
+  const s=campaign.data
+  if(!s||s.demo||s.lab||s.travel)return
+  if(typeof fieldNav!=='undefined')fieldNav.tick(dt)
+  const dx=player.x-px,dz=player.z-pz
+  if(px===null||dt<=0||hypot(dx,dz)>dt*13)vx=vz=0
+  else{
+   const f=1-Math.exp(-dt*6.3)
+   vx+=f*(dx/dt-vx);vz+=f*(dz/dt-vz)
+  }
+  px=player.x;pz=player.z
+  if(time<review)return
+  review=time+.21;melee.length=0;occupied.fill(0)
+  hazards.length=0
+  for(const z of zones)if(z.kind==='meteor'&&z.t>.12&&hazards.length<6)hazards.push(z)
+  // Assign a short-lived approach lane, near units first. Spread the
+  // second row around the defender rather than pushing through the first.
+  for(const e of foes){
+   if(e.hp<=0||!e.engaged||e.mindControlled||e.ice>0||e.codex||e.k==='a')continue
+   const d=dist(e,player)
+   if(d>15){e.lane=null;continue}
+   e.front=d-(e.role===2?.85:0)-(e.wind>0?1:0)
+   melee.push(e)
+  }
+  melee.sort((a,b)=>a.front-b.front||a.id-b.id)
+  for(const e of melee){
+   const i=(Math.round(angle(player,e)*10/tau)+10)%10
+   const sign=e.flank||1
+   let best=i,score=Infinity
+   for(let j=0;j<9;j++){
+    const v=(i+10+(j%2?1:-1)*Math.ceil(j*.5)*sign)%10
+    const cost=occupied[v]*2.6+Math.ceil(j*.5)*.79-(v===e.lane?.57:0)
+    if(cost<score){best=v;score=cost}
+    if(!j&&!occupied[i]&&e.lane==null)break
+   }
+   e.lane=best;e.row=occupied[best]++
+  }
+ }
+ function lead(e,target,sec,max=3.5){
+  if(target!==player||!(vx||vz))return target
+  const d=dist(e,target),r=hypot(vx,vz),side=Math.abs(vx*cos(angle(e,target))-vz*sin(angle(e,target)))
+  if(r<1.1||side<.65||d<2)return target
+  const f=Math.min(max/r,sec)
+  const q=worldPoint({x:target.x+vx*f,z:target.z+vz*f},.5)
+  return combatWall(e,q,.08,.78)?target:q
+ }
+ // Predict only some shots. A mix of direct fire and lead shots creates
+ // gaps rather than a synchronized wall of projectiles.
+ function lock(e,target,d){
+  const pressure=campaign.data?.alert||0
+  const predictive=(e.id+(e.shotsFired||0))%3
+  e.shotsFired=(e.shotsFired||0)+1
+  return angle(e,predictive?lead(e,target,(.72+d/11)*(predictive===1?.46:.78),2.8+pressure*.42):target)
+ }
+ function permit(e,target,bow){
+  if(target!==player||e.rank)return true
+  const pressure=campaign.data?.alert||0
+  if(bow){
+   if(time>=nextShot){volley=0;nextShot=time+.34}
+   if(volley>=(pressure>=3?3:2))return false
+   volley++
+  }else{
+   if(time>=nextSwing){swings=0;nextSwing=time+.22}
+   if(swings>=(pressure>=3?4:2))return false
+   swings++
+  }
+  return true
+ }
+ function escape(e,a,d,bow){
+  if(e.rank||e.role===2||e.role===5||d>18)return null
+  if(e.evadeUntil>time)return e.evadeHeading
+  if(e.evadeAfter>time||!hazards.length||e.id%3===0)return null
+  for(const q of hazards){
+   if(q.t<=.08||q.d-q.t<.12||dist(e,q)>(q.r||3.45)+.65)continue
+   const h=angle(q,e),p=polar(e,h,1.15)
+   if(!withinWorld(p,e.r)||obstacle(p.x,p.z,e.r))continue
+   e.evadeUntil=time+.44;e.evadeAfter=time+3.2;e.evadeHeading=h
+   return h
+  }
+  return null
+ }
+ function steer(e,target,d,a,bow,route){
+  if(route?.corner)return angle(e,route.corner)
+  if(target!==player||route?.wall)return a
+  if(bow){
+   // A blocked retreat becomes a side-step along the wall. Switch sides
+   // only when necessary, avoiding frame-to-frame zigzag.
+   const min=e.role===4||e.role===8?6.4:5.1
+   const side=e.flank||1
+   let h=a+side*(d<min?2.64:d<8.3?1.51:d<12?.41:.06)
+   if(d<11){
+    if(!e.strideAt||time>e.strideAt){
+     e.strideAt=time+.28
+     let chosen=null
+     for(const offset of [0,-side*1.23,-side*2.8,side*.95]){
+      const g=h+offset,q=polar(e,g,1.35)
+      if(!withinWorld(q,e.r)||obstacle(q.x,q.z,e.r+.06))continue
+      if(dist(q,player)<d-.15&&d<min)continue
+      if(typeof river!=='undefined'&&river.open(q.x,q.z)&&!river.water(e.x,e.z)){
+       if(chosen===null)chosen=g
+       continue
+      }
+      chosen=g;break
+     }
+     e.strideDir=chosen
+    }
+    if(e.strideDir!==null&&e.strideDir!==undefined)h=e.strideDir
+   }
+   return h
+  }
+  if(d<1.6||d>19)return a
+  const reach=e.k==='b'||e.k==='o'?1.92:1.26
+  const front=e.row||0,off=e.lane==null?angle(player,e):e.lane*tau/10
+  const ring=reach+Math.min(front,2)*.84+clamp((d-2)*.27,0,2.15)
+  const wait=clamp((d-2.1)*.09,0,e.role===3?.88:.59)
+  const targetX=player.x+sin(off)*ring+vx*wait,targetZ=player.z+cos(off)*ring+vz*wait
+  const dir=Math.atan2(targetX-e.x,targetZ-e.z)
+  const diff=Math.atan2(sin(dir-a),cos(dir-a))
+  // Limit lateral travel. Even a packed second line keeps closing.
+  return a+clamp(diff,-1.14,1.14)
+ }
+ return {tick,reset,lead,lock,permit,escape,steer}
+})()
+
+;
 const triggers=[0,0,0]
 const foes=[],shots=[],zones=[],arrows=[],cool=[0,0,0]
 const army=makeHorde(scene)
@@ -65395,6 +65843,7 @@ function floorAt(){
 }
 function walk(o,dx,dz){
  if(o.slow>0){dx*=.4;dz*=.4}
+ if(o.wade&&o.wade!==1){dx*=o.wade;dz*=o.wade}
  const h=(o.y||0)+.05,x=worldCoord(o.x+dx,o.r),z=worldCoord(o.z+dz,o.r)
  let b=obstacle(x,o.z,o.r,h)
  if(!b)o.x=x
@@ -65514,6 +65963,7 @@ function detour(e,q,b){
  return choice
 }
 function approachTarget(e,target,d,bow){
+ if(typeof fieldNav!=='undefined')return fieldNav.route(e,target,d,bow)
  if(d>17)return null
  const path=e.path
  if(path&&path.target===target&&time<path.until&&(!path.wall||path.wall.hp>0)&&(!path.corner||dist(e,path.corner)>.25))return path
@@ -65541,7 +65991,11 @@ function enemyTick(e,dt){
  const r=bow?10.4:king?4.2:big?2.6:orc?2.45:1.75
  const route=approachTarget(e,target,d,bow)
  const blocked=!!route?.wall
- const crowded=bow&&d<(e.role===4||e.role===8?6.4:4.8)
+ const brain=typeof fieldBrain!=='undefined'?fieldBrain:null
+ const crowded=bow&&d<(e.role===4||e.role===8?6.4:5.1)
+ const evade=e.wind>0||target!==player?null:brain?.escape(e,a,d,bow)
+ const withdraw=bow&&crowded&&!blocked&&e.cd<=0&&time>=(e.anchorUntil||0)
+ if(withdraw){e.anchorUntil=time+1.72;e.retreatUntil=time+.42}
  // A guard or an illusion disappearing during a swing cannot transfer the hit.
  if(e.wind>0&&e.windTarget&&e.windTarget!==target){e.wind=0;e.cd=.32}
  let dx=e.vx*dt,dz=e.vz*dt
@@ -65560,17 +66014,18 @@ function enemyTick(e,dt){
     if(king||big||orc){if(target===player)shake=Math.max(shake,king?.2:.09);sound('smash',.48)}
    }
   }
- }else if(d<r*.9&&e.cd<=0&&!blocked&&!combatWall(e,target,bow?.09:.03,bow?.78:.45)){
+ }else if(evade!=null){
+  dx+=sin(evade)*dt*4.3;dz+=cos(evade)*dt*4.3;e.speed=1
+ }else if(d<r*.9&&e.cd<=0&&!blocked&&!(bow&&e.retreatUntil>time)&&
+  (!brain||brain.permit(e,target,bow))&&!combatWall(e,target,bow?.09:.03,bow?.78:.45)){
   e.windTarget=target
-  e.wind=e.span=king?.78:bow?.72:big?.64:orc?.53:.43;e.lock=a;e.radius=r
+  e.wind=e.span=king?.78:bow?.72:big?.64:orc?.53:.43;e.lock=bow&&brain?brain.lock(e,target,d):a;e.radius=r
   if(target===player&&(bow||big||orc||king)&&typeof WarAudio!=='undefined'&&!test)WarAudio.warning(bow,clamp((e.x-player.x)/Math.max(2.5,d),-.92,.92))
- }else if(blocked||d>r*.73||crowded){
+ }else if(blocked||d>r*.73||crowded||bow&&e.cd>.25&&d<8.5){
   const sprint=d>6&&(time-e.born<1.85||d>20)
-  const v=sprint?(king?3.55:orc?4.62:big?3.66:4.85+.42*sin(e.phase)):king?2.78:big?2.1:orc?3.52:bow?2.52:2.55+level*.19+sin(e.phase)*.31
-  let heading=a
-  if(route?.corner)heading=angle(e,route.corner)
-  else if(crowded&&!blocked)heading+=e.flank*2.56
-  else if(!e.rank&&!blocked&&d>3&&d<12)heading+=e.flank*(e.role===3?.67:bow?.34:.22)*(1+(e.id%3)*.2)
+  let v=sprint?(king?3.55:orc?4.62:big?3.66:4.85+.42*sin(e.phase)):king?2.78:big?2.1:orc?3.52:bow?2.52:2.55+level*.19+sin(e.phase)*.31
+  if(bow&&!blocked&&!route?.corner&&d<8.3&&!crowded)v*=.66
+  const heading=brain?brain.steer(e,target,d,a,bow,route):route?.corner?angle(e,route.corner):a
   dx+=sin(heading)*v*dt;dz+=cos(heading)*v*dt;e.speed=sprint?1:.83
   if((sprint||orc)&&(e.dust-=dt)<=0){
    e.dust=orc?.115:.18
@@ -65628,6 +66083,9 @@ function repaintModels(){
  if(objective){soul.position.set(core.x,1.6+sin(now*3)*.22,core.z);soul.rotation.y=now}
 }
 function resetField(){
+ if(typeof fieldNav!=='undefined')fieldNav.reset()
+ if(typeof fieldBrain!=='undefined')fieldBrain.reset()
+ if(typeof river!=='undefined')river.reset()
  if(typeof mageHunt!=='undefined')mageHunt.reset()
  resetElements();resetChrono();resetSummons();resetMind();resetSchools()
  mineralNews.length=0;needHint=materialTotal()===0
@@ -65904,14 +66362,20 @@ function elementalImpact(s,origin,targets=[]){
     break
   }
  }
+ const reactive=!minor&&typeof river!=='undefined'&&(element==='fire'||element==='ice'||element==='thunder')
  if(element==='thunder'&&first){
+  // A bolt may jump from the dry bank into the river. Keep the primary
+  // spell's contact list intact for the rest of the hit interpreter.
+  if(reactive)targets=targets.slice()
   let last=targets[0]||origin
   for(let i=0;i<(minor?1:conductive?5:3);i++){
    const e=nearest(last,5.6,state.seen)
    if(!e)break
    state.seen.add(e);shock(e,last);last=e
+   if(reactive)targets.push(e)
   }
  }
+ if(reactive)river.touch(s,origin,targets)
 }
 
 function tickElements(dt){
@@ -67200,6 +67664,9 @@ function paintSchools(){
 function centeredCast(m){
  return m.form!=='dash'&&m.form!=='blink'&&(m.shape==='self'||m.form==='vigor'||m.form==='aegis')
 }
+function riverElement(m){
+ return typeof river!=='undefined'&&(m.element==='fire'||m.element==='ice'||m.element==='thunder')
+}
 function direction(slot,tap){
  const p=player,m=spells[slot],f=m.form,v=movement(),moving=hypot(v.x,v.z)>.12
  if(!objective&&centeredCast(m))return polar(p,p.yaw,1)
@@ -67216,6 +67683,12 @@ function direction(slot,tap){
   if(!e.heart&&e.hp<=0)continue
   let d=dist(e,cursor)/(e.r+.68)
   if(d<best){best=d;target=e}
+ }
+ // Enemy targeting projects through chest height. An empty patch of water
+ // needs the ground-plane ray, especially when aiming near the opposite bank.
+ if(!target&&!objective&&riverElement(m)){
+  const floor=flat(pointer.x,pointer.y,0)
+  if(river.water(floor.x,floor.z)||river.water(cursor.x,cursor.z))return floor
  }
  return target||cursor
 }
@@ -67285,6 +67758,14 @@ function moveCaster(s,t,a){
  }
  schoolTrigger(s,end,target,hp)
 }
+// An intentional river target is a crossing point, never an obstacle or an
+// artificial hit. Let the cast continue to real targets and run its page there.
+function reachRiver(s,distance){
+ const q=s.riverAim
+ if(!q||distance<q.range)return
+ s.riverAim=null
+ river.touch(s.volley||s,q)
+}
 function releaseSpell(slot,t){
  const p=player,m=spells[slot],f=m.form
  // Only the enemy under the final reticle can steer a released projectile.
@@ -67306,6 +67787,10 @@ function releaseSpell(slot,t){
  if(f==='dash'||f==='blink'){moveCaster(s,t,a);return}
  if(m.school&&m.school!=='evocation'){castSchool(s,t);return}
  const c=orbColor(s)
+ if(!lock&&!objective&&f!=='meteor'&&riverElement(m)&&river.water(t.x,t.z)){
+  const range=dist(p,t)
+  if(range<=(f==='wave'?(s.tier?.length||18):f==='beam'?36:38))s.riverAim={x:t.x,z:t.z,range}
+ }
  sound(({arrow:'web',meteor:'smash',beam:'chain',wave:'crush'})[f]||'bat',.66)
  if(f==='meteor'){
   const q=worldPoint(polar(p,a,clamp(dist(t,p),.2,36)))
@@ -67322,6 +67807,7 @@ function releaseSpell(slot,t){
    const v=polar(p,a,j);bit(v.x,v.z,1+rand()*.38,c,.15+rand()*.13,(rand()-.5)*3,(rand()-.5)*3,4,.24,5)
   }
   if(first)impact(s,first,first,37,targets,cover)
+  if(s.riverAim)reachRiver(s,36)
  }else if(f==='wave'){
   const start={x:p.x,z:p.z}
   zones.push({kind:'crest',s,start,a,t:.92,d:.92,c,seen:new Set(),more:(s.tier?.waves||1)-1})
@@ -67333,7 +67819,7 @@ function releaseSpell(slot,t){
   // The whole fan shares one spell tree and one hit per target. A close
   // target cannot be hit by five overlapping arrows from the same cast.
   for(let j=-spread;j<=spread;j++){
-   shots.push({...origin,...s,a:a+j*.174,lock:j?null:lock,y:p.y+1.35,high:p.y+1.35,
+   shots.push({...origin,...s,a:a+j*.174,lock:j?null:lock,riverAim:j?null:s.riverAim,y:p.y+1.35,high:p.y+1.35,
     speed,t:38/speed,age:0,c,arrow,seen,pierced:0,volley:arrow?s:null})
   }
   wave(origin,c,.78,.16,false,p.y+1.22)
@@ -67604,10 +68090,16 @@ function applyRule(id,s,p,e){
  }
  case 'fuse':zones.push({...p,kind:'fuse',target:e,t:.65,d:.65,c,r:3.28});break
  case 'repel':blast(p,4.3,26,c,21);break
- case 'chill':
+ case 'chill':{
+  const targets=!s.gen&&typeof river!=='undefined'?[]:null
   blast(p,4,12,0x74ecff,1);sound('chain')
-  for(const f of foes)if(dist(f,p)<4+f.r)freezeFoe(f,f.k==='k'?.94:2.2)
+  for(const f of foes)if(dist(f,p)<4+f.r){
+   freezeFoe(f,f.k==='k'?.94:2.2)
+   if(targets)targets.push(f)
+  }
+  if(targets)river.touch(s,p,targets,'ice')
   break
+ }
  case 'shatter':
   for(const f of foes)if(alive(f)&&dist(f,p)<3.8&&f.ice>0){harm(f,58,p,1,false,'ice');f.ice=0;burst(f,0xbdffff,18)}
   blast(p,3.8,29,0x80eaff);break
@@ -67619,6 +68111,7 @@ function applyRule(id,s,p,e){
    const f=nearest(last,6,visited);if(!f)break
    visited.add(f);streak(last,f,0xae69ff,.4);harm(f,27,last,3,false,'thunder');burst(f,0xbe84ff,12);last=f
   }
+  if(!s.gen&&typeof river!=='undefined')river.touch(s,p,[...visited],'thunder')
   wave(p,0xc6acff,2.8);sound('chain',1.6);break
  }
  case 'heal':
@@ -67641,6 +68134,7 @@ function crestAt(z,k,u){
 function sweepCrest(z,dt){
  const k=clamp(1-z.t/z.d,0,1),width=1.5+k*((z.s.tier?.width||10)/2-1.5),dx=sin(z.a),dz=cos(z.a)
  const length=z.s.tier?.length||18
+ if(z.s.riverAim)reachRiver(z.s,length*k)
  function touches(p,r){
   if(z.seen.has(p))return false
   const x=p.x-z.start.x,y=p.z-z.start.z,u=Math.abs(x*dz-y*dx)/width
@@ -67674,6 +68168,7 @@ function tickMagic(dt){
   }
   const last={x:s.x,z:s.z}
   s.x+=sin(s.a)*s.speed*dt;s.z+=cos(s.a)*s.speed*dt
+  if(s.riverAim)reachRiver(s,.28+s.age*s.speed)
   s.y=lerp(s.high,.93,clamp(s.age*3,0,1))+(s.gen?.42*sin(s.age*8):0)
   bit(s.x,s.z,s.y,s.c,.17+rand()*.25,rand()-.5,rand()-.5,rand(),.1+rand()*.22,2)
   if(!s.gen)bit(s.x,s.z,s.y,s.c,s.arrow?.12:.28+rand()*.22,-sin(s.a)*2,-cos(s.a)*2,rand(),.14,2)
@@ -73305,9 +73800,13 @@ const magecraft=(()=>{
   if(!m.cast){
    const target=typeof waveTarget==='function'?waveTarget(e):player
    if(m.cooldown>0||m.pause>0||dist(e,target)>18||m.mp+.001<m.cost.base)return false
+   const form=m.spell.form
+   if(!['meteor','omen','mark'].includes(form)&&typeof combatWall==='function'&&combatWall(e,target,.09,.78)){
+    m.pause=.23;return false
+   }
    // A separate, visible aim tell precedes the page's exact billed chant.
    m.cost=bill(m.spell);m.lead=.52;m.len=m.lead+m.cost.ticks/100
-   m.left=m.len;m.paid=false;m.aim=point(target);m.yaw=angle(e,m.aim)
+   m.left=m.len;m.paid=false;m.aim=point(typeof fieldBrain!=='undefined'?fieldBrain.lead(e,target,.21+m.tier*.065,3.1):target);m.yaw=angle(e,m.aim)
    charging.add(e)
    if(typeof WarAudio!=='undefined'&&!test)WarAudio.warning(true,Math.sin(m.yaw)*-.45)
   }
@@ -73518,7 +74017,8 @@ const magecraft=(()=>{
    }else ring(p,p.r*(1-k),p.s.c,0,.23)
   }
  }
- return {create,tick,update,draw,reset,cancel,absorb,effect,finish,frozen:()=>cold>0}
+ function soak(){wet=Math.max(wet,2);burn=0}
+ return {soak,create,tick,update,draw,reset,cancel,absorb,effect,finish,frozen:()=>cold>0}
 })()
 
 ;
@@ -74060,6 +74560,295 @@ const mageHunt=(()=>{
 })()
 
 ;
+// Shallow-water reactions share the field's voxel batches and paused clock.
+// The gameplay layer owns cell lifetime. Visuals never roll combat RNG.
+const riverFx=(()=>{
+ const frost=[0x87d9f7,0xa2e8ff,0xa9defb,0x89cafa,0xb5e9ff]
+ const foam=0xeeffff,sky=0x88f2ff,wakes=[],visible=[],bursts=[]
+ function seed(x,z){
+  const n=Math.imul(x*2,73856093)^Math.imul(z*2,19349663)
+  return (n^n>>>16)>>>0
+ }
+ let room=0
+ function block(x,y,z,w,h,d,c,rx=0,ry=0,rz=0){
+  if(room<=0)return
+  vox(x,y,z,w,h,d,c,rx,ry,rz);room--
+ }
+ function bolt(x,y,z,u,v,w,r,c){
+  if(room<=0)return
+  voxLine(x,y,z,u,v,w,r,c);room--
+ }
+ function reset(){wakes.length=visible.length=bursts.length=0}
+ function splash(x,z,big=false){
+  if(!fxVisible(x,z,1.7))return
+  // Always allow a player's entry ripple, even inside a crowded ford.
+  if(wakes.length>=12){
+   const i=wakes.findIndex(w=>!w.big)
+   if(i<0&&!big)return
+   wakes.splice(Math.max(0,i),1)
+  }
+  wakes.push({x,z,big,time:now,phase:now*17+x+z*.29})
+ }
+ function wake(w,k,cheap){
+  const {x,z,big,phase}=w,n=big?(cheap?8:12):(cheap?4:6)
+  const r=(big?1.33:.82)*(.22+.78*k*(2-k)),h=(1-k)*(big?.088:.066)
+  for(let j=0;j<n&&room;j++){
+   const a=j*tau/n+phase,u=sin(a),v=cos(a)
+   block(x+u*r,.073,z+v*r,r*(big?.39:.63),h,h*1.41,j%3?foam:sky,0,a)
+   if(j%2||k>.76)continue
+   const t=k/.76,d=(1-t*t)*(big?.135:.092),reach=r*(.6+.1*(j%4))
+   const height=t*(1-t)*(big?2.83:1.65)*(.77+.28*sin(phase+j))
+   block(x+u*reach,.105+height,z+v*reach,d,1.54*d,d,j%4?0x54dfff:foam,0,a,t*3)
+  }
+ }
+ // One slab per live cell comes before any expendable detail. Stagger
+ // the break-up so the ice retreats in irregular chips, even on a flat cast.
+ function melt(p,n){
+  return clamp(1-p.left/(Math.min(1.3,p.life*.32)*(.70+n%31*.01)),0,1)
+ }
+ function sheet(p){
+  const {x,z}=p,n=seed(x,z),k=melt(p,n),u=clamp((p.life-p.left)*8+.20,.2,1)
+  const side=(1-k*k*.89)*u
+  block(x,.039,z,side,.078,side,k>.68?0x69b6df:frost[n%5])
+ }
+ function facets(p){
+  const {x,z}=p,n=seed(x,z),k=melt(p,n)
+  if(k>0){
+   const sign=n%2?1:-1,d=.29*(1-k)
+   // Two diverging cracks, followed by thin drifting corner shards.
+   if(k<.66){
+    const u=k/.66
+    bolt(x,.088,z,x+sign*.42*u,.088,z-.26*u,.025+.046*k,0x3776ae)
+    bolt(x,.088,z,x-sign*.29*u,.088,z+.41*u,.025+.046*k,0x3776ae)
+   }
+   if(k>.32){
+    const offset=.305+.12*k
+    block(x+sign*offset,.091,z-.21,d,.05,d,foam,0,sign*k,0)
+    block(x-sign*offset,.086,z+.25,d*.87,.048,d,sky,0,-k,0)
+   }
+  }else if(n%3===0&&p.life-p.left>.12){
+   const glint=sin(now*3+n%89)
+   block(x+.12,.089,z-.10,.55,.018,.065,glint>.46?foam:0xc9f4ff,0,-.61)
+   if(glint>.87)block(x+.20,.095,z-.02,.046,.023,.29,foam,0,-.61)
+  }
+ }
+ // Every effect is local to a supplied wet cell. Current ends at a grid
+ // edge, so even an S-bend never arcs across dry land on the other bank.
+ function reaction(e,p,t,extra){
+  const {x,z}=p,n=seed(x,z),u=(n%83)/83
+  const delay=Math.min(.42,hypot(x-e.x,z-e.z)*.042)+u*.075
+  const k=(t-delay)/(1-delay)
+  if(k<0||k>=1)return
+  const amp=Math.min(1,6*k+.14,(1-k)*5)
+  if(e.kind==='arc'){
+   const f=Math.floor(now*19),v=sin(n%53+f*5.73)
+   const y=.13+.23*Math.abs(v),w=(.052+.055*Math.abs(v))*amp
+   const c=(f+n)%3?0xfff995:0xadffff
+   const dx=x+.23*v,dz=z+.16*cos(f+n%37)
+   if(extra){
+    bolt(x-.43,.123,z,dx,y,dz,w,c)
+    bolt(dx,y,dz,x+.43,.123,z,w,foam)
+    if(n%3===1){
+     bolt(x,.128,z-.43,dx,y,dz,w*.75,sky)
+     bolt(dx,y,dz,x,.128,z+.43,w*.75,0xffed35)
+    }
+   }else block(x,.113,z,.81,.044,w,c,0,v*.48)
+   if(n%5===0)block(dx,y+.15,dz,w,.44*amp,w,foam,0,0,v)
+  }else if(e.kind==='steam'){
+   const d=(.31+u*.23)*amp,h=.17+k*(1.07+u*.62)
+   const drift=.108*sin(7*k+n%61)
+   block(x+drift,h,z+.10*cos(k*4+n%71),d,d*.83,d,k>.54?foam:0xbce3e8,0,k+u)
+   if(extra){
+    block(x,.095,z,.59*amp,.049,.31*amp,k<.22?0xffbd69:foam,0,u)
+    block(x-drift,h+.31,z-.12,d*.62,d*.71,d*.63,0xe4fdff,0,u-k)
+   }
+  }else if(e.kind==='freeze'){
+   const d=.88*amp
+   block(x,.101,z,d,.037,d,k<.4?foam:sky)
+   if(extra){
+    const h=(.28+u*.48)*sin(pi*k)
+    block(x+.13,.10+h/2,z-.08,.18*amp,h,.18*amp,0xbbfdff,0,u,.28)
+    block(x-.13,.10+h*.31,z+.10,.13*amp,h*.62,.14*amp,foam,0,u,-.35)
+   }
+  }
+ }
+ function draw(ice,events){
+  if(!ice.length&&!events.length&&!wakes.length)return
+  visible.length=bursts.length=0
+  for(const p of ice)if(p.left>0&&fxVisible(p.x,p.z,1))visible.push(p)
+  for(const e of events)if(e.left>0&&e.cells.length&&fxVisible(e.x,e.z,16))bursts.push(e)
+  const pressure=fxPressure()
+  room=bursts.length?(pressure===2?644:1060):344
+  for(const p of visible)sheet(p)
+  for(let i=wakes.length-1;i>=0;i--){
+   const w=wakes[i],t=(now-w.time)/(w.big?.56:.39)
+   if(t<0||t>=1)wakes.splice(i,1)
+   else if(w.big&&fxVisible(w.x,w.z,2))wake(w,t,pressure>0)
+  }
+  // Divide the remaining allowance across simultaneous casts. Even at the
+  // lowest detail the electrical front still reaches the far end of a bend.
+  for(let i=bursts.length-1;i>=0&&room;i--){
+   const e=bursts[i],t=1-e.left/e.life,allow=Math.floor(room/(i+1)),stop=room-allow
+   const extra=allow>=e.cells.length*3&&pressure<2
+   const stride=Math.max(1,Math.ceil(e.cells.length*1.22/Math.max(1,allow)))
+   for(let j=0;j<e.cells.length&&room>stop;j+=stride){
+    const p=e.cells[j]
+    if(fxVisible(p.x,p.z,1,.45))reaction(e,p,t,extra)
+   }
+  }
+  for(let i=wakes.length-1;i>=0&&room;i--){
+   const w=wakes[i]
+   if(!w.big&&fxVisible(w.x,w.z,1))wake(w,(now-w.time)/.39,pressure>0||room<90)
+  }
+  for(const p of visible)if(room)facets(p)
+ }
+ return {reset,draw,splash}
+})()
+
+;
+// Rivers use the identical surface mask as the map. A bridge is dry.
+// Reactions expand along connected water, never across a dry bank.
+const river=(()=>{
+ const ice=[],events=[],frozen=new Map(),cell=(x,z)=>(Math.round(z)+512)*1024+Math.round(x)+512
+ const duration=5.5
+ let enabled=false,shown=false
+ const live=()=>enabled&&!campaign.data?.lab
+ function surface(x,z){return live()?earthLand.surface(x,z):0}
+ const water=(x,z)=>surface(x,z)===1
+ const open=(x,z)=>water(x,z)&&!frozen.has(cell(x,z))
+ function reset(on=false){
+  ice.length=events.length=0;frozen.clear();riverFx.reset();shown=false;enabled=on
+  player.wade=1;player.splashAt=0;player.terrain=0
+ }
+ function step(p){
+  const hero=p===player,x=p.x,z=p.z
+  const tile=hero?p.y>.1?0:surface(x,z):p.lift>.18?0:surface(x,z)
+  const k=tile===1&&frozen.has(cell(x,z))?3:tile
+  const changed=p.terrain!==k
+  p.terrain=k;p.wade=1
+  if(k===3){
+   if(hero)p.wade=1.24
+   else if(!campaign.data.travel&&(!p.iceLock||p.iceLock<=time)&&!(p.ice>0)){
+    const floe=frozen.get(cell(x,z))
+    if(p.lastFloe!==floe&&freezeFoe(p,p.k==='k'?.55:p.rank?.9:1.45)){
+     p.iceLock=time+3;p.lastFloe=floe
+     wave(p,0x97fdff,1.2,.26)
+    }
+   }
+  }else if(k===1){
+   p.wade=hero?.86:p.rank?.8:.56
+   if(hero){
+    magecraft.soak()
+    if(!shown&&noticeTime<=.1){
+     shown=true;notice('踏入浅水','引敌下水　·　冰封渡河，雷击传导，火焰蒸腾',3)
+    }
+   }else{
+    if(p.burn>0)burst(p,0xb1f6ff,3,1)
+    p.burn=0;p.passFlame=false;p.wet=Math.max(p.wet||0,2)
+   }
+   if((changed||(p.speed>.1&&time>(p.splashAt||0)))&&fxVisible(x,z,1.5)){
+    p.splashAt=time+(hero?.23:.49)
+    riverFx.splash(x,z,hero)
+   }
+  }
+ }
+ function patch(p,limit,radius,liquid){
+  const x=Math.round(p.x),z=Math.round(p.z),inside=liquid?open:water
+  // Snap the origin to a filled tile on ragged shores.
+  let start=inside(x,z)?{x,z}:null
+  if(!start)for(const [u,v] of [[0,1],[1,0],[0,-1],[-1,0]]){
+   if(inside(x+u,z+v)&&dist(p,{x:x+u,z:z+v})<=1.21){start={x:x+u,z:z+v};break}
+  }
+  if(!start)return []
+  const list=[start],seen=new Set([cell(start.x,start.z)])
+  function add(from,u,v){
+   if(list.length>=limit)return
+   const k=cell(u,v)
+   if(seen.has(k))return
+   seen.add(k)
+   if((u-x)**2+(v-z)**2<=radius*radius&&inside(u,v)&&inside((u+from.x)/2,(v+from.z)/2))list.push({x:u,z:v})
+  }
+  for(let j=0;j<list.length&&list.length<limit;j++){
+   const q=list[j]
+   add(q,q.x+1,q.z);add(q,q.x-1,q.z);add(q,q.x,q.z+1);add(q,q.x,q.z-1)
+  }
+  return list
+ }
+ function clearIce(i){
+  const q=ice[i];frozen.delete(cell(q.x,q.z));ice.splice(i,1)
+ }
+ function touch(s,origin,targets=[],element=s.spell?.element){
+  if(!live()||s.gen>0||!['ice','thunder','fire'].includes(element))return false
+  const history=s.riverCast??={}
+  if(history[element])return false
+  const bolt=element==='thunder',frost=element==='ice'
+  const here=p=>p&&(bolt?open(p.x,p.z):water(p.x,p.z))
+  const p=here(origin)?origin:targets.find(here)
+  if(!p)return false
+  const cells=patch(p,bolt?120:frost?100:45,bolt?11:frost?5.6:3.8,bolt)
+  if(!cells.length)return false
+  history[element]=true
+  const keys=new Set(cells.map(v=>cell(v.x,v.z)))
+  let n=0
+  if(frost){
+   for(const v of cells){
+    const k=cell(v.x,v.z),old=frozen.get(k)
+    if(old)old.left=duration
+    else{
+     if(ice.length>=230)clearIce(0)
+     const q={...v,left:duration,life:duration}
+     ice.push(q);frozen.set(k,q)
+    }
+   }
+  }else{
+   if(!bolt)for(let i=ice.length-1;i>=0;i--)if(keys.has(cell(ice[i].x,ice[i].z)))clearIce(i)
+   if(!campaign.data.travel)for(const e of foes){
+    if(!alive(e)||e.lift>.18||!keys.has(cell(e.x,e.z))||!water(e.x,e.z))continue
+    if(bolt){
+     streak(p,e,0x7fffff,.28);e.wind=0;e.cd=Math.max(e.cd,.32)
+     harm(e,18,p,1,false,'thunder',s.power)
+    }else{
+     e.burn=0;e.passFlame=false;e.wind=0
+     e.cd=Math.max(e.cd,e.rank?.52:1.5)
+     harm(e,10,p,1,false,'fire',s.power)
+    }
+    if(++n>=(bolt?9:7))break
+   }
+  }
+  const kind=bolt?'arc':frost?'freeze':'steam',life=bolt?.62:frost?.7:1.32
+  if(events.length>=8)events.shift()
+  events.push({x:p.x,z:p.z,kind,life,left:life,cells})
+  float(p,bolt?'水面传导'+(n>1?' ×'+n:''):frost?'冰封水面':'蒸汽爆发',bolt?'#fff580':frost?'#a4f7ff':'#ffe6b3',false,1.1)
+  return true
+ }
+ function tick(dt){
+  if(!live())return
+  for(let i=ice.length-1;i>=0;i--)if((ice[i].left-=dt)<=0)clearIce(i)
+  for(let i=events.length-1;i>=0;i--)if((events[i].left-=dt)<=0)events.splice(i,1)
+  step(player)
+  for(const e of foes)if(e.hp>0&&Math.abs(e.x-player.x)<52&&Math.abs(e.z-player.z)<52)step(e)
+ }
+ function aim(m,p){
+  if(!live()||!water(p.x,p.z)||dist(p,player)>36)return
+  const [x,y]=pos(p.x,p.z,.05)
+  const frozenHere=!open(p.x,p.z)
+  const word=m.element==='ice'?'冰封水面':m.element==='fire'?frozenHere?'融冰 · 蒸腾':'蒸汽爆发':
+   m.element==='thunder'&&!frozenHere?'水面传导':frozenHere?'冰面 · 加速':'浅水 · 浸湿'
+  textAt(x,y+33,word,'#bafaff',13)
+ }
+ function hud(){
+  if(!live()||player.terrain!==3&&player.terrain!==1)return
+  const [x,y]=pos(player.x,player.z,.12)
+  if(player.terrain===3){
+   const q=frozen.get(cell(player.x,player.z))
+   if(q)textAt(x,y+24,'冰面加速　'+q.left.toFixed(1)+' 秒','#b6fdff',13)
+  }else textAt(x,y+24,'涉水 · 浸湿','#b6edff',13)
+ }
+ function draw(){if(live())riverFx.draw(ice,events)}
+ return {reset,tick,draw,aim,hud,touch,surface,water,open,ice,events}
+})()
+
+;
 // The last three prizes are candidates. Only one can enter a deployment.
 const campaign=(()=>{
  const hunts=typeof mageHunt==='undefined'?null:mageHunt
@@ -74267,6 +75056,7 @@ const campaign=(()=>{
   }
   hunts?.plan(s,spawnUnit)
   earthLand.reset(theme,seed,s.clear);earthFoes.reset(theme,seed);earthWeather.reset(theme,seed);earthRadar.reset()
+  if(typeof river!=='undefined')river.reset(true)
   player.safe=2.25;player.yaw=.25
   legions.reset()
   if(!s.infinite){
@@ -74298,7 +75088,15 @@ const campaign=(()=>{
     e.rite=e.order=e.path=e.windTarget=null;e.cd=.65
    }
   }
-  if(e.engaged||d<(e.rank?12:5.6+1.65*s.alert)||s.ritual||lure){
+  let spotted=d<(e.rank?12:5.6+1.65*s.alert)
+  if(spotted&&!e.engaged&&!lure&&!s.ritual&&d>2.5&&typeof combatWall==='function'){
+   if(!(e.scanAt>time)){
+    e.scanAt=time+.18+(e.id%4)*.033
+    e.sees=!combatWall(e,player,.02,1.02+player.y)
+   }
+   spotted=e.sees
+  }
+  if(e.engaged||spotted||s.ritual||lure){
    if(!e.engaged)disturb(e)
    if(d<10)s.combat=Math.max(s.combat,1.3)
    return e.engaged=true
@@ -74571,7 +75369,7 @@ const campaign=(()=>{
  function draw(){
   if(!s)return
   if(s.demo){demoStreet.draw();zombies.draw();demo.draw();return}
-  earthProps.draw(s);hunts?.draw(s);shardFx.draw();if(!s.travel){legions.draw();earthWeather.draw()}
+  earthProps.draw(s);hunts?.draw(s);if(typeof river!=='undefined')river.draw();shardFx.draw();if(!s.travel){legions.draw();earthWeather.draw()}
  }
  function objectiveText(){
   if(s.infinite)return earths[s.region].short+'区　·　第 '+s.surge+' 波　·　'+(16-Math.floor(time)%16)+' 秒'
@@ -74592,6 +75390,7 @@ const campaign=(()=>{
   if(!s)return
   if(s.demo){demo.hud();return}
   earthRadar.draw(s);hunts?.hud(s)
+  if(typeof river!=='undefined')river.hud()
   const leaves=hunts?mageLeaves.count():0
   const target=$('#fieldAction'),at=!s.infinite&&dist(s.site,player)<=5
   target.hidden=!(at&&!s.ritual&&ready())
@@ -80386,6 +81185,7 @@ const sight=(()=>{
    if(f==='mirage')for(let j=0;j<school.count;j++)ring(polar(target,a+j*tau/school.count,2.72),.52,c,weight)
    if(f==='meteor')for(let j=0;j<tier.rain;j++)ring(worldPoint(polar(target,a+pi/2+tau*j/tier.rain,tier.meteor*.82)),.42,c,weight)
   }
+  if(!self&&m.element&&typeof river!=='undefined')river.aim(m,q)
   if(lock&&!self){
    const r=lock.r+.38
    ring(lock,r,cream,.92)
@@ -80583,6 +81383,7 @@ function tick(dt){
  if(queued&&!chanting&&cool[queued.i]<=0){cast(queued.i);queued=null}
  for(const i of Array.from(holds.values()).reverse())cast(i)
  if(mode!=='field')return
+ if(typeof river!=='undefined')river.tick(dt)
  const stride=dt*6.35*(p.haste>0?1.6:1)*(1+(campaign.data?.stride||0))
  if(p.slow>0)p.slow=Math.max(0,p.slow-dt)
  if(p.haste>0)p.haste=Math.max(0,p.haste-dt)
@@ -80596,6 +81397,7 @@ function tick(dt){
  if(mode!=='field')return
  tickElements(dt);tickChrono(dt);tickSummons(dt);tickMind(dt);tickSchools(dt)
  if(mode!=='field')return
+ if(typeof fieldBrain!=='undefined')fieldBrain.tick(dt)
  bucketFoes()
  for(const e of foes)enemyTick(e,dt)
  tickShotsAtPlayer(dt)
@@ -80695,10 +81497,10 @@ function advance(seconds,draw=true){
  if(draw)render(seconds)
 }
 function state(){
- return {run:campaign.data,leaves:mageLeaves.count(),mode,spawned,voxelCounts:voxelCounts(),player:{...player},spells,pages,materials,durations:spells.map(duration),bills:spells.map(bill),cool,stats,learned,wins,level,foes:foes.map(({id,x,z,hp,k,rank,earth,role,name,engaged,codex:m,thrall})=>({id,x,z,hp,k,rank,earth,role,name,engaged,thrall,...(m?{mage:{tier:m.tier,spell:m.spell,cast:m.cast,mp:m.mp,maxMP:m.maxMP,cost:m.cost,cooldown:m.cooldown}}:{})})),objective,elapsed:time,endTime}
+ return {run:campaign.data,leaves:mageLeaves.count(),mode,spawned,voxelCounts:voxelCounts(),player:{...player},spells,pages,materials,durations:spells.map(duration),bills:spells.map(bill),cool,stats,learned,wins,level,foes:foes.map(({id,x,z,hp,k,rank,earth,role,name,engaged,codex:m,thrall,wade,wet,ice,burn})=>({id,x,z,hp,k,rank,earth,role,name,engaged,thrall,wade,wet,ice,burn,...(m?{mage:{tier:m.tier,spell:m.spell,cast:m.cast,mp:m.mp,maxMP:m.maxMP,cost:m.cost,cooldown:m.cooldown}}:{})})),objective,elapsed:time,endTime}
 }
 resize();cinema.boot()
-if(test)window.Sigil={...impactLab,lesson:()=>demo.state(),state,roster:legions.info,aimTest:(x,z,y)=>flat(...pos(x,z,y),y),topography:()=>land.blocks.map(b=>[b.x,b.z,b.hp]),finaleDemo:(theme=1,slot=0)=>stageFinale(theme,false,slot),earn:(m,l,k)=>earthBook.earn(m,l,k),types:earthBook.types,deploy:campaign.deploy,teleport:(x,z)=>{Object.assign(player,{x,z});land.focus?.(x,z);cx=x;cz=z-1.7;fieldCamera(cx,cz)},kill:id=>{const e=foes.find(v=>v.id===id);if(e)harm(e,9999,player)},protect:(seconds=600)=>player.safe=seconds,archive:()=>campaign.archive,step:(dt,show=true)=>{advance(dt,show);return state()}}
+if(test)window.Sigil={...impactLab,terrain:(x,z)=>river.surface(x,z),waterState:()=>({ice:river.ice,events:river.events}),lesson:()=>demo.state(),state,roster:legions.info,aimTest:(x,z,y)=>flat(...pos(x,z,y),y),topography:()=>land.blocks.map(b=>[b.x,b.z,b.hp]),finaleDemo:(theme=1,slot=0)=>stageFinale(theme,false,slot),earn:(m,l,k)=>earthBook.earn(m,l,k),types:earthBook.types,deploy:campaign.deploy,teleport:(x,z)=>{Object.assign(player,{x,z});land.focus?.(x,z);cx=x;cz=z-1.7;fieldCamera(cx,cz)},kill:id=>{const e=foes.find(v=>v.id===id);if(e)harm(e,9999,player)},protect:(seconds=600)=>player.safe=seconds,archive:()=>campaign.archive,step:(dt,show=true)=>{advance(dt,show);return state()}}
 else{
  let last=performance.now(),frames=0,sample=0
  const run=t=>{
