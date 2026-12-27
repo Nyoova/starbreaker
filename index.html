@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>碎星法师 · 九界远征</title><style>*{box-sizing:border-box}
+<title>织法之书</title><style>*{box-sizing:border-box}
 :root{--gilt:linear-gradient(135deg,#976025,#ffdb79 17%,#ffefab 28%,#a96328 52%,#ffc561 76%,#935123 94%);--ink:#1c1425;--honey:#ffdc88;--paper:#ffeab9;--gap:clamp(14px,2.3vw,42px);--sz:clamp(64px,8.25vh,94px);color-scheme:dark}
 body{margin:0;background:#14152d;color:#ffedc3;overflow:hidden;user-select:none;-webkit-user-select:none;text-shadow:0 2px 2px #160921a3;font:600 15px "Microsoft YaHei",sans-serif;touch-action:none}
 button,input{font:inherit;color:inherit;border:0;background:none;padding:0;text-shadow:inherit;cursor:pointer}
@@ -13,7 +13,7 @@ canvas,#shade,#hud,#overlay{position:fixed;inset:0;width:100%;height:100%}
 #world{cursor:crosshair}#ink,#shade,#hud,#movie{pointer-events:none}
 #shade{background:linear-gradient(#130f3042,transparent 16%,transparent 76%,#150c2a75),radial-gradient(ellipse at center,transparent 56%,#11092c28)}
 #hud button,#stick{pointer-events:auto}
-#portrait,#actions,#goal,#belt,#openBook,#how,#toast,#readout,#jump,#stick,#movie{position:absolute;display:flex;align-items:center}
+#portrait,#actions,#goal,#belt,#openBook,#how,#toast,#readout,#stick,#movie{position:absolute;display:flex;align-items:center}
 #portrait,#actions{top:var(--gap)}
 #portrait{left:var(--gap);filter:drop-shadow(0 4px 3px #1b0f3266)}
 #soul,.coin,.frame,.badge{background:var(--gilt);position:relative;box-shadow:0 0 0 2px #2c1921,0 3px 0 2px #442624,0 5px 8px #2313377d;isolation:isolate}
@@ -69,7 +69,7 @@ kbd{font:700 13px "Segoe UI","Microsoft YaHei",sans-serif;line-height:20px;paddi
 #readout{bottom:calc(var(--sz) + 3vh + 48px);gap:6px;font-size:14px;padding:3px 11px;color:#ffe5a6;background:#170f26cc;border-radius:8px}
 #readout b{color:#b2f4ff;font-weight:500}
 #readout .art{width:1.5em;height:1.5em}
-#jump,#stick{display:none}
+#stick{display:none}
 body[data-mode=movie] #hud,body[data-mode=won] #hud,body[data-mode=lost] #hud{display:none}
 #movie{top:7%;font:900 clamp(23px,3vw,48px) KaiTi,serif;letter-spacing:.15em;text-shadow:0 0 19px #ff9e27,0 3px 4px #270c22}
 body:not([data-mode=movie]) #movie{display:none}
@@ -88,9 +88,9 @@ body:not([data-mode=movie]) #movie{display:none}
 .gold{background:linear-gradient(#ffedac,#f6be5e 51%,#e89d36 52%,#fac76b);border-radius:8px;border:1px solid #643520;color:#4a271e;font-size:17px;letter-spacing:.07em;box-shadow:inset 0 0 0 2px #ffefac,0 3px 0 #83441f,0 4px 9px #54242b51;text-shadow:0 1px 1px #fff1c2;padding:10px 26px;min-width:175px}
 @keyframes pop{from{opacity:0;transform:scale(.95) translateY(8px)}}
 .touch #how,.touch kbd{display:none}
-.touch #jump,.touch #stick{display:flex}
+.touch #stick{display:flex}
 .touch #openBook{top:86px;bottom:auto;left:14px}
-#jump{right:24px;bottom:130px;justify-content:center}
+
 #stick{bottom:35px;left:32px;width:110px;height:110px;border-radius:100%;background:#24162e54;border:2px solid #ffecbb9c;justify-content:center;touch-action:none}
 #stick i{width:46%;height:46%;background:#fff4c590;border:2px solid #fff4c5;border-radius:50%}
 .touch #belt{left:auto;transform:none;right:20px;bottom:25px}
@@ -113,14 +113,14 @@ body:not([data-mode=movie]) #movie{display:none}
 #blue{display:flex;align-items:center;justify-content:center;height:13px;background:#121328;border-radius:3px;box-shadow:0 0 0 2px #140d1c,0 1px 0 2px #a07455;position:relative;margin-top:6px;overflow:hidden}
 #blue i{background:linear-gradient(#98e7ff,#3885ff 28%,#275bdd 69%,#2345bb 72%);position:absolute;height:100%;left:0}
 #blue span{position:relative;font-size:11px;color:#fff;text-shadow:0 1px 2px #110844}
-@media(max-height:555px){:root{--sz:51px;--gap:12px}.touch #belt{bottom:12px}.touch #openBook{top:73px}.touch #bookLabel{display:none}#openBook{width:47px;height:40px;padding:0}#bookSign{width:47px;height:47px;left:0}#stick{width:91px;height:91px;bottom:18px;left:20px}#jump{bottom:98px}#readout{bottom:15px;font-size:11px}#toast{top:24%;font-size:12px}#toast strong{font-size:15px}h1{margin:8px 0 3px}#goal{padding-bottom:8px}}
+@media(max-height:555px){:root{--sz:51px;--gap:12px}.touch #belt{bottom:12px}.touch #openBook{top:73px}.touch #bookLabel{display:none}#openBook{width:47px;height:40px;padding:0}#bookSign{width:47px;height:47px;left:0}#stick{width:91px;height:91px;bottom:18px;left:20px}#readout{bottom:15px;font-size:11px}#toast{top:24%;font-size:12px}#toast strong{font-size:15px}h1{margin:8px 0 3px}#goal{padding-bottom:8px}}
 @media(max-width:720px){
 
  :root{--sz:51px;--gap:10px}
  #status{width:min(176px,54vw);padding:5px 8px 5px 32px}#life{font-size:10px}#status>div:first-child{font-size:11px;letter-spacing:0}#track{height:9px}#soul{width:43px;height:43px}
  #goal{top:68px;min-width:180px;padding:1px 10px 6px}#goal:after,#goal:before{border-radius:10px}h1{font-size:14px;margin:5px 0 2px}#quest{font-size:11px}
  #actions{gap:9px}#how{display:none}#openBook,.touch #openBook{top:72px;left:11px;bottom:auto;height:44px;width:46px;padding:0}#bookSign{left:-2px;bottom:-3px;width:50px;height:54px}#bookLabel,#openBook kbd{display:none}
- #stick{width:95px;height:95px;left:16px;bottom:26px}.touch #belt{right:13px;gap:12px}#jump{bottom:116px}
+ #stick{width:95px;height:95px;left:16px;bottom:26px}.touch #belt{right:13px;gap:12px}
  #toast{top:19%;padding:8px 18px;font-size:12px}#toast strong{font-size:16px}#readout{font-size:12px;bottom:162px}
  .caption{font-size:13px}
 }
@@ -781,7 +781,7 @@ body[data-earth] .tome #stageBox,body[data-earth] .tome #newPage{border-color:va
  #picker .verbList .effectSource{font-size:12px}
 }
 
-/* North-up chart. Keep the three casts, jump, stick, book and ritual
+/* North-up chart. Keep the three casts, stick, book and ritual
    action visible even if the legend is open. */
 #hud #radar{
  position:absolute;inset:auto var(--gap) calc(var(--gap) + 70px) auto;
@@ -1263,7 +1263,7 @@ body[data-mode=field].touch #hud #openBook .arcGain {top:calc(100% + 22px)}
 }
 @media(max-height:555px) and (orientation:landscape){
  body[data-mode=field] #hud #openBook {top:92px!important;left:max(11px,env(safe-area-inset-left))}
- body[data-mode=field] #hud #jump {bottom:108px}
+
  body[data-mode=field] #hud #goal {top:0}
  body[data-mode=field] #hud #toast {top:81px;max-width:min(355px,58vw);padding:4px 9px}
  body[data-mode=field] #hud.arcRitual #toast {top:105px}
@@ -1289,7 +1289,7 @@ body.vxBattle[data-mode=field] #hud {
  & :is(#soul,.coin,#track,#goal,#openBook,.cast .frame,.cast .gem,.cast .mask):before,
  & :is(#soul,.coin,#track,#goal,#openBook,.cast .frame,.cast .gem,.cast .mask):after {content:none!important}
  & :is(#soul svg,#bookSign svg,.cast .gem>.art,.coin svg,#jewels,.arcTail) {visibility:hidden}
- & :is(#portrait,#expedition,#actions,#goal,#pursuit,#openBook,#radar,.cast,.frame,#sound,#pause,#jump,#fieldAction,#toast) {
+ & :is(#portrait,#expedition,#actions,#goal,#pursuit,#openBook,#radar,.cast,.frame,#sound,#pause,#fieldAction,#toast) {
   translate:none!important;rotate:none!important;animation:none!important;
  }
  & :is(#radar,.frame,.cast,#soul) {scale:1!important;transform:none!important}
@@ -1361,13 +1361,13 @@ body.touch.vxBattle[data-mode=field] #hud {
  --dock:calc(clamp(12px,2.6vh,23px) + env(safe-area-inset-bottom));
  --spell-label:clamp(13px,calc(var(--socket)*.22),17px);
  & #belt {right:max(13px,env(safe-area-inset-right))}
- & #jump {bottom:calc(var(--dock) + var(--socket) + var(--spell-label)*1.3 + 20px)}
+
  & #readout {bottom:calc(var(--dock) + var(--socket) + var(--spell-label)*1.3 + 44px);max-width:60vw}
  & .cast {gap:8px}
  & .cast .caption {max-width:calc(100% + var(--socket-gap) - 13px)}
 }
 /* Keep the skill buttons fixed even while unfolding the map. Its expanded
-   aspect ratio is 0.76. Fit above the jump key on touch devices. */
+   aspect ratio is 0.76. Fit above the spell buttons on touch devices. */
 @media(min-width:721px) and (min-height:556px){
  body.vxBattle:not(.touch)[data-mode=field] #hud #radar.zoomed {
   max-width:calc(50vw - var(--gap) - 1.5*var(--socket) - var(--socket-gap) - 23px)
@@ -1931,7 +1931,7 @@ body:is([data-mode=intro],[data-mode=menu],[data-mode=voyage],[data-mode=arrival
  margin:.038em -.026em .12em 0;white-space:nowrap;position:relative;
  color:#ffebae;text-shadow:0 1px #ffde7c,0 3px #a96027,0 5px #744021,0 7px #47273c,0 11px 22px #040217;
 }
-.proTitle h1:before{content:"碎星法师";position:absolute;inset:0;background:linear-gradient(#ffce70 5%,#fff8ce 25%,#fffbee 41%,#ffdc7e 56%,#ffbc4b 80%,#ffea9c 90%);background-clip:text;color:transparent;text-shadow:none}
+.proTitle h1:before{content:"织法之书";position:absolute;inset:0;background:linear-gradient(#ffce70 5%,#fff8ce 25%,#fffbee 41%,#ffdc7e 56%,#ffbc4b 80%,#ffea9c 90%);background-clip:text;color:transparent;text-shadow:none}
 .proRule{display:flex;align-items:center;justify-content:center;gap:1.1em;width:90%;color:#ffe8b9;font:700 clamp(14px,min(1.56vw,2.7vh),29px)/1.25 "STZhongsong",SimSun,serif;letter-spacing:.51em;text-indent:.51em;text-shadow:0 1px 4px #0b0220}
 .proRule i{height:1px;position:relative;flex:1;background:linear-gradient(90deg,transparent,#f5c66b)}
 .proRule i:last-child{transform:scaleX(-1)}
@@ -2203,6 +2203,14 @@ body:is([data-tutorial=altar],[data-tutorial=win]) #hud #readout{display:none}
 
 #hall{position:absolute;inset:0;isolation:isolate;overflow:hidden;touch-action:none;user-select:none}
 #hall.grab{cursor:grabbing}#hall.hot{cursor:pointer}
+#hallTitle{position:absolute;inset:1.2% 0 auto;margin:0;z-index:1;pointer-events:none;display:flex;align-items:center;justify-content:center;gap:.35em;font:900 clamp(19px,4.9vh,54px)/1.15 var(--heading);letter-spacing:.14em;color:#ffefba;text-shadow:0 1px #ffd45a,0 3px #9d511d,0 5px #311126,0 0 10px #160e30,0 0 18px #130925}
+#hallTitle:before,#hallTitle:after{content:"";width:2.4em;height:.42em;clip-path:polygon(0 45%,81% 36%,90% 0,100% 50%,90% 100%,81% 64%,0 55%);background:linear-gradient(90deg,#ffca4a00,#ffdb77 70%,#fff1bb)}
+#hallTitle:after{transform:rotate(180deg);margin-left:-.14em}
+#hall:not([data-view=floor]) #hallTitle,#hall[data-depart] #hallTitle{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+ #hallTitle{animation:hallInscription 5s ease both}
+ @keyframes hallInscription{0%{opacity:0;transform:translateY(-8px)}12%,78%{opacity:1;transform:none}100%{opacity:0}}
+}
 #hall button{display:flex;align-items:center;justify-content:center;position:absolute;line-height:1.3;letter-spacing:.1em;font-family:var(--heading);white-space:nowrap;background:transparent;padding:0;color:#ffefc6;text-shadow:0 2px 2px #08091d,0 1px 8px #050418;transition:color .16s,filter .16s}
 #hall #quickGates{z-index:3;right:2.9vw;bottom:4.5vh;min-height:44px;padding:0 .93em 0 .52em;font-size:clamp(14px,1.38vw,22px);background:linear-gradient(90deg,#19142cbe,#181327ea);border-block:1px solid #f5bb6285;box-shadow:0 2px 14px #0a061547;gap:.6em}
 #quickGates i{font:normal 1.35em Georgia;width:1.3em;line-height:1.3em;border:1px solid #ffde8b;border-radius:100%;color:#ffdf92}
@@ -2622,18 +2630,18 @@ body[data-trial] #learned{font-size:clamp(10px,.86vw,14px)}
   --gutter:clamp(9px,2.5vh,20px);
   --joystick:clamp(96px,30vh,154px);
   --socket:var(--orb);--sz:var(--orb);--gap:var(--gutter);
-  & :is(#jump,#stick,.cast,#openBook,#actions button){touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-touch-callout:none}
+  & :is(#stick,.cast,#openBook,#actions button){touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-touch-callout:none}
   & #stick{left:var(--outer);bottom:var(--base);width:var(--joystick);height:var(--joystick)}
   & #belt{position:absolute;display:block;left:auto;bottom:var(--base);right:var(--outer);width:0;height:0;transform:none;overflow:visible}
   & #belt .cast{position:absolute;bottom:0;right:0;gap:0;width:var(--sz);height:var(--sz);padding:0;overflow:visible}
   & #belt .cast[data-slot="0"]{--sz:calc(1.23*var(--orb))}
-  & #belt .cast[data-slot="1"]{right:calc(-.06*var(--orb));bottom:calc(1.55*var(--orb) + 7px)}
+  & #belt .cast[data-slot="1"]{right:calc(.68*var(--orb));bottom:calc(1.55*var(--orb) + 7px)}
   & #belt .cast[data-slot="2"]{right:calc(1.6*var(--orb));bottom:0}
   & #belt .cast .frame{flex:none;width:var(--sz);height:var(--sz);min-height:0}
   & #belt .cast.aiming .frame{outline:2px solid #ffdf86;outline-offset:5px;box-shadow:0 0 15px #ffcb4cbd!important}
   & #belt .cast .caption{display:block;position:absolute;top:calc(100% + 4px);font-size:clamp(11px,3vh,15px);max-width:130%;line-height:1.2}
   & #belt .cast kbd,& #how,& #openBook kbd,& #bookLabel{display:none}
-  & #jump{width:calc(.91*var(--orb));height:calc(.91*var(--orb));right:calc(var(--outer) + 1.41*var(--orb));bottom:calc(var(--base) + 1.38*var(--orb))}
+
   & #actions{top:var(--gutter);right:var(--gutter);gap:10px}
   & #actions .coin{width:clamp(38px,10vh,48px);height:clamp(38px,10vh,48px)}
   & #radar:not(.zoomed){inset:calc(var(--gutter) + clamp(38px,10vh,48px) + 13px) calc(var(--gutter) + 6px) auto auto;width:clamp(69px,24vh,160px);max-width:none}
@@ -2776,18 +2784,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <canvas id="world" aria-label="平行地球"></canvas><canvas id="ink"></canvas>
 <div id="shade"></div>
 <main id="hud">
- <div id="portrait"><div id="soul"></div><div id="status"><div><b>碎星法师</b><span id="life"></span></div><div id="track"><i id="health"></i><i id="shield"></i></div><div id="blue"><i></i><span></span></div></div></div>
+ <div id="portrait"><div id="soul"></div><div id="status"><div><b>织法者</b><span id="life"></span></div><div id="track"><i id="health"></i><i id="shield"></i></div><div id="blue"><i></i><span></span></div></div></div>
  <div id="goal"><h1 id="wave"></h1><div id="jewels"></div><div id="quest"></div></div>
  <div id="actions"><button id="sound" class="coin" title="音效 M"></button><button id="pause" class="coin" title="暂停 Esc" aria-label="暂停"></button></div>
  <div id="toast"></div>
  <div id="readout"></div>
- <button id="openBook" aria-label="随时改写魔法书"><span id="bookSign"></span><span id="bookLabel">秘密魔法书<small id="learned"></small></span><kbd>Tab</kbd></button>
+ <button id="openBook" aria-label="随时改写魔法书"><span id="bookSign"></span><span id="bookLabel">织法之书<small id="learned"></small></span><kbd>Tab</kbd></button>
  <div id="expedition"><div id="expLevel"></div><div class="expBar"><i></i></div></div>
  <div id="pursuit"></div><button id="fieldAction" class="gold" hidden></button>
  <canvas id="radar" width="352" height="248" aria-label="周边地图"></canvas>
  <div id="belt"></div>
- <div id="how"><div><kbd>WASD</kbd> 移动 <kbd>空格</kbd> 跳跃</div><div id="hint"></div></div>
- <button id="jump" class="coin" aria-label="跳跃"></button>
+ <div id="how"><div><kbd>WASD</kbd> 移动</div><div id="hint"></div></div>
+
  <div id="stick"><i></i></div>
 </main>
 <div id="movie"></div>
@@ -2799,7 +2807,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 function mountLandscape(){
  if(window!==window.top||!matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)>850)return false
  const frame=document.createElement('iframe')
- frame.title='碎星法师 · 横屏游戏'
+ frame.title='织法之书 · 横屏游戏'
  frame.allow='autoplay; fullscreen'
  frame.style.cssText='position:absolute;inset:0 auto auto 0;display:block;border:0;transform-origin:0 0;touch-action:none'
  const box=document.createElement('div')
@@ -60301,7 +60309,7 @@ const pi=Math.PI,tau=2*pi,sin=Math.sin,cos=Math.cos,hypot=Math.hypot,rand=Math.r
 const dist=(a,b)=>hypot(a.x-b.x,a.z-b.z),angle=(a,b)=>Math.atan2(b.x-a.x,b.z-a.z),polar=(p,a,r)=>({x:p.x+r*sin(a),z:p.z+r*cos(a)}),alive=p=>p.hp>0
 const signs={
  pause:'M8 5v14M16 5v14',sound:'M3 9h4l5-5v16l-5-5H3z M16 8Q21 12 16 16M19 5Q26 12 19 19',mute:'M3 9h4l5-5v16l-5-5H3z M16 9l6 6m0-6-6 6',
- close:'M5 5l14 14M19 5 5 19',jump:'M5 12l7-7 7 7M12 6v14M6 20h12',
+ close:'M5 5l14 14M19 5 5 19',
  lock:'M5 10h14v10H5zM8 10V7a4 4 0 118 0v3M12 14v2',
  check:'M4 12l5 5L20 6',edit:'M3 21l2-6L17 3l4 4L9 19zM14 6l4 4M5 15l4 4',reset:'M4 5v6h6M4 11a8 8 0 117 9',
  mouse:'M5 10a7 7 0 0114 0v4a7 7 0 01-14 0zM5 10h14M12 3v7M8.5 6v1',
@@ -61301,7 +61309,7 @@ const tests={
  low:['法力低于 30',0,'检查执行到这行时剩余的法力。'],
  full:['法力已满',0,'执行到这一句时，法力已达到当前上限。'],
  danger:['生命低于一半',2,'执行到这一句时，你的剩余生命低于生命上限的 50%。'],
- dizzy:['在空中施法',3,'施法时双脚离开地面。'],
+ dizzy:['移动中施法',3,'法术出手时正在移动。命中时停下也能触发。'],
  strong:['命中强敌',4,'目标是重甲敌人、重型敌人或首领。'],
  heart:['命中星核',5,'在仪式终章命中星核。']
 }
@@ -62273,9 +62281,12 @@ const zombies=(()=>{
  }
  const swipe=a=>a?.kind==='recovery'?sin(PI*sat(a.t/.31)):0
  const skillNames={
-  rush:['暴君冲锋','向两侧躲避'],crush:['重锤震地','跳跃或离开红圈'],
-  wave:['崩城震波','跳过金色波峰'],spikes:['地刺围杀','避开标记区']
+  rush:['暴君冲锋','向两侧躲避'],crush:['重锤震地','跑出红圈'],
+  wave:['崩城震波','侧移到青色缺口'],spikes:['地刺围杀','避开标记区']
  }
+ // Six fixed arcs leave walkable gaps. Keep the original aim throughout
+ // the warning and the expanding wave, even if the target moves.
+ const fronts=6,step=tau/fronts,half=step*.28,threshold=cos(fronts*half)
  let tyrant=null
  function reset(){tyrant=null}
  function rumble(p,power){
@@ -62294,8 +62305,7 @@ const zombies=(()=>{
   }
   breakStreet(p,r*.83,85*power)
  }
- // Bites use a short, committed wind-up. A target that sidesteps or
- // jumps clear before contact cannot be hit by the rest of the animation.
+ // Bites commit to a direction during wind-up so a sidestep can evade them.
  function swarm(e,dt){
   const target=waveTarget(e),d=dist(e,target),a=angle(e,target)
   const heavy=e.k==='b'||e.k==='o',runner=e.k==='a',reach=e.r+1.15
@@ -62431,7 +62441,8 @@ const zombies=(()=>{
    if(u===1){slam(e,2.5,.7);rumble(e,.64);recover(e,f.skill)}
   }else if(f.kind==='front'){
    const d=dist(f,player)
-   if(!f.hit&&d>=prev*f.radius-.48&&d<=u*f.radius+.48&&player.y<.96){f.hit=true;hurt(18)}
+   if(!f.hit&&d>=prev*f.radius-.48&&d<=u*f.radius+.48&&player.y<.96&&
+    cos(fronts*(angle(f,player)-f.a))>=threshold){f.hit=true;hurt(18)}
    if(u>=1)recover(e,f.skill)
   }else if(u>=1)begin(e,'hunt',e.enraged?.68:1.03)
  }
@@ -62460,6 +62471,30 @@ const zombies=(()=>{
   if(fill){ctx.fillStyle='rgba(244,32,34,'+fill+')';ctx.fill()}
   ctx.strokeStyle='#4c0e2a';ctx.lineWidth=4.4;ctx.stroke()
   ctx.strokeStyle=color;ctx.lineWidth=2.4;ctx.stroke()
+ }
+ function shockwave(f,u){
+  const wind=f.kind==='wind',r=f.radius,l=wind?3+6*u:r*u
+  const n=max(3,Math.ceil(l*half*4)),da=2*half/n
+  for(let i=0;i<fronts;i++){
+   const a=f.a+i*step
+   for(const danger of [true,false]){
+    const start=a+(danger?-half:half),span=danger?2*half:step-2*half
+    ctx.beginPath()
+    ctx.moveTo(...pos(f.x,f.z,.12))
+    for(let j=0;j<=6;j++){
+     const t=start+span*j/6
+     ctx.lineTo(...pos(f.x+r*sin(t),f.z+r*cos(t),.12))
+    }
+    ctx.closePath()
+    ctx.fillStyle=danger?'rgba(245,36,36,.15)':'rgba(48,255,220,.18)';ctx.fill()
+    ctx.lineWidth=1.4;ctx.strokeStyle=danger?'#ff7544':'#61ffe0';ctx.stroke()
+   }
+   for(let j=0;j<n;j++){
+    const b=a-half+da*(j+.5),x=f.x+sin(b)*l,z=f.z+cos(b)*l
+    vox(x,.38,z,l*da*.91,wind?.25:.45,.35,wind?hot:eye,0,b)
+    if(!wind)vox(x,.64,z,.19,.63+.43*sin(j*42+u*24),.19,0xff9035,0,b)
+   }
+  }
  }
  function lane(f,u){
   const d=sin(f.a),e=cos(f.a),r=f.radius
@@ -62535,8 +62570,7 @@ const zombies=(()=>{
   }else if(f.kind==='wind'){
    if(f.skill==='rush')lane(f,u)
    else if(f.skill==='wave'){
-    ring(f,3+u*6,hot,42,.23,.24);ring(e,3.1,eye,28,.21,.25)
-    circle(f,3+u*6,.04)
+    shockwave(f,u);ring(e,3.1,eye,28,.21,.25)
    }else for(const p of f.marks||[f]){
     ring(p,r,hot,24);circle(p,r,.105+.108*u)
     circle(p,r*max(.05,1-u),0,'#ffd059')
@@ -62548,14 +62582,8 @@ const zombies=(()=>{
    }
    if(!(e.ice>0))caution(...skillNames[f.skill],u)
   }else if(f.kind==='front'){
-   const l=r*u,n=min(112,max(22,Math.ceil(l*5.2)))
-   ring(f,l,eye,n,.42,.43);ring(f,l-.49,hot,n,.28,.32)
-   for(let i=0;i<n;i+=2){
-    const a=i*tau/n
-    vox(f.x+sin(a)*l,.61,f.z+cos(a)*l,.19,.63+.43*sin(i*42+u*24),.19,0xff9035,0,a)
-   }
-   circle(f,l,0,'#ffe567')
-   if(dist(player,f)>=l-1&&!f.hit)caution(...skillNames.wave,1)
+   shockwave(f,u)
+   if(dist(player,f)>=r*u-1&&!f.hit)caution(...skillNames.wave,1)
   }else if(f.kind==='after'){
    for(const p of f.marks){
     const g=sin(PI*u)
@@ -63122,7 +63150,7 @@ const earthFoes=(()=>{
   ['剑徒','飞剑客','金甲力士','执剑长老','御剑真君','剑阵沿十字落下，斜着走出剑路。'],
   ['影忍','飞镖手','火忍','上忍','百影咒师','忍者会瞬移到烟印，向旧位置散射飞镖。'],
   ['巡逻机','浮游炮','镇暴机甲','重装机兵','零号智核','机甲蓄力后发射光束，横向躲开红线。'],
-  ['血仆','血弩手','夜翼骑士','吸血伯爵','猩红公爵','血族在近身命中时回血，拉开距离或跳起。'],
+  ['血仆','血弩手','夜翼骑士','吸血伯爵','猩红公爵','血族在近身命中时回血，看见血圈就向外撤。'],
   ['沙卫','神殿弓手','胡狼卫士','流沙祭司','黑日法老','流沙会把人拉向中心，在沙暴爆发前冲出去。'],
   ['烬牙龙','岚脊龙','裂山犀','玄壳堡','黑山羊龙','巨兽会朝前方吐息，绕到侧面或背后。'],
   ['异界先锋','异界射手','异界重甲','异界精英','九界法师','敌人保留出生地的招式，留意脚下红色预警。']
@@ -63159,7 +63187,7 @@ const earthFoes=(()=>{
   const theme=e.earth
   const boss=e.k==='k'||e.rank==='boss',elite=boss||e.rank==='elite'
   const dir=angle(e,focus)
-  const duration=[0,1.12,.79,1.09,.98,.75,1.04,.77,1.29,1.04][theme]
+  const duration=[0,1.12,.79,1.09,.98,.75,1.04,boss?1.03:.77,1.29,1.04][theme]
   const p=e.rite={x:e.x,z:e.z,angle:dir,focus,boss,elite,damage:boss?16:elite?12:8,
    left:duration,total:duration,shapes:[],c:color[theme],height:1.05}
   const disk=(q,r,inside=0)=>p.shapes.push({kind:'disk',x:q.x,z:q.z,r,inside})
@@ -63287,10 +63315,11 @@ const earthFoes=(()=>{
     walk(e,e.vx*dt,e.vz*dt);e.vx*=Math.exp(-dt*6);e.vz*=Math.exp(-dt*6)
    }
    p.left-=dt
-   if(theme===8&&player.y<.8&&player.safe<=0){
+   if(theme===8&&player.y<.8&&player.safe<=0&&player.pullAt!==time){
     const q=p.shapes[0],d=dist(player,q)
     if(d>1e-3&&d<q.r+1.9){
-     const force=Math.min(1,dt*(p.boss?2.6:1.84)/d)
+     player.pullAt=time
+     const force=Math.min(1,dt*(p.boss?2:1.84)/d)
      walk(player,(q.x-player.x)*force,(q.z-player.z)*force)
     }
    }
@@ -63717,8 +63746,8 @@ const legions=(()=>{
  ]
  const duties=[
   '近身缠斗，成群包围施法者。','保持距离，沿瞄准线发射投射物。','正面减伤，同时掩护附近同伴。绕后或冻结可破盾。',
-  '绕开掩体，从侧翼沿红线突刺。','寻找前排掩护，优先治疗视野内重伤同伴。','留出助跑距离再沿警示线冲锋，落地重击。跳起可避开。',
-  '在脚下布置减速陷阱，跳过触发时刻。','鼓舞周围同伴，加快移动和攻击。','从远处轰击标记区域，爆炸会破坏掩体。'
+  '绕开掩体，从侧翼沿红线突刺。','寻找前排掩护，优先治疗视野内重伤同伴。','沿警示线冲锋后重击，向侧面跑出落点。',
+  '在脚下布置减速陷阱，触发前走出红圈。','鼓舞周围同伴，加快移动和攻击。','从远处轰击标记区域，爆炸会破坏掩体。'
  ]
  const special=[
   '',
@@ -63729,8 +63758,8 @@ const legions=(()=>{
   '与前排忍者交换位置，现身后向旧目标点散射飞镖。',
   '串联同伴和目标点形成棱镜电网，避开所有发光连线。',
   '血池命中后，吸取你的生命治疗周围血族。',
-  '用流沙将你拖向祭印，给己方争取近身机会。起跳可脱身。',
-  '激发身边巨兽同时践踏，粉碎掩体。看准脚下的圆环起跳。'
+  '用流沙将你拖向祭印，给己方争取近身机会。持续向圈外跑。',
+  '激发身边巨兽同时践踏，粉碎掩体。跑出所有警示圈。'
  ]
  // Health is relative to the skeleton's base value, preserving endless scaling.
  const health=[
@@ -64157,10 +64186,12 @@ const legions=(()=>{
    walk(e,e.vx*dt,e.vz*dt)
    e.vx*=Math.exp(-dt*6);e.vz*=Math.exp(-dt*6)
   }
-  if(e.role===9&&e.earth===8&&player.y<.85&&player.safe<=0){
+  if(e.role===9&&e.earth===8&&player.y<.85&&player.safe<=0&&player.pullAt!==time){
    const q=p.aim,d=dist(player,q)
    if(d<6&&d>.15){
-    const k=Math.min(1,dt*3.5/d)
+    // A second priest or a boss must not stack enough pull to cancel walking.
+    player.pullAt=time
+    const k=Math.min(1,dt*2/d)
     walk(player,(q.x-player.x)*k,(q.z-player.z)*k)
    }
   }
@@ -65117,15 +65148,15 @@ const earthWeather=(()=>{
  const cycle=2*PI
  const patterns=[
   null,
-  ['漏电带','跳过电带，敌人触电受伤，你触电掉蓝',0x69deff,1.55,2.2,1.18],
-  ['滚木','跳过滚木，或引敌人撞上去',0xffc348,1.35,1.9,2.88],
+  ['漏电带','走出电带，敌人触电受伤，你触电掉蓝',0x69deff,1.55,2.2,1.18],
+  ['滚木','向两侧躲开滚木，或引敌人撞上去',0xffc348,1.35,1.9,2.88],
   ['魂灯','靠近魂灯回血，敌人也会抢走它',0x57ffbc,.65,5.2,3.8],
   ['劫雷','连落三道劫雷，离开雷印让敌人挨劈',0xcb95ff,1.21,.48,2.77],
   ['影烟','烟中挡飞镖，以少量法力换疾行',0xb79aff,.74,4.6,4.1],
-  ['引力井','引力井聚拢敌我，跳起可挣脱',0x2fecff,1.21,3.1,6.6],
+  ['引力井','引力井聚拢敌我，持续向外跑可挣脱',0x2fecff,1.21,3.1,6.6],
   ['天光','引血族踏入日光，自己久留会掉蓝',0xffdb64,1.1,4.1,4.32],
-  ['沙暴','沙暴横推敌我，起跳避开侧风',0xffb656,1.32,2.8,4.4],
-  ['巨兽践踏','跳过震地，巨爪可击碎障碍和敌人',0xff7739,1.75,.63,5.38]
+  ['沙暴','沙暴横推敌我，沿风带短边撤出',0xffb656,1.32,2.8,4.4],
+  ['巨兽践踏','跑出爪印，巨爪可击碎障碍和敌人',0xff7739,1.75,.63,5.38]
  ].map(v=>v&&({name:v[0],desc:v[1],color:v[2],prepare:v[3],span:v[4],r:v[5]}))
  let theme=0,key=0,current=null,wait=0,mixed=false
  function info(id){
@@ -65253,7 +65284,8 @@ const earthWeather=(()=>{
   function move(q){
    if(pull){
     const d=Math.hypot(q.x-h.x,q.z-h.z)
-    if(d>h.r||d<.39)return
+    if(d>h.r||d<.39||q===p&&p.pullAt===time)return
+    if(q===p)p.pullAt=time
     const rate=min(1,dt*(q===p?3.2:q.k==='k'?2.74:6.2)/d)
     walk(q,(h.x-q.x)*rate,(h.z-q.z)*rate)
    }else if(abs(q.z-h.z)<h.r&&abs(q.x-h.x)<13){
@@ -68122,7 +68154,7 @@ function releaseSpell(slot,t){
  const lock=f!=='dash'&&f!=='blink'&&t.id!=null?foes.find(e=>e.id===t.id&&alive(e)):null
  if(lock)t=lock
  const a=angle(p,t)
- const s={slot,spell:{...m},gen:0,air:p.y>p.ground+.04,cx:p.x,cz:p.z,
+ const s={slot,spell:{...m},gen:0,moving:p.speed>.1,cx:p.x,cz:p.z,
   origin:{x:p.x,z:p.z},startNear:!!nearest(p,4)}
  if(typeof growth!=='undefined'){s.tier=growth.profile();s.power=growth.power()}
  // Casts cancelled by an evade or an edit are refunded before release.
@@ -68234,7 +68266,7 @@ function secondaryVolley(s,q,c){
   candidates.add(target)
   const dir=angle(q,target)+(j%2?-1:1)*.92
   shots.push({x:q.x,z:q.z,y:1.4,high:1.4,a:dir,speed:21,age:0,t:.94,target,
-   spell:s.spell,gen:1,air:s.air,slot:s.slot,cx:q.x,cz:q.z,origin:s.origin,c,
+   spell:s.spell,gen:1,moving:s.moving,slot:s.slot,cx:q.x,cz:q.z,origin:s.origin,c,
    bonus:true,power:s.power,triggered:true})
  }
 }
@@ -68268,7 +68300,7 @@ function ruleCondition(id,r){
  case 'danger':return caster?caster.hp<caster.max*.5:player.hp<(typeof hpCap==='undefined'?100:hpCap())*.5
  case 'low':return (caster?.codex||player).mp<30
  case 'full':return caster?caster.codex.mp>=caster.codex.maxMP-.001:player.mp>=(typeof manaCap==='undefined'?100:manaCap())-.001
- case 'dizzy':return r.s.air
+ case 'dizzy':return !!r.s.moving
  case 'strong':return r.e?.k==='b'||r.e?.k==='k'||r.e?.k==='o'
  case 'heart':return r.heart
  default:return false
@@ -68434,7 +68466,7 @@ function applyRule(id,s,p,e){
   const dir=angle({x:s.cx,z:s.cz},p)
   for(let i=0;i<2;i++){
    const target=seekSplit(p,17),a=(target?angle(p,target):dir)+(i?1:-1)*.65
-   shots.push({...p,a,t:1.26,age:0,y:1,high:1,speed:15,target,spell:s.spell,gen:s.gen+1,slot:s.slot,air:s.air,cx:p.x,cz:p.z,c,origin:s.origin,startNear:s.startNear})
+   shots.push({...p,a,t:1.26,age:0,y:1,high:1,speed:15,target,spell:s.spell,gen:s.gen+1,slot:s.slot,moving:s.moving,cx:p.x,cz:p.z,c,origin:s.origin,startNear:s.startNear})
   }
   sound('chain',s.gen+.5);break
  }
@@ -70250,7 +70282,7 @@ const keyAudio=(()=>{
   active.add(voice);src.start()
  }
  function material(b){
-  if(!b||b.matches(':disabled,[aria-disabled="true"],.cast,#jump,#stick,#entrySound,#sound,#benchMute,#allSound,[data-pref="sound"],#apply,[data-cmd="save"],[data-infuse],#trial'))return
+  if(!b||b.matches(':disabled,[aria-disabled="true"],.cast,#stick,#entrySound,#sound,#benchMute,#allSound,[data-pref="sound"],#apply,[data-cmd="save"],[data-infuse],#trial'))return
   if(b.matches('#drop,#startJourney,#startDemo,#unleash,#shuffle,#lastVision,#again,#replayIntro,#fieldAction'))return 'gate'
   if(b.matches('[data-chest]:not(.unsealed),#openAll'))return 'open'
   if(b.matches('#carry'))return 'seal'
@@ -70290,9 +70322,7 @@ function syncBindingHints(){
  for(let i=0;i<3;i++)keys[i]=bindings.label('skill'+(i+1))
  $('#sound').title='音效 '+bindings.label('mute')
  $('#openBook kbd').textContent=bindings.label('book')
- const movement=$$('#how>div:first-child kbd')
- movement[0].textContent=bindings.moveHint()
- movement[1].textContent=bindings.label('jump')
+ $('#how>div:first-child kbd').textContent=bindings.moveHint()
  $('#hint').innerHTML=ico('mouse')+' 瞄准施法　<kbd>'+esc(bindings.skillKeys())+'</kbd> 施法'
  if(fields.length&&mode==='pause')refreshBelt()
 }
@@ -70347,7 +70377,7 @@ function pause(){
  const orders=r.infinite?('当前位于'+earths[r.region].place+'。每 16 秒敌军增强，每三波有异界法师加入。<br>这里没有灭世仪式。战至阵亡，留下生存纪录。'):
   '探索、开箱和战斗都能追踪目标。<br>沿橙色菱形击败两名精英，追踪'+e.k+'。<br>拾取三枚金色封印，前往法阵守住 24 秒。<br>也可在清除法师后留下来探索。'
  function menu(){
-  dialog(earths[r.theme].name,'<p>'+e.hint+'<br>'+w.name+'　'+w.desc+'</p><div class="manual">'+orders+'<br>'+(touch?'左摇杆移动，点水晶施法，点魔法书改写。':bindings.moveHint()+' 移动　滚轮缩放　'+bindings.label('jump')+' 跳跃　'+bindings.skillKeys()+' 施法<br>'+bindings.label('book')+' 改写法术　'+(r.infinite?'':bindings.label('ritual')+' 开启仪式　')+bindings.label('mute')+' 静音')+'</div>',
+  dialog(earths[r.theme].name,'<p>'+e.hint+'<br>'+w.name+'　'+w.desc+'</p><div class="manual">'+orders+'<br>'+(touch?'左摇杆移动，点水晶施法，点魔法书改写。':bindings.moveHint()+' 移动　滚轮缩放　'+bindings.skillKeys()+' 施法<br>'+bindings.label('book')+' 改写法术　'+(r.infinite?'':bindings.label('ritual')+' 开启仪式　')+bindings.label('mute')+' 静音')+'</div>',
   '<button class="gold" id="resume">继续战斗</button>'+(r.bossDown&&!r.ritual?'<button id="roam">'+(r.travel?'恢复追捕':'自由探索 · 暂停敌军行动')+'</button>':'')+'<button id="pauseBindings">键位设置</button><button id="muster">敌军图鉴　·　'+earths[r.region].short+'</button><button id="music">主题曲 · '+earths[r.theme].song+'　'+(earthMusic.enabled?'关闭':'开启')+'</button>'+(r.infinite?'':'<button id="abort">放弃本次投放</button>'))
   $('#resume').onclick=pause
   $('#pauseBindings').onclick=()=>bindings.open(menu)
@@ -70419,7 +70449,7 @@ function result(won){
  $('#again').onclick=campaign.retry;$('#home').onclick=campaign.home
 }
 document.body.classList.toggle('touch',touch)
-$('#soul').innerHTML=art('hat');$('#pause').innerHTML=ico('pause');$('#jump').innerHTML=ico('jump')
+$('#soul').innerHTML=art('hat');$('#pause').innerHTML=ico('pause')
 $('#bookSign').innerHTML=art('book')
 function fieldInventory(){
  if(campaign.data?.demo)return demo.inventory()
@@ -70437,7 +70467,7 @@ const bindings=(()=>{
  const controls=[
   ['up','向前','KeyW','ArrowUp'],['left','向左','KeyA','ArrowLeft'],
   ['down','向后','KeyS','ArrowDown'],['right','向右','KeyD','ArrowRight'],
-  ['jump','跳跃','Space'],['book','魔法书','Tab','KeyB'],
+  ['book','魔法书','Tab','KeyB'],
   ['skill1','水晶一','Digit1'],['skill2','水晶二','ShiftLeft','Digit2'],
   ['skill3','水晶三','KeyQ','Digit3'],['ritual','开启仪式','KeyE'],['mute','静音','KeyM']
  ]
@@ -70547,8 +70577,8 @@ const bindings=(()=>{
   onSave=typeof fn==='function'?fn:null;returnTo=document.activeElement
   draft={...current};editing=conflict=''
   panel.innerHTML='<header><small lang="en">Key Bindings</small><h2 id="bindTitle">键位设置</h2></header>'+
-   '<div class="bindGroups">'+group('移动与探索',controls.slice(0,6))+
-   group('施法与交互',controls.slice(6),'<p>鼠标左键施放一号水晶，右键施放三号。<br>触屏操作不变，左右 Shift 共用。</p>')+'</div>'+
+   '<div class="bindGroups">'+group('移动与探索',controls.slice(0,5))+
+   group('施法与交互',controls.slice(5),'<p>鼠标左键施放一号水晶，右键施放三号。<br>触屏操作不变，左右 Shift 共用。</p>')+'</div>'+
    '<div class="bindFeedback"><span role="status" id="bindStatus"></span><button id="swapBinding" hidden>交换键位</button></div>'+
    '<footer><button id="resetBindings">恢复默认</button><button id="cancelBindings">取消</button><button id="saveBindings">保存</button></footer>'
   for(const id of ids)button(id).onclick=()=>choose(id)
@@ -70682,8 +70712,8 @@ function drawBook(anim='',reveal){
  rowRefs=[];blockRefs=[];pane=null
  const tree=buildBody(m.body),over=b.base>manaCap()
  const material=earthBook.progress()
- overlay.innerHTML=`<div class="tome ${anim}" role="dialog" aria-label="秘密魔法书">
-  <header><div class="logo">${art('hat')}<b>秘密魔法书</b></div>
+ overlay.innerHTML=`<div class="tome ${anim}" role="dialog" aria-label="织法之书">
+  <header><div class="logo">${art('hat')}<b>织法之书</b></div>
    ${button('resources',material,'碎片与本局解锁进度')}<div class="grow"></div>${button('classics',art('book')+' 法术图鉴')}${button('catalog',listGlyph+' 目录')}${button('newPage','＋ 新建魔法')}${button('benchMute',ico(muted?'mute':'sound'),'切换音效')}
   </header>
   <div class="spread">
@@ -71082,7 +71112,7 @@ function copyControl(n,ref){
 const elementWords={fire:'火焰',ice:'寒冰',thunder:'雷电',wind:'疾风',water:'流水',light:'圣光',dark:'暗影'}
 const verseForms={ball:'爆裂法球',arrow:'穿透箭矢',beam:'光束',meteor:'陨石',wave:'浪潮'}
 const verseActs={split:'分裂追踪',mana:'汲取法力',fuse:'附着后爆炸',ward:'给自己加护盾',rain:'降下流星雨',repel:'震退敌人',chill:'扩散冰环',chain:'释放连锁闪电',quicken:'加速自己',heal:'为自己治疗',warp:'传送自己'}
-const verseTests={kill:'击倒了目标',cold:'目标已冻结',near:'附近还有敌人',low:'法力低于 30',full:'法力已满',startNear:'起步时身边有敌人',danger:'生命不足一半',dizzy:'在空中施法'}
+const verseTests={kill:'击倒了目标',cold:'目标已冻结',near:'附近还有敌人',low:'法力低于 30',full:'法力已满',startNear:'起步时身边有敌人',danger:'生命不足一半',dizzy:'移动中施法'}
 const verbName=k=>verseActs[k]||acts[k][0]
 function recipeLine(m){
  const t=shapeOf(m),f=m.form
@@ -73328,7 +73358,7 @@ const atlas=(()=>{
   overlay.hidden=false;overlay.className='starMenu'
   const kept=earthBook.catalog(data.saved)
   overlay.innerHTML='<canvas id="cosmos"></canvas><div id="atlasFrame">'+
-   '<div class="atlasTop"><div class="brand">'+art('hat')+'<b>碎星法师</b><i>九界远征</i></div><span class="grow"></span><button id="atlasHome" title="返回主菜单　Esc">主菜单</button><button id="tune" title="试听本界主题曲"></button><button id="allSound"></button></div>'+
+   '<div class="atlasTop"><div class="brand">'+art('hat')+'<b>织法之书</b><i>九界远征</i></div><span class="grow"></span><button id="atlasHome" title="返回主菜单　Esc">主菜单</button><button id="tune" title="试听本界主题曲"></button><button id="allSound"></button></div>'+
    '<section id="dossier"><div id="stamp"></div><h2 id="worldName"></h2><p id="flavour"></p><div id="enemyTip"></div><div id="terrainTip"></div><div id="dropsTip" title="同稀有度下，两种常见类型的权重分别是其他类型的 4 倍和 2 倍"></div>'+
    '<div class="launch"><button id="drop" class="gold">投放至此　✦</button><button id="shuffle">随机投放</button></div>'+
    '<div id="archiveNote">'+(kept.length?'初始记忆　投放前可从 '+kept.length+' 段记忆中选一段':'首批法术　火球 · 闪避 · 冻结')+'</div></section>'+
@@ -76234,7 +76264,7 @@ const voxelHUD=(()=>{
  let dirty=true,lastW=0,lastH=0,run,slots,l={},hover=null,press=null,zoom=false,active=false
  const invalidate=()=>dirty=true
  const watch=typeof ResizeObserver!=='undefined'?new ResizeObserver(invalidate):null
- const names=['soul','portrait','track','blue','expedition','goal','jewels','quest','wave','pursuit','sound','pause','jump','stick','openBook','bookSign','fieldAction','toast','radar']
+ const names=['soul','portrait','track','blue','expedition','goal','jewels','quest','wave','pursuit','sound','pause','stick','openBook','bookSign','fieldAction','toast','radar']
  for(const id of names)watch?.observe(get(id))
  for(const event of ['pointerover','pointerout','pointerdown'])hud.addEventListener(event,e=>{
   const button=e.target.closest('button, #radar')
@@ -76447,11 +76477,7 @@ const voxelHUD=(()=>{
     mark(2.6,0,1,2.5,gold);mark(3.8,0,1,4.5,light)
    }
   }
-  if(kind==='jump'){
-   mark(0,.7,1.6,5.2)
-   for(let i=-2;i<=2;i++)mark(i*1.1,-3+abs(i)*1.1,1.45,1.5)
-   mark(0,3.4,6,1,light)
-  }
+
   turn(first,x,y,5,0,hot(r.el)?-.3:-.1,0)
  }
  function joystick(r){
@@ -76474,7 +76500,7 @@ const voxelHUD=(()=>{
  function clearCoveredInk(){
   clearInk(l.portrait);clearInk(l.expedition);clearInk(l.goal)
   clearInk(l.pursuit);clearInk(l.toast);clearInk(l.fieldAction)
-  clearInk(l.pause);clearInk(l.sound);clearInk(l.jump)
+  clearInk(l.pause);clearInk(l.sound)
   clearInk(l.openBook);clearInk(l.radar,5)
   for(const f of l.spells){
    clearInk(f.cell);clearInk(f.key);clearInk(f.badge);clearInk(f.caption,1)
@@ -76532,7 +76558,7 @@ const voxelHUD=(()=>{
   }
   arrive(first,l.pursuit,.15);first=count
   button(l.pause,'pause');button(l.sound,'sound');arrive(first,l.pause,.09)
-  button(l.jump,'jump');joystick(l.stick)
+  joystick(l.stick)
   first=count;book();arrive(first,l.openBook,.18)
   skills(t,dt)
   if(l.radar){
@@ -80092,8 +80118,8 @@ function makePortalHall({data,memo,action,enter}){
  foot.rotation.x=-pi/2
  scene.add(mage.root,book.root,stations,foot)
  const root=document.createElement('div')
- root.id='hall';root.setAttribute('aria-label','碎星法师 · 九界远征')
- root.innerHTML='<div id="hallTip" role="status"></div><button id="quickGates" aria-pressed="false"><i>✦</i><span>快速到达</span><kbd>Tab</kbd></button><div id="implements" hidden></div><div id="ways" hidden></div><div id="through"></div>'
+ root.id='hall';root.setAttribute('aria-label','织法之书 · 九界远征')
+ root.innerHTML='<h1 id="hallTitle">织法之书</h1><div id="hallTip" role="status"></div><button id="quickGates" aria-pressed="false"><i>✦</i><span>快速到达</span><kbd>Tab</kbd></button><div id="implements" hidden></div><div id="ways" hidden></div><div id="through"></div>'
  overlay.appendChild(root)
  trials.hallButtons(root,action)
  const tip=$('#hallTip'),quick=$('#quickGates'),ways=$('#ways'),items=$('#implements')
@@ -80660,7 +80686,7 @@ const cinema=(()=>{
     '<button id="eraseSave" aria-haspopup="dialog">删除存档</button>'+back+'</div>'
   }else if(page==='erase'){
    content='<section class="menuSub" role="alertdialog" aria-modal="true" aria-labelledby="eraseHeading" aria-describedby="eraseScope eraseWarning">'+
-    '<small lang="en">Starbreaker</small><h2 id="eraseHeading">删除存档？</h2>'+
+    '<small lang="en">The Book of Spellweaving</small><h2 id="eraseHeading">删除存档？</h2>'+
     '<div class="menuStat"><span>九界通关　'+data.worlds.length+' / 9</span><span>继承记忆　'+slots.length+' 段</span></div>'+
     '<p id="eraseScope">将永久删除本游戏在当前浏览器中的远征记录、无限地球最高成绩、继承记忆、待领结算和教学进度。<br>保留声音、音乐和动画设置，以及自定义键位。</p>'+
     '<strong id="eraseWarning">删除后无法恢复</strong>'+
@@ -81132,13 +81158,13 @@ const demo=(()=>{
  const free=()=>['ready','horde','boss','altar'].includes(phase)
  const frozen=()=>!['horde','boss'].includes(phase)
  const bookTip=()=>touch?'点魔法书':'按 '+bindings.label('book')
- const moveTip=()=>touch?'拖动左下摇杆移动':bindings.moveHint()+' 移动　'+bindings.label('jump')+' 跳跃'
+ const moveTip=()=>touch?'拖动左下摇杆移动':bindings.moveHint()+' 移动'
  function describe(){
   const tab=bookTip()
   const steps={
    fire:['第一幕　·　丧尸电影地球',touch?'点火球水晶，击倒一只丧尸':'瞄准丧尸，按左键或 '+keys[0]+' 发射火球',moveTip()],
    ice:['第一幕　·　控制',touch?'点蓝色水晶释放冻结':'瞄准丧尸，按右键或 '+keys[2]+' 冻结','冰箭能贯穿 3 个目标'],
-   dash:['第一幕　·　脱身',touch?'点中间的水晶闪避':'按 '+keys[1]+' 闪避一次',touch?'拖动摇杆选择方向':'移动时沿行进方向冲刺'],
+   dash:['第一幕　·　脱身',touch?'点金色箭头水晶闪避':'按 '+keys[1]+' 闪避一次',touch?'拖动摇杆选择方向':'移动时沿行进方向冲刺'],
    write:['第二幕　·　改写火球',tab+'，给火球加一个判断','拿到雷电碎片，解锁分裂与闪电'],
    prove:['第二幕　·　验证你的判断',touch?'再点火球，观察它的选择':'按左键或 '+keys[0]+' 再发一颗火球','击倒就分裂追踪，否则释放连锁闪电'],
    ready:['第三幕　·　全书解锁','自由搭配，试出你的法术','刚才的火球　分裂 '+stats.yes+' 次　闪电 '+stats.no+' 次'],
@@ -81712,10 +81738,7 @@ function movement(){
  const z=stick.z+Number(bindings.held('down',down))-Number(bindings.held('up',down))
  const r=Math.max(1,hypot(x,z));return {x:x/r,z:z/r}
 }
-function jump(){
- const p=player;if(mode!=='field'||demo.phase==='win'||p.hp<=0||p.y>p.ground+.02)return
- running=true;p.vy=10.75;p.y+=.06;wave(p,0xffefaf,1.37,.24);sound('web',.44)
-}
+
 function activate(){if(!test){SFX.unlock();WarAudio.unlock()}}
 function toggleMute(){muted=!muted;SFX.mute(muted);WarAudio.mute(muted);activate();soundIcon();remember();earthMusic.adjust();if(muted)keyAudio.stop();else keyAudio.play('toggle')}
 function startSlot(i,id,fixed=null){
@@ -81754,7 +81777,7 @@ addEventListener('keydown',e=>{
  if(bindings.matches('mute',k)){toggleMute();if($('#allSound'))$('#allSound').innerHTML=ico(muted?'mute':'sound');if($('#benchMute'))$('#benchMute').innerHTML=ico(muted?'mute':'sound');return}
  if(mode!=='field')return
  down.add(k)
- if(bindings.matches('jump',k))jump()
+
  for(let i=0;i<3;i++)if(bindings.matches('skill'+(i+1),k)){startSlot(i,k);break}
 })
 addEventListener('keyup',e=>{down.delete(e.code);holds.delete(e.code)})
@@ -81800,7 +81823,7 @@ function thumbTarget(a){
 addEventListener('pointermove',aimMove)
 addEventListener('pointerdown',activate)
 addEventListener('contextmenu',e=>e.preventDefault())
-$('#jump').onpointerdown=e=>{activate();jump()}
+
 function stickMove(e){
  if(e.pointerId!==stick.id)return
  const r=$('#stick').getBoundingClientRect(),dx=e.clientX-r.x-r.width*.5,dz=e.clientY-r.y-r.height*.5,n=Math.max(r.width*.33,hypot(dx,dz))
