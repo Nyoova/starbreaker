@@ -733,6 +733,53 @@ body[data-earth] .tome #stageBox,body[data-earth] .tome #newPage{border-color:va
 @media(max-width:382px){
  .kindList button.kindCard{grid-template-columns:1fr;gap:2px}
 }
+/* The inset stone stays readable on dark wood, selected gold and the
+   violet index selection. Leave the corner and outline to new/lesson cues. */
+.tome .effectTier{
+ display:inline-flex;align-items:center;justify-content:center;flex:none;gap:4px;
+ padding:2px 6px;white-space:nowrap;color:var(--facet);text-shadow:none;
+ font:700 clamp(11px,.8vw,13px)/1.1 "Microsoft YaHei",sans-serif;
+ background:#211329;box-shadow:inset 0 -2px var(--effectInk),inset 0 1px #130c1a,0 1px #fff2
+}
+.effectTier .shardFacet{
+ width:10px;height:11px;
+ clip-path:polygon(30% 0,70% 0,70% 13%,86% 13%,86% 31%,100% 31%,100% 69%,86% 69%,86% 84%,70% 84%,70% 100%,30% 100%,30% 84%,14% 84%,14% 69%,0 69%,0 31%,14% 31%,14% 13%,30% 13%)
+}
+#tray .effectStack{display:inline-flex;flex-direction:column;align-items:center;gap:3px}
+#tray .effectStack b{line-height:1.15;white-space:nowrap}
+#tray .effectHint{
+ grid-column:span 2;display:flex;align-items:center;justify-content:center;gap:7px;
+ color:#e5c79d;font-size:clamp(12px,.95vw,15px);white-space:nowrap;line-height:1.5
+}
+#tray .effectHint::before,#tray .effectHint::after{content:"";height:1px;flex:1;max-width:36px;background:#af7c475e}
+#tray .effectHint:nth-child(4){grid-column:1/-1}
+#overlay.bookMode #tray .wordChoice[data-rarity]{padding-block:1px;justify-content:center}
+#tray .wordChoice.newWord[data-rarity]::after{width:6px;height:6px;right:2px;top:2px;pointer-events:none}
+#picker .verbList .effectCopy{min-width:0;overflow-wrap:anywhere}
+#picker .verbList .effectHeading{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+#picker .effectHeading .effectTier{font-size:12px;padding:3px 7px}
+#picker .verbList .choice:disabled{opacity:1}
+#picker .verbList .choice:disabled>.veSurface{filter:saturate(.5)}
+#picker .verbList .effectLocked{font-size:12px;color:#795542;margin:0}
+#picker .verbList .effectDesc{font-size:14px;line-height:1.5}
+#picker .verbList .effectSource{font-size:13px;font-weight:700;margin-top:2px}
+#picker .verbList .choice:not(.on) .effectSource{color:var(--effectInk)}
+#picker .verbList .choice:not(.on) .effectDesc{color:#63402b}
+@media(min-width:821px) and (max-width:980px){
+ #overlay.bookMode:not([data-lesson]) #tray .wordChoice[data-rarity]{padding-inline:2px;gap:3px;font-size:12px}
+ #overlay.bookMode:not([data-lesson]) #tray .wordChoice[data-rarity] .gem{height:19px}
+}
+@media(max-width:820px),(max-height:685px){
+ #tray .effectStack{gap:1px}
+ #tray .effectTier{font-size:11px;padding:1px 4px 2px;gap:3px}
+}
+@media(max-width:515px){
+ #tray .effectHint{grid-column:1/-1}
+ #picker .verbList .choice{gap:7px}
+ #picker .verbList .effectHeading{column-gap:6px}
+ #picker .verbList .effectDesc{font-size:13px}
+ #picker .verbList .effectSource{font-size:12px}
+}
 
 /* North-up chart. Keep the three casts, jump, stick, book and ritual
    action visible even if the legend is open. */
@@ -1902,7 +1949,7 @@ body:is([data-mode=intro],[data-mode=menu],[data-mode=voyage],[data-mode=arrival
 .menuSub p{font-size:clamp(13px,1.12vw,18px);line-height:1.7;color:#eae5ff}
 .menuSub>small{font-size:clamp(25px,4vh,54px)}
 .menuSub button{width:82%}
-.menuSub button[data-pref]{display:flex;align-items:center;justify-content:space-between;padding:0 min(3.7vw,7vh)}
+.menuSub #openBindings,.menuSub button[data-pref]{display:flex;align-items:center;justify-content:space-between;padding:0 min(3.7vw,7vh)}
 .menuSub button[data-pref] b{color:#9cfff0}
 .menuSub button[aria-pressed=false] b{color:#d3b5ba}
 #backTitle{margin-top:1.7vh;width:68%}
@@ -1939,7 +1986,7 @@ body:is([data-mode=intro],[data-mode=menu],[data-mode=voyage],[data-mode=arrival
  .menuSub{gap:1.34vh;width:min(92vw,60vh)}
  .menuSub h2{font-size:min(7vw,4.4vh)}
  .menuSub h3,.menuStat{font-size:15px}
- .menuSub button[data-pref]{padding:0 12%;width:81%}
+ .menuSub button[data-pref],.menuSub #openBindings{padding:0 12%;width:81%}
  .menuSub p{font-size:12px}
  .proLine{bottom:16%;width:92%;left:4%}
  #passageName{bottom:16%}
@@ -1984,8 +2031,8 @@ body:is([data-mode=intro],[data-mode=menu],[data-mode=voyage],[data-mode=arrival
 @media(max-width:420px){.warRoll{font-size:12px}}
 #overlay .codexDialog:has(.warRoll){display:block;width:min(92vw,600px)}
 /* The menu renderer projects a voxel frame beneath every button. */
-#titlePanel.options .menuSub{gap:clamp(8px,1.65vh,22px);min-width:min(88vw,300px)}
-#titlePanel.options [data-pref]{padding-inline:9%}
+#titlePanel.options .menuSub{gap:min(1.52vh,18px);min-width:min(88vw,300px)}
+#titlePanel.options [data-pref],#titlePanel.options #openBindings{padding-inline:9%}
 #titlePanel.options #backTitle{margin-top:.4vh}
 #eraseSave,#confirmErase,#eraseWarning,#eraseStatus{color:#ffac9c}
 #eraseSave:hover,#confirmErase:hover{color:#ffd2bb}
@@ -2010,13 +2057,15 @@ body:is([data-mode=intro],[data-mode=menu],[data-mode=voyage],[data-mode=arrival
 }
 @media(max-height:540px){
  #titlePanel.options .menuSub,#titlePanel.erase .menuSub{gap:2.1vh;min-width:min(90vw,270px)}
- #titlePanel.options button{height:8.6vh;min-height:0}
+ #titlePanel.options .menuSub{gap:1.92vh}
+ #titlePanel.options button{height:8.2vh;min-height:0}
  #titlePanel.options .menuSub p{font-size:clamp(10px,3vh,14px)}
  #titlePanel.erase .menuStat,#eraseScope,#eraseStatus{font-size:clamp(11px,3.35vh,15px);line-height:1.45}
  #titlePanel.erase .menuStat{padding-bottom:.48em}
  #eraseWarning{font-size:clamp(13px,3.9vh,18px)}
  .eraseActions button{height:clamp(32px,10vh,44px)}
 }
+#openBindings b{font:700 1.4em/1 Georgia,serif;color:#ffd27b}
 
 /* Desktop groups the chart and its clickable spellbook, clear of the belt.
    On touch, keep the book by the portrait, away from the casting thumb. */
@@ -2311,6 +2360,72 @@ body:is([data-mode=screening],[data-mode=dawn]) :is(#hud,#shade,#ink,#movie){dis
  :is(#overlay,#hud) :is(button:disabled,[aria-disabled="true"]),#atlasFrame #drop:disabled {
   cursor:var(--sealed-pointer)
  }
+}
+
+/* A native modal keeps the menu and the paused 3D stage intact beneath it. */
+#bindingsPanel:not([open]){display:none}
+#bindingsPanel{
+ --brass:#efbc72;--rim:#9a623e;--ink:#18132c;--aqua:#9df9f9;
+ position:fixed;inset:0;margin:auto;width:min(94vw,714px);max-width:none;
+ max-height:calc(100dvh - 34px);padding:21px 25px;overflow:hidden;
+ display:flex;flex-direction:column;gap:14px;
+ background:linear-gradient(90deg,#372745 0 6px,transparent 6px calc(100% - 6px),#372745 calc(100% - 6px)),radial-gradient(ellipse at top,#493661,#261c3b 64%);
+ color:#fff0d1;border:3px solid var(--brass);
+ box-shadow:inset 0 0 0 3px #452837,inset 0 0 0 5px var(--rim),0 0 0 3px #21132c,0 6px #a96338,0 9px #24152a,0 22px 54px #050311cc;
+ text-shadow:0 2px #180f29;font:600 15px/1.4 'Microsoft YaHei',sans-serif;touch-action:pan-y
+}
+#bindingsPanel::backdrop{background:#070418bf;backdrop-filter:blur(5px)}
+#bindingsPanel header{display:flex;align-items:center;justify-content:center;gap:12px;flex-direction:row-reverse}
+#bindingsPanel header:before,#bindingsPanel header:after{content:"";height:2px;flex:1;background:linear-gradient(90deg,#ffd789,transparent)}
+#bindingsPanel header:after{transform:scaleX(-1)}
+#bindingsPanel h2{font:900 clamp(23px,3.75vh,33px)/1.25 SimSun,serif;margin:0;color:#ffedbc;letter-spacing:.075em;text-shadow:0 2px #835237,0 4px #211329}
+#bindingsPanel small{color:#ffc878;font:700 clamp(21px,3.4vh,30px)/1 var(--gothic)}
+#bindingsPanel .bindGroups{display:grid;grid-template-columns:1fr 1fr;gap:15px;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bc8655 #201831;touch-action:pan-y;scroll-padding:10px}
+#bindingsPanel section{background:#14112ac2;box-shadow:inset 0 0 0 2px #765053,inset 0 0 0 4px #1c132a;padding:10px 14px 12px}
+#bindingsPanel :is(h3,.bindRowKey){display:grid;grid-template-columns:1fr 29% 29%;gap:8px;align-items:center;text-align:center}
+#bindingsPanel h3{margin:0 0 5px;color:#ffda87;font-size:14px;text-align:left}
+#bindingsPanel h3 span{color:#cbb8da;font-size:12px;text-align:center}
+#bindingsPanel .bindRowKey{border-top:1px solid #eeccfa1c;padding:6px 0 8px}
+#bindingsPanel .bindRowKey>span{font-size:14px;text-align:left}
+#bindingsPanel .bindRowKey i{font-style:normal;color:#766687}
+#bindingsPanel .bindGroups p{font-size:12px;color:#cebedb;margin:5px 0 0;line-height:1.55}
+#bindingsPanel button{
+ position:relative;min-width:0;height:40px;line-height:1;letter-spacing:.035em;touch-action:manipulation;
+ border:2px solid #bf905d;
+ color:#fff1cf;background:linear-gradient(#594274 0 41%,#483361 41%);
+ box-shadow:inset 0 0 0 2px #251b38,0 3px #70442f,0 5px #0e0b1b;
+ cursor:pointer;outline-offset:3px
+}
+#bindingsPanel [data-bind]{height:35px;font:800 16px 'Segoe UI','Microsoft YaHei',sans-serif}
+#bindingsPanel button:is(:hover,:focus-visible){border-color:#ffe8a9}
+#bindingsPanel button:focus-visible{outline:2px solid var(--aqua)}
+#bindingsPanel button:active{translate:0 3px;box-shadow:inset 0 0 0 2px #251b38,0 2px #0e0b1b}
+#bindingsPanel button:disabled{filter:grayscale(.67);opacity:.64;cursor:default}
+#bindingsPanel button[aria-pressed=true]{background:#285977;border-color:var(--aqua);color:white;box-shadow:inset 0 0 0 2px #232742,0 3px #246987,0 0 12px #71fff66e}
+#bindingsPanel button.occupied{background:#702c41;border-color:#ff987b}
+#bindingsPanel .bindFeedback{min-height:40px;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;font-size:14px;color:var(--aqua)}
+#bindingsPanel #swapBinding{padding:0 16px;flex:none;height:36px}
+#bindingsPanel footer{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5%;padding:0 5% 6px}
+#bindingsPanel #saveBindings{color:#421d23;text-shadow:0 1px #fff6b8;border-color:#ffe89f;background:linear-gradient(#ffdb85 0 41%,#edaf49 41%);box-shadow:inset 0 0 0 2px #a66731,0 3px #964b23,0 5px #0d0b1d}
+@media(max-width:610px){
+ #bindingsPanel{padding:15px 13px;gap:10px}
+ #bindingsPanel .bindGroups{grid-template-columns:1fr;gap:10px}
+ #bindingsPanel section{padding:9px 11px}
+ #bindingsPanel [data-bind]{height:38px}
+ #bindingsPanel footer{padding:0 1% 5px;gap:3%;font-size:14px}
+ #bindingsPanel .bindFeedback{font-size:13px}
+ #bindingsPanel #swapBinding{padding:0 8px}
+}
+@media(max-height:520px){
+ #bindingsPanel{gap:7px;padding:11px 15px;max-height:calc(100dvh - 24px)}
+ #bindingsPanel header{display:none}
+ #bindingsPanel .bindFeedback{min-height:29px;font-size:13px}
+ #bindingsPanel footer{padding-bottom:4px}
+ #bindingsPanel footer button,#bindingsPanel #swapBinding{height:33px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #bindingsPanel[open]{animation:bindRaise .22s ease-out}
+ @keyframes bindRaise{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
 }
 </style><!-- UnifrakturCook Bold
 Copyright (c) 2010, j. 'mach' wust, with Reserved Font Name UnifrakturCook.
@@ -61013,37 +61128,57 @@ function fragmentLine(mineral,count,...entries){
 }
 function magicKnowledge(count,...entries){fragmentLine('magic',count,...entries)}
 function logicKnowledge(count,...entries){fragmentLine('logic',count,...entries)}
-magicKnowledge(0,[schools,'evocation'],[schools,'transmutation'],[forms,'ball'],[forms,'arrow'],[forms,'dash'],[affinities,'fire'],[affinities,'ice'],[acts,'fuse'],[acts,'repel'],[acts,'chill'],[acts,'quicken'])
+magicKnowledge(0,[schools,'evocation'],[schools,'transmutation'],[forms,'ball'],[forms,'arrow'],[forms,'dash'],[affinities,'fire'],[affinities,'ice'],[acts,'repel'],[acts,'quicken'])
 magicKnowledge(1,[acts,'split'])
-magicKnowledge(2,[schools,'abjuration'],[forms,'aegis'],[acts,'ward'])
-magicKnowledge(3,[affinities,'thunder'],[acts,'chain'])
-magicKnowledge(4,[forms,'beam'],[acts,'shatter'])
+magicKnowledge(2,[schools,'abjuration'],[forms,'aegis'])
+magicKnowledge(3,[affinities,'thunder'])
+magicKnowledge(4,[forms,'beam'])
 magicKnowledge(5,[schools,'necromancy'],[forms,'drain'])
 magicKnowledge(5,[acts,'mana'])
-magicKnowledge(6,[affinities,'water'],[acts,'heal'])
-magicKnowledge(7,[schools,'conjuration'],[forms,'wolf'],[acts,'callWolf'])
+magicKnowledge(6,[affinities,'water'])
+magicKnowledge(7,[schools,'conjuration'],[forms,'wolf'])
 magicKnowledge(8,[affinities,'wind'],[forms,'wave'])
-magicKnowledge(9,[schools,'illusion'],[forms,'decoy'],[acts,'lure'])
-magicKnowledge(10,[forms,'blink'],[acts,'warp'])
-magicKnowledge(11,[schools,'divination'],[forms,'quarry'],[acts,'expose'])
-magicKnowledge(12,[forms,'stasis'],[acts,'slowArea'])
+magicKnowledge(9,[schools,'illusion'],[forms,'decoy'])
+magicKnowledge(10,[forms,'blink'])
+magicKnowledge(11,[schools,'divination'],[forms,'quarry'])
+magicKnowledge(12,[forms,'stasis'])
 magicKnowledge(13,[forms,'totem'])
-magicKnowledge(14,[forms,'grave'],[acts,'harvest'])
-magicKnowledge(15,[affinities,'light'],[acts,'purge'])
-magicKnowledge(16,[forms,'mark'],[acts,'scout'])
+magicKnowledge(14,[forms,'grave'])
+magicKnowledge(15,[affinities,'light'])
+magicKnowledge(16,[forms,'mark'])
 magicKnowledge(17,[forms,'meteor'])
-magicKnowledge(18,[schools,'enchantment'],[forms,'charm'],[acts,'order'])
-magicKnowledge(20,[forms,'fear'],[acts,'hush'])
+magicKnowledge(18,[schools,'enchantment'],[forms,'charm'])
+magicKnowledge(20,[forms,'fear'])
 magicKnowledge(22,[forms,'sanctum'])
 magicKnowledge(24,[forms,'swarm'])
-magicKnowledge(26,[affinities,'dark'],[acts,'well'])
-magicKnowledge(28,[forms,'mirage'],[acts,'mirrorPack'])
+magicKnowledge(26,[affinities,'dark'])
+magicKnowledge(28,[forms,'mirage'])
 magicKnowledge(30,[forms,'gate'])
 magicKnowledge(32,[forms,'vigor'])
 magicKnowledge(34,[forms,'terror'])
 magicKnowledge(36,[forms,'rewind'])
 magicKnowledge(38,[forms,'omen'])
 magicKnowledge(40,[acts,'rain'])
+// Each programmable effect has its own physical drop and memory ID.
+// Keep old thresholds only for explicit sandbox/lesson grants.
+magicKnowledge(1,[acts,'fuse'])
+magicKnowledge(3,[acts,'chill'])
+magicKnowledge(2,[acts,'ward'])
+magicKnowledge(3,[acts,'chain'])
+magicKnowledge(4,[acts,'shatter'])
+magicKnowledge(6,[acts,'heal'])
+magicKnowledge(7,[acts,'callWolf'])
+magicKnowledge(9,[acts,'lure'])
+magicKnowledge(10,[acts,'warp'])
+magicKnowledge(11,[acts,'expose'])
+magicKnowledge(12,[acts,'slowArea'])
+magicKnowledge(14,[acts,'harvest'])
+magicKnowledge(15,[acts,'purge'])
+magicKnowledge(16,[acts,'scout'])
+magicKnowledge(18,[acts,'order'])
+magicKnowledge(20,[acts,'hush'])
+magicKnowledge(26,[acts,'well'])
+magicKnowledge(28,[acts,'mirrorPack'])
 logicKnowledge(0,[grammar,'sequence'],[grammar,'branch'],[tests,'kill'],[tests,'near'],[tests,'cold'],[places,'here'],[places,'me'])
 logicKnowledge(1,[tests,'pack'],[tests,'burn'])
 logicKnowledge(2,[grammar,'repeat'])
@@ -61063,17 +61198,17 @@ logicKnowledge(15,[places,'group'])
 // The original IDs remain stable in the memory archive. A typed fragment
 // advances this family only, except for cross-school split tracking.
 const magicFamilies=[
- ['fire','烈火','#ff7650',[1,'meteor'],[4,'grave'],[7,'rain']],
- ['ice','霜水','#6edaff',[1,'beam'],[3,'water'],[5,'stasis']],
- ['thunder','雷电','#ba9aff',[1,'thunder'],[4,'divination'],[7,'omen']],
- ['wind','疾风','#6df3be',[1,'wind'],[3,'blink'],[6,'fear']],
- ['light','圣光','#ffdb6e',[1,'abjuration'],[3,'light'],[5,'sanctum']],
- ['dark','暗影','#ad72f1',[1,'necromancy'],[4,'vigor'],[7,'dark'],[7,'mana']],
- ['summon','召唤','#f5a057',[1,'conjuration'],[3,'totem'],[6,'swarm']],
- ['time','时空','#61abff',[1,'mark'],[4,'gate'],[7,'rewind']],
- ['mind','幻惑','#ff8bb4',[1,'illusion'],[3,'enchantment'],[6,'mirage'],[8,'terror']]
+ ['fire','烈火','#ff7650',[1,'meteor'],[4,'grave'],[7,'rain'],[1,'fuse']],
+ ['ice','霜水','#6edaff',[1,'beam'],[3,'water'],[5,'stasis'],[1,'chill'],[1,'shatter'],[3,'heal']],
+ ['thunder','雷电','#ba9aff',[1,'thunder'],[4,'divination'],[7,'omen'],[1,'chain'],[4,'expose']],
+ ['wind','疾风','#6df3be',[1,'wind'],[3,'blink'],[6,'fear'],[3,'warp']],
+ ['light','圣光','#ffdb6e',[1,'abjuration'],[3,'light'],[5,'sanctum'],[1,'ward'],[3,'purge']],
+ ['dark','暗影','#ad72f1',[1,'necromancy'],[4,'vigor'],[7,'dark'],[7,'mana'],[4,'harvest'],[7,'well']],
+ ['summon','召唤','#f5a057',[1,'conjuration'],[3,'totem'],[6,'swarm'],[1,'callWolf']],
+ ['time','时空','#61abff',[1,'mark'],[4,'gate'],[7,'rewind'],[4,'slowArea'],[1,'scout']],
+ ['mind','幻惑','#ff8bb4',[1,'illusion'],[3,'enchantment'],[6,'mirage'],[8,'terror'],[1,'lure'],[3,'order'],[6,'hush'],[6,'mirrorPack']]
 ].map(([id,name,color,...items])=>{
- const family={id,name,color,max:items[items.length-1][0]}
+ const family={id,name,color,max:Math.max(...items.map(([count])=>count))}
  materials.byKind[id]=0
  family.lines=items.map(([count,label])=>{
   const l=fragmentTracks.magic.find(l=>l.key==='magic.'+label)
@@ -61093,9 +61228,9 @@ const rarities=[
  {name:'传说',color:'#ff983e',ink:'#a54308'}
 ]
 const gradeKeys=[
- ['abjuration','water','wind','conjuration','illusion','necromancy','beam','mark','meteor','light','pack','origin','wet','danger','wall','dizzy','burn'],
- ['blink','divination','totem','stasis','fear','sanctum','dark','vigor','terror','enchantment','low','enemy','marked','delayed','souls'],
- ['thunder','grave','swarm','mirage','gate','rewind','omen','rain','third','repeat','group'],
+ ['fuse','expose','order','lure','scout','slowArea','abjuration','water','wind','conjuration','illusion','necromancy','beam','mark','meteor','light','pack','origin','wet','danger','wall','dizzy','burn'],
+ ['shatter','ward','callWolf','chill','purge','hush','blink','divination','totem','stasis','fear','sanctum','dark','vigor','terror','enchantment','low','enemy','marked','delayed','souls'],
+ ['chain','heal','warp','harvest','mirrorPack','well','thunder','grave','swarm','mirage','gate','rewind','omen','rain','third','repeat','group'],
  ['mana','split','until']
 ]
 for(const line of Object.values(fragmentTracks).flat()){
@@ -61104,6 +61239,18 @@ for(const line of Object.values(fragmentTracks).flat()){
  if(line.rarity<0)throw Error('Missing fragment grade '+line.key)
 }
 function recipeFor(dict,id){return fragmentIndex.get(dict)?.get(id)}
+function effectInfo(id){
+ const line=recipeFor(acts,id)
+ if(!line)return null
+ const starter=!line.count,rarity=line.rarity??0,family=line.family||null
+ let source=starter?'开局自带':'全世界 · 魔法碎片'
+ if(family){
+  const common=[]
+  for(let i=1;i<=9;i++)if(earthDrop.pairs[i].includes(family))common.push(earths[i].short)
+  source=familyLookup.get(family).name+'碎片 · '+common.join('、')+'更常见'
+ }
+ return {rarity,tier:rarities[rarity],family,starter,source}
+}
 function lineLearned(line){return !!line&&(!line.count||foundLines.has(line)||inheritedLines.has(line))}
 const missingCount=line=>lineLearned(line)?0:1
 const fragmentName=line=>rarities[line.rarity||0].name+' · '+line.labels[line.entries[0][0]===schools?1:0]
@@ -69143,8 +69290,18 @@ const keyAudio=(()=>{
 ;
 const overlay=$('#overlay'),touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0
 const esc=str=>String(str).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]))
-const keys=['左键','Shift','右键']
+const keys=[]
 let fields=[],lastGoal=''
+function syncBindingHints(){
+ for(let i=0;i<3;i++)keys[i]=bindings.label('skill'+(i+1))
+ $('#sound').title='音效 '+bindings.label('mute')
+ $('#openBook kbd').textContent=bindings.label('book')
+ const movement=$$('#how>div:first-child kbd')
+ movement[0].textContent=bindings.moveHint()
+ movement[1].textContent=bindings.label('jump')
+ $('#hint').innerHTML=ico('mouse')+' 瞄准施法　<kbd>'+esc(bindings.skillKeys())+'</kbd> 施法'
+ if(fields.length&&mode==='pause')refreshBelt()
+}
 function notice(title,sub,t=2.5){
  noticeTime=t;const n=$('#toast');n.hidden=false
  n.innerHTML='<strong>'+esc(title)+'</strong><span>'+esc(sub)+'</span>'
@@ -69158,7 +69315,7 @@ function soundIcon(){
  $('#sound').setAttribute('aria-label',muted?'打开音效':'关闭音效')
 }
 function refreshBelt(){
- $('#belt').innerHTML=spells.map((s,i)=>`<button class="cast ${objective?'imbued':''}" aria-label="${esc(s.name)}" title="${keys[i]} 或 ${i+1} · ${esc(s.name)} · 冷却 ${bill(s).cooldown.toFixed(2)} 秒" data-slot="${i}">
+ $('#belt').innerHTML=spells.map((s,i)=>`<button class="cast ${objective?'imbued':''}" aria-label="${esc(s.name)}" aria-description="${esc(bindings.skillHint(i))}" title="${esc(bindings.skillHint(i))} · ${esc(s.name)} · 冷却 ${bill(s).cooldown.toFixed(2)} 秒" data-slot="${i}">
  <span class="frame">${spellGem(s)}<i class="mask"></i><i class="count"></i></span>
  <kbd>${keys[i]}</kbd><span class="caption">${esc(s.name)}</span></button>`).join('')
  fields=$$('.cast').map(el=>({el,mask:el.querySelector('.mask'),num:el.querySelector('.count'),recovery:bill(spells[+el.dataset.slot]).cooldown}))
@@ -69195,9 +69352,10 @@ function pause(){
  const orders=r.infinite?('当前位于'+earths[r.region].place+'。每 16 秒敌军增强，每三波有异界法师加入。<br>这里没有灭世仪式。战至阵亡，留下生存纪录。'):
   '探索、开箱和战斗都能追踪目标。<br>沿橙色菱形击败两名精英，追踪'+e.k+'。<br>拾取三枚金色封印，前往法阵守住 24 秒。<br>也可在清除法师后留下来探索。'
  function menu(){
-  dialog(earths[r.theme].name,'<p>'+e.hint+'<br>'+w.name+'　'+w.desc+'</p><div class="manual">'+orders+'<br>'+(touch?'左摇杆移动，点水晶施法，点魔法书改写。':'WASD 移动　滚轮缩放　空格跳跃　1 / 2 / 3 施法<br>Tab 改写法术　'+(r.infinite?'':'E 开启仪式　')+'M 静音')+'</div>',
-  '<button class="gold" id="resume">继续战斗</button>'+(r.bossDown&&!r.ritual?'<button id="roam">'+(r.travel?'恢复追捕':'自由探索 · 暂停敌军行动')+'</button>':'')+'<button id="muster">敌军图鉴　·　'+earths[r.region].short+'</button><button id="music">主题曲 · '+earths[r.theme].song+'　'+(earthMusic.enabled?'关闭':'开启')+'</button>'+(r.infinite?'':'<button id="abort">放弃本次投放</button>'))
+  dialog(earths[r.theme].name,'<p>'+e.hint+'<br>'+w.name+'　'+w.desc+'</p><div class="manual">'+orders+'<br>'+(touch?'左摇杆移动，点水晶施法，点魔法书改写。':bindings.moveHint()+' 移动　滚轮缩放　'+bindings.label('jump')+' 跳跃　'+bindings.skillKeys()+' 施法<br>'+bindings.label('book')+' 改写法术　'+(r.infinite?'':bindings.label('ritual')+' 开启仪式　')+bindings.label('mute')+' 静音')+'</div>',
+  '<button class="gold" id="resume">继续战斗</button>'+(r.bossDown&&!r.ritual?'<button id="roam">'+(r.travel?'恢复追捕':'自由探索 · 暂停敌军行动')+'</button>':'')+'<button id="pauseBindings">键位设置</button><button id="muster">敌军图鉴　·　'+earths[r.region].short+'</button><button id="music">主题曲 · '+earths[r.theme].song+'　'+(earthMusic.enabled?'关闭':'开启')+'</button>'+(r.infinite?'':'<button id="abort">放弃本次投放</button>'))
   $('#resume').onclick=pause
+  $('#pauseBindings').onclick=()=>bindings.open(menu)
   $('#muster').onclick=()=>{
    const rows=Array.from({length:10},(_,i)=>{
     const d=legions.info(r.region,i)
@@ -69266,11 +69424,173 @@ function result(won){
 }
 document.body.classList.toggle('touch',touch)
 $('#soul').innerHTML=art('hat');$('#pause').innerHTML=ico('pause');$('#jump').innerHTML=ico('jump')
-$('#bookSign').innerHTML=art('book');$('#hint').innerHTML=ico('mouse')+' 瞄准施法　<kbd>1–3</kbd> 施法'
+$('#bookSign').innerHTML=art('book')
 function fieldInventory(){if(campaign.data?.demo)return demo.inventory();earthBook.open()}
 $('#openBook').onclick=fieldInventory
 $('#sound').onclick=toggleMute;$('#pause').onclick=pause
 soundIcon()
+
+;
+// Store physical codes so a held direction still works when Shift is pressed.
+const bindings=(()=>{
+ const storageKey='sigil.bindings.v1'
+ const controls=[
+  ['up','向前','KeyW','ArrowUp'],['left','向左','KeyA','ArrowLeft'],
+  ['down','向后','KeyS','ArrowDown'],['right','向右','KeyD','ArrowRight'],
+  ['jump','跳跃','Space'],['book','魔法书','Tab','KeyB'],
+  ['skill1','水晶一','Digit1'],['skill2','水晶二','ShiftLeft','Digit2'],
+  ['skill3','水晶三','KeyQ','Digit3'],['ritual','开启仪式','KeyE'],['mute','静音','KeyM']
+ ]
+ const names={},defaults={}
+ for(const [id,name,code,alt] of controls){
+  defaults[id]=code;names[id]=name
+  if(alt){defaults[id+'Alt']=alt;names[id+'Alt']=name+'备用键'}
+ }
+ const ids=Object.keys(defaults)
+ const symbols={
+  ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Space:'空格',Tab:'Tab',ShiftLeft:'Shift',
+  Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Backslash:'\\',Semicolon:';',Quote:"'",Comma:',',
+  Period:'.',Slash:'/',Backquote:'`',NumpadAdd:'N+',NumpadSubtract:'N-',NumpadMultiply:'N×',
+  NumpadDivide:'N÷',NumpadDecimal:'N.'
+ }
+ const normalize=code=>code==='ShiftRight'?'ShiftLeft':code
+ const text=code=>Object.hasOwn(symbols,code)?symbols[code]:
+  /^Key[A-Z]$|^Digit[0-9]$/.test(code)?code.at(-1):/^Numpad[0-9]$/.test(code)?'N'+code.at(-1):''
+ let current={...defaults}
+ try{
+  const data=JSON.parse(localStorage.getItem(storageKey)),candidate={}
+  for(const id of ids){
+   const code=normalize(data?.[id]??defaults[id])
+   if(typeof code!=='string'||!text(code))throw Error('Unsupported binding')
+   candidate[id]=code
+  }
+  if(new Set(Object.values(candidate)).size===ids.length)current=candidate
+ }catch{}
+ const matches=(id,k)=>current[id]===normalize(k)||!!current[id+'Alt']&&current[id+'Alt']===normalize(k)
+ const held=(id,pressed)=>pressed.has(current[id])||pressed.has(current[id+'Alt'])||pressed.has('ShiftRight')&&matches(id,'ShiftRight')
+ const label=id=>text(current[id])
+ const skill=i=>'skill'+(i+1)
+ const skillHint=i=>[i===0?'左键':i===2?'右键':'',label(skill(i)),label(skill(i)+'Alt')].filter(Boolean).join(' / ')
+ const moveHint=()=>['up','left','down','right'].map(label).join('')
+ const skillKeys=()=>[0,1,2].map(i=>label(skill(i))).join(' / ')
+ const panel=document.createElement('dialog')
+ panel.id='bindingsPanel'
+ panel.setAttribute('aria-labelledby','bindTitle')
+ panel.setAttribute('aria-describedby','bindStatus')
+ document.body.appendChild(panel)
+ let draft,editing='',conflict='',onSave,returnTo
+ const button=id=>panel.querySelector('[data-bind="'+id+'"]')
+ const prompt='点选键帽，再按下新键。Esc 取消录入。'
+ function group(title,list,note=''){
+  const cap=id=>'<button type="button" data-bind="'+id+'" aria-label="'+names[id]+'"></button>'
+  return '<section><h3>'+title+'<span>主键</span><span>备用</span></h3>'+
+   list.map(([id,name,,alt])=>'<div class="bindRowKey"><span>'+name+'</span>'+cap(id)+
+    (alt?cap(id+'Alt'):'<i aria-hidden="true">—</i>')+'</div>').join('')+note+'</section>'
+ }
+ function refresh(message=prompt){
+  for(const id of ids){
+   const el=button(id),listening=editing===id,pretty=text(draft[id])
+   el.classList.toggle('occupied',conflict===id)
+   el.setAttribute('aria-pressed',String(listening))
+   el.setAttribute('aria-label',names[id]+'，'+pretty+(listening?'，等待按键':''))
+   el.textContent=listening?'…':pretty
+  }
+  $('#bindStatus').textContent=message
+  $('#swapBinding').hidden=!conflict
+  $('#saveBindings').disabled=!!editing
+ }
+ function finish(message){
+  const last=editing
+  editing=conflict=''
+  refresh(message)
+  if(last)button(last).focus({preventScroll:true})
+ }
+ function choose(id){
+  if(editing===id)return finish()
+  editing=id;conflict=''
+  refresh('为「'+names[id]+'」按下新键，Esc 取消。')
+ }
+ function rebind(code){
+  const key=normalize(code),pretty=text(key)
+  conflict=''
+  if(!pretty)return refresh('可用字母、数字、标点、方向键、Shift、Tab 或空格。')
+  if(key===draft[editing])return finish()
+  conflict=ids.find(id=>draft[id]===key)||''
+  if(conflict)return refresh(pretty+' 已用于「'+names[conflict]+'」，可交换或按其他键。')
+  draft[editing]=key
+  finish(names[editing]+' 已改为 '+pretty+'，保存后生效。')
+ }
+ function close(apply=false){
+  const fn=onSave,from=returnTo
+  editing=conflict='';onSave=returnTo=null
+  panel.close()
+  if(apply){dispatchEvent(new Event('sigil-bindings'));fn?.()}
+  const back=from?.isConnected?from:from?.id?document.getElementById(from.id):null
+  back?.focus({preventScroll:true})
+ }
+ function save(){
+  if(editing)return
+  try{localStorage.setItem(storageKey,JSON.stringify(draft))}catch{
+   if($('#saveBindings').textContent!=='本次应用'){
+    $('#saveBindings').textContent='本次应用'
+    refresh('浏览器未开放本地存储，可在本次游戏中应用。')
+    return
+   }
+  }
+  current={...draft}
+  close(true)
+ }
+ function cancel(){if(editing)finish();else close()}
+ function open(fn){
+  if(panel.open)return
+  clearInput()
+  onSave=typeof fn==='function'?fn:null;returnTo=document.activeElement
+  draft={...current};editing=conflict=''
+  panel.innerHTML='<header><small lang="en">Key Bindings</small><h2 id="bindTitle">键位设置</h2></header>'+
+   '<div class="bindGroups">'+group('移动与探索',controls.slice(0,6))+
+   group('施法与交互',controls.slice(6),'<p>鼠标左键施放一号水晶，右键施放三号。<br>触屏操作不变，左右 Shift 共用。</p>')+'</div>'+
+   '<div class="bindFeedback"><span role="status" id="bindStatus"></span><button id="swapBinding" hidden>交换键位</button></div>'+
+   '<footer><button id="resetBindings">恢复默认</button><button id="cancelBindings">取消</button><button id="saveBindings">保存</button></footer>'
+  for(const id of ids)button(id).onclick=()=>choose(id)
+  $('#swapBinding').onclick=()=>{
+   if(!conflict||!editing)return
+   const old=draft[editing]
+   draft[editing]=draft[conflict];draft[conflict]=old
+   finish('已交换「'+names[editing]+'」和「'+names[conflict]+'」，保存后生效。')
+  }
+  $('#resetBindings').onclick=()=>{draft={...defaults};finish('已恢复默认键位，保存后生效。')}
+  $('#cancelBindings').onclick=()=>close()
+  $('#saveBindings').onclick=save
+  refresh()
+  panel.showModal()
+  panel.querySelector('.bindGroups').scrollTop=0
+ }
+ function keyboard(e){
+  if(!panel.open)return
+  e.stopImmediatePropagation()
+  if(e.type!=='keydown')return
+  if(e.code==='Escape'){e.preventDefault();if(!e.repeat)cancel();return}
+  if(editing){
+   e.preventDefault()
+   if(!e.repeat&&!e.altKey&&!e.metaKey&&!e.ctrlKey)rebind(e.code)
+   return
+  }
+  if(e.code==='Tab'){
+   const buttons=[...panel.querySelectorAll('button:not(:disabled):not([hidden])')]
+   if(document.activeElement===(e.shiftKey?buttons[0]:buttons.at(-1))){
+    e.preventDefault();buttons[e.shiftKey?buttons.length-1:0].focus()
+   }
+  }
+ }
+ for(const key of ['keydown','keyup'])addEventListener(key,keyboard,true)
+ panel.addEventListener('cancel',e=>{e.preventDefault();cancel()})
+ for(const name of ['click','pointerdown','pointerup','pointermove','wheel','contextmenu']){
+  panel.addEventListener(name,e=>e.stopPropagation())
+ }
+ return {open,label,matches,held,skillHint,skillKeys,moveHint,get active(){return panel.open}}
+})()
+syncBindingHints()
+addEventListener('sigil-bindings',syncBindingHints)
 
 ;
 // While the book is open all edits live in a separate draft.
@@ -69278,6 +69598,7 @@ let library,currentId,beltIds,undoStack=[],redoStack=[],focusName=false,rowRefs=
 const paper=()=>library.find(p=>p.id===currentId)
 const pageName=p=>p.name.trim()||'未命名魔法'
 const activeSlot=()=>beltIds.indexOf(currentId)
+const bookKey=i=>/^\d$/.test(keys[i])?keys[i]+' 键':keys[i]
 const copyTree=x=>JSON.parse(JSON.stringify(x))
 const glyph=(d,solid=false)=>'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" fill="'+(solid?'currentColor':'none')+'" aria-hidden="true"><path d="'+d+'"/></svg>'
 const manaGlyph=glyph('M12 2Q10 6 6 12A7 7 0 1 0 18 12Q14 6 12 2Z',true)
@@ -69385,10 +69706,10 @@ function drawBook(anim='',reveal){
      ${button('undo',undoGlyph,'撤销',!undoStack.length)}${button('redo',undoGlyph,'重做',!redoStack.length)}${button('pageOps',dots,'管理本页')}<div class="grow"></div>
      <button id="priceInfo" title="整条咒语只扣一次法力，查看估价"><span class="${over?'overBudget':''}">${manaGlyph} ${over?'起手':'耗蓝'} <b>${over?b.base+'/'+manaCap():interval(b)}</b></span><span>${hourGlyph} 吟诵 <b>${duration(m).toFixed(2)} 秒</b></span><span>${ico('reset')} 冷却 <b>${b.cooldown.toFixed(2)} 秒</b></span></button>
     </div>
-    <div class="bindRow">${button('equip',slot<0?'选择水晶':crystal(m)+' 水晶 '+(slot+1)+' · '+keys[slot]+' ﹀')}${cssGold('apply',over?'存为草稿 · 差 '+(b.base-manaCap())+' 法力':crystal(m)+' 注入水晶')}</div>
+    <div class="bindRow">${button('equip',slot<0?'选择水晶':crystal(m)+' 水晶 '+(slot+1)+' · '+bookKey(slot)+' ﹀')}${cssGold('apply',over?'存为草稿 · 差 '+(b.base-manaCap())+' 法力':crystal(m)+' 注入水晶')}</div>
    </article>
   </div>
-  <footer><div class="stoneRack">${spells.map((v,i)=>'<button data-stone="'+i+'" class="'+(slot===i?'chosen':'')+'">'+spellGem(v)+'<span>'+esc(v.name)+'<small>'+(i+1)+' · '+keys[i]+' · 冷却 '+bill(v).cooldown.toFixed(2)+'s</small></span></button>').join('')}</div>
+  <footer><div class="stoneRack">${spells.map((v,i)=>'<button data-stone="'+i+'" class="'+(slot===i?'chosen':'')+'">'+spellGem(v)+'<span>'+esc(v.name)+'<small>'+(i+1)+' · '+bookKey(i)+' · 冷却 '+bill(v).cooldown.toFixed(2)+'s</small></span></button>').join('')}</div>
    <div class="grow"></div><span class="warning">战斗已暂停</span>${cssGold('battle','返回战斗')}
   </footer><div id="picker" hidden></div></div>`
  if(canvas){$('#benchCanvas').replaceWith(canvas);benchUpdate(m)}else benchStart($('#benchCanvas'),m)
@@ -69566,7 +69887,7 @@ function pageMenu(){
 function equipPage(after){
  pop('装备到哪个位置',beltIds.map((id,i)=>{
   const m=library.find(p=>p.id===id)
-  return '<button data-equip="'+i+'">'+spellGem(m)+'<span><b>'+esc(pageName(m))+'</b><small>位置 '+(i+1)+' · '+keys[i]+'</small></span>'+(id===currentId?ico('check'):ico('arrow'))+'</button>'
+  return '<button data-equip="'+i+'">'+spellGem(m)+'<span><b>'+esc(pageName(m))+'</b><small>位置 '+(i+1)+' · '+bookKey(i)+'</small></span>'+(id===currentId?ico('check'):ico('arrow'))+'</button>'
  }).join(''),null)
  if(after)for(const el of $$('[data-equip]'))el.dataset.infuse=''
  for(const el of $$('[data-equip]'))el.onclick=()=>{
@@ -69640,15 +69961,29 @@ function markSlot(el){
  for(const b of $$('.vWord.current'))b.classList.remove('current')
  el?.classList.add('current')
 }
+// Both the shelf and the full index describe the same fragment, including
+// starter effects and effects acquired through a carried memory.
+function effectPresentation(id){
+ const {rarity,tier,source}=effectInfo(id),[name,,desc]=acts[id]
+ const hint=esc([name,tier.name,desc,source].join(' · '))
+ const attrs=`data-rarity="${rarity}" style="--facet:${tier.color};--effectInk:${tier.ink}" title="${hint}"`
+ const badge=`<em class="effectTier"><i class="shardFacet" aria-hidden="true"></i>${esc(tier.name)}</em>`
+ return {attrs,badge,name:esc(name),desc:esc(desc),source:esc(source)}
+}
 function showWords(m,node=null,el=null){
  rackMode='words'
  markSlot(el)
  const primary=actionsFor(m.school,m).filter(id=>unlocked(acts,id)).slice(0,2)
- const keys=[...new Set([...(node?[node.act]:[]),...earthBook.recentEffects(),...primary,'split','chill','mana','fuse','ward','repel','lure','callWolf','expose','quicken',...Object.keys(acts)])].filter(id=>unlocked(acts,id)).slice(0,8)
+ const lesson=campaign.data?.demo&&demo.phase==='edit'?['split','chain']:[]
+ const keys=[...new Set([...lesson,...(node?[node.act]:[]),...earthBook.recentEffects(),...primary,'split','chill','mana','fuse','ward','repel','lure','callWolf','expose','quicken',...Object.keys(acts)])].filter(id=>unlocked(acts,id)).slice(0,8)
  const header=trayHeading(m,node?'换掉「'+verbName(node.act)+'」':'再加一个效果',button('allEffects','全部效果 '+ico('arrow'))+(node?button('doneWords',ico('close'),'取消替换'):''))
  const icons={split:'light',fuse:'fire',repel:'wind',chill:'ice',mana:'water',ward:'abjuration',lure:'illusion',callWolf:'conjuration',quicken:'transmutation',expose:'divination',shatter:'ice',chain:'thunder',well:'dark',rain:'fire'}
- const item=id=>'<button class="wordChoice '+(id===node?.act?'chosen ':'')+(earthBook.fresh(acts,id)?'newWord':'')+'" data-effect="'+id+'" '+(node?'data-value="'+id+'"':'')+' title="'+esc(acts[id][2])+'">'+elementGem(icons[id]||actionSchool(id))+'<b>'+acts[id][0]+'</b></button>'
- $('#tray').innerHTML=header+'<div class="wordGrid">'+keys.map(item).join('')+'</div>'
+ const item=id=>{
+  const {attrs,badge,name}=effectPresentation(id),chosen=id===node?.act
+  return `<button class="wordChoice ${chosen?'chosen ':''}${earthBook.fresh(acts,id)?'newWord':''}" data-effect="${id}" ${node?'data-value="'+id+'" aria-pressed="'+chosen+'"':''} ${attrs}>${elementGem(icons[id]||actionSchool(id))}<span class="effectStack"><b>${name}</b>${badge}</span></button>`
+ }
+ const hint=keys.length<=3&&!campaign.data?.demo?'<small class="effectHint">拾取魔法碎片，解锁更多效果</small>':''
+ $('#tray').innerHTML=header+'<div class="wordGrid">'+keys.map(item).join('')+hint+'</div>'
  const dest={block:m.body}
  const use=a=>{
   if(!unlocked(acts,a))return
@@ -69811,7 +70146,7 @@ function buildBody(nodes,depth=0,lead=''){
 }
 function quickIf(m){
  const ex=disciplines[m.school][2]
- if(m.school==='evocation'&&m.element!=='ice'&&unlocked(acts,'split'))return ifNode('kill',[actNode('split')],[actNode('fuse')])
+ if(m.school==='evocation'&&m.element!=='ice'&&unlocked(acts,'split'))return ifNode('kill',[actNode('split')],[actNode(unlocked(acts,'fuse')?'fuse':'repel')])
  if(ex&&unlocked(tests,ex[0])&&unlocked(acts,ex[1])&&unlocked(acts,ex[2])&&unlocked(places,ex[3]||'here'))return ifNode(ex[0],[actNode(ex[1],ex[3])],[actNode(ex[2])])
  return ifNode('near',[actNode('repel')],[actNode(unlocked(acts,'ward')?'ward':'quicken')])
 }
@@ -69943,8 +70278,13 @@ function effectPicker(selected,done,dest,tab=selected?actionSchool(selected):pap
  const tabs=groups.map(k=>'<button class="'+(tab===k?'on':'')+'" data-discipline="'+k+'" aria-pressed="'+(tab===k)+'">'+(k==='secret'?art('book'):elementGem(k))+'<span>'+disciplineTitle(k)+'</span></button>').join('')
  const [title,law,exampleSpec]=disciplines[tab]
  const list=actionsFor(tab,m).map(id=>{
-  const [name,_,info]=acts[id],ok=unlocked(acts,id)
-  return '<button class="choice '+(id===selected?'on':'')+'" data-value="'+id+'" '+(ok?'':'disabled')+'>'+ico(!ok?'lock':id===selected?'check':'spark')+'<span><b>'+esc(name)+'</b><small>'+esc(ok?info:requirement(acts,id))+'</small></span>'+'</button>'
+  const {attrs,badge,name,desc,source}=effectPresentation(id)
+  const ok=unlocked(acts,id),current=id===selected
+  return `<button class="choice ${current?'on ':''}${ok&&earthBook.fresh(acts,id)?'newWord':''}" data-value="${id}" ${ok?'':'disabled'} ${attrs}>
+   ${ico(!ok?'lock':current?'check':'spark')}<span class="effectCopy">
+    <span class="effectHeading"><b>${name}</b>${badge}${ok?'':'<small class="effectLocked">未解锁</small>'}</span>
+    <small class="effectDesc">${desc}</small><small class="effectSource">${source}</small>
+   </span></button>`
  }).join('')
  let example='',node=null,blocked=''
  if(exampleSpec){
@@ -69973,9 +70313,9 @@ const earthBook=(()=>{
  // A carried condition needs a way to make its subject true. Lend only
  // that word, never the rest of that word's milestone or extra memories.
  const prerequisites={
-  'logic.wet':[affinities.water,acts.ward],
-  'logic.enemy':[acts.callWolf],
-  'logic.marked':[acts.expose],
+  'logic.wet':[affinities.water,forms.aegis],
+  'logic.enemy':[forms.wolf],
+  'logic.marked':[forms.mark],
   'logic.delayed':[forms.stasis]
  }
  const words=l=>l.labels.join(' · ')
@@ -69987,7 +70327,7 @@ const earthBook=(()=>{
   const extra=fields.length?fields.join('、')+' · ':''
   const granted=prerequisites[line.key]
   const desc=extra+(dict===affinities?dict[id][4]:dict[id][2])+(granted?' 附带'+granted.map(d=>d[0]).join('、')+'。':'')
-  return {id:line.key,kind:line.mineral,name:line.labels[index],desc,rarity:line.rarity,family:line.family||null}
+  return {id:line.key,kind:line.mineral,effect:dict===acts,name:line.labels[index],desc,rarity:line.rarity,family:line.family||null}
  }
  // Only non-starter discoveries are selectable. IDs are knowledge names, not
  // offsets, so rebalancing an unlock threshold preserves a carried memory.
@@ -70109,7 +70449,7 @@ const earthBook=(()=>{
   function row(l){
    const inherited=inheritedLines.has(l),just=recent.includes(l)
    const tag=inherited?'前世记忆':just?'新解锁':lineLearned(l)?'已解锁':'未发现',tier=rarities[l.rarity]
-   const label=l.labels.filter((name,i)=>lineLearned(l)||!unlocked(...l.entries[i])).join(' · ')
+   const label=(l.entries[0][0]===acts?'效果 · ':'')+l.labels.filter((name,i)=>lineLearned(l)||!unlocked(...l.entries[i])).join(' · ')
    return label?'<div class="lesson '+(just?'found':inherited?'kept':'')+'"><span><b style="color:'+tier.ink+'">'+tier.name+'</b>　'+label+'</span><small>'+tag+'</small></div>':''
   }
   let details
@@ -70123,7 +70463,7 @@ const earthBook=(()=>{
      '<span>'+jewel(f)+name+badge+'</span><strong>'+count+' / '+max+'</strong><i><b style="width:'+Math.min(100,count/max*100)+'%"></b></i></button>'
    }).join('')
    const basics=fragmentTracks.magic.find(l=>l.key==='magic.split')
-   details='<p>拾取就能学会，改写不消耗碎片。精英、首领和封印更容易给出高稀有度碎片。</p>'+
+   details='<p>形态和释放效果分别掉落。首枚魔法碎片优先给效果，精英、首领和封印更容易给出高稀有度碎片。</p>'+
     '<div class="kindList">'+list+'</div><h3>'+jewel(focus)+focus.name+'碎片</h3>'+
     focus.lines.map(l=>row(l)).join('')+
     '<h3>共通招式<small>所有地球均可掉落</small></h3>'+row(basics)+
@@ -70580,13 +70920,17 @@ const earthDrop=(()=>{
   for(let i=0;i<weights.length;i++){p-=weights[i];if(p<0)return i}
   return 3
  }
- function draw(theme,type,rarity,r,exclude){
+ function draw(theme,type,rarity,r,exclude,preferEffect=false){
   const [primary,secondary]=pairs[theme]
   const pool=pools[type][rarity]
   const weight=l=>l.family===primary?4:l.family===secondary?2:1
   const live=pool.filter(l=>!lineLearned(l))
   const unclaimed=exclude?.size?live.filter(l=>!exclude.has(l.key)):live
-  const choices=unclaimed.length?unclaimed:live
+  const available=unclaimed.length?unclaimed:live
+  // Give the first magic pickup an immediately programmable effect.
+  // Respect the rolled tier even if all its effects were already learned.
+  const effects=preferEffect?available.filter(l=>l.entries[0][0]===acts):[]
+  const choices=effects.length?effects:available
   let u=r*choices.reduce((sum,l)=>sum+weight(l),0)
   for(const l of choices){u-=weight(l);if(u<0)return l}
   return null
@@ -71878,7 +72222,7 @@ const atlas=(()=>{
    if(pick)el.setAttribute('aria-pressed',String(i===choice))
    else el.disabled=shown
    ins.innerHTML=shown?
-    '<span class="caseRank">'+rarities[m.rarity].name+'  ·  '+(m.kind==='magic'?'魔法':'逻辑')+'</span><strong>'+esc(m.name)+'</strong><small>'+esc(m.desc)+'</small>':
+    '<span class="caseRank">'+rarities[m.rarity].name+'  ·  '+(m.effect?'效果':m.kind==='magic'?'魔法':'逻辑')+'</span><strong>'+esc(m.name)+'</strong><small>'+esc(m.desc)+'</small>':
     '<span class="caseRank">✦　0'+(i+1)+'　✦</span><strong>点击开启</strong>'
    if(animate)starMotion.animate(ins,[{opacity:0,translate:'0 9px'},{opacity:1,translate:'0 0'}],270,140)
   }
@@ -72792,7 +73136,7 @@ const campaign=(()=>{
  }
  function reward(isMagic,rarity,region=s.region){
   const type=isMagic?'magic':'logic'
-  const line=earthDrop.draw(region,type,rarity,lootRandom())
+  const line=earthDrop.draw(region,type,rarity,lootRandom(),null,isMagic&&!materials.magic)
   // A completed tier never upgrades to the next tier as a side effect.
   if(!line){
    player.mp=Math.min(manaCap(),player.mp+12)
@@ -73105,7 +73449,8 @@ const campaign=(()=>{
   if(archive.pending)return settle(archive.pending)
   atlas.show(archive)
  }
- $('#fieldAction').textContent=touch?'开启灭世仪式':'E　开启灭世仪式'
+ function ritualHint(){$('#fieldAction').textContent=touch?'开启灭世仪式':bindings.label('ritual')+'　开启灭世仪式'}
+ if(typeof bindings!=='undefined'){ritualHint();addEventListener('sigil-bindings',ritualHint)}
  $('#fieldAction').onclick=startRitual
  function discardDemo(){
   if(!s?.demo)return
@@ -73777,6 +74122,7 @@ const voxelHUD=(()=>{
   music:['0011111','0011111','0010001','0010001','1110111','1110111','0100010'],
   home:['0001000','0101010','0011100','1111111','0011100','0101010','0001000'],
   roam:['0111110','1100011','1001101','1010101','1011001','1100011','0111110'],
+  pauseBindings:['0000000','1111111','1010101','1111111','1000001','1111111','0000000'],
   abort:['1000001','1100011','0110110','0011100','0110110','1100011','1000001'],
   leaveRun:['1111000','1000010','1000001','1011111','1000001','1000010','1111000']
  }
@@ -76072,7 +76418,7 @@ const cinema=(()=>{
  const skip='<div class="cinemaBars"></div><div id="veil"></div><div class="cineTrack"><i id="cineTime"></i></div><button id="skipCine" title="空格或 Esc 跳过">跳过　»</button>'
  function soundState(){
   const el=$('#entrySound')
-  if(el){el.innerHTML=ico(muted?'mute':'sound');el.ariaLabel=muted?'打开声音':'静音'}
+  if(el){el.title='声音　'+bindings.label('mute');el.innerHTML=ico(muted?'mute':'sound');el.ariaLabel=muted?'打开声音':'静音'}
  }
  function bindSound(){
   const el=$('#entrySound');if(!el)return
@@ -76176,13 +76522,14 @@ const cinema=(()=>{
    const settings=[['sound','游戏声音',!muted],['music','背景音乐',earthMusic.enabled],['repeat','暴君战后播放序章',prefs.afterBoss],['travel','穿越动画',prefs.travel]]
    content='<div class="menuSub"><small lang="en">Settings</small><h2>游戏设置</h2>'+
     settings.map(([action,title,on])=>'<button data-pref="'+action+'" aria-pressed="'+on+'"><span>'+title+'</span><b>'+(on?'开':'关')+'</b></button>').join('')+
-    '<p>'+(reduced.matches?'已跟随系统减少动效，序章可手动重播。':'空格或 Esc 可跳过动画，M 切换声音。')+'</p>'+
+    '<button id="openBindings" aria-haspopup="dialog"><span>键位设置</span><b>›</b></button>'+
+    '<p>'+(reduced.matches?'已跟随系统减少动效，序章可手动重播。':'按 Esc 跳过动画，'+esc(bindings.label('mute'))+' 切换声音。')+'</p>'+
     '<button id="eraseSave" aria-haspopup="dialog">删除存档</button>'+back+'</div>'
   }else if(page==='erase'){
    content='<section class="menuSub" role="alertdialog" aria-modal="true" aria-labelledby="eraseHeading" aria-describedby="eraseScope eraseWarning">'+
     '<small lang="en">Starbreaker</small><h2 id="eraseHeading">删除存档？</h2>'+
     '<div class="menuStat"><span>九界通关　'+data.worlds.length+' / 9</span><span>继承记忆　'+slots.length+' 段</span></div>'+
-    '<p id="eraseScope">将永久删除本游戏在当前浏览器中的远征记录、无限地球最高成绩、继承记忆、待领结算和教学进度。<br>保留声音、音乐和动画设置。</p>'+
+    '<p id="eraseScope">将永久删除本游戏在当前浏览器中的远征记录、无限地球最高成绩、继承记忆、待领结算和教学进度。<br>保留声音、音乐和动画设置，以及自定义键位。</p>'+
     '<strong id="eraseWarning">删除后无法恢复</strong>'+
     '<div class="eraseActions"><button id="cancelErase" class="primary">取消</button><button id="confirmErase" disabled>确认删除</button></div>'+
     '<p role="status" id="eraseStatus"></p></section>'
@@ -76201,7 +76548,10 @@ const cinema=(()=>{
   }else if(page==='erase')bindErase()
   else{
    $('#backTitle').onclick=()=>menu()
-   if(page==='options')$('#eraseSave').onclick=()=>menu('erase')
+   if(page==='options'){
+    $('#eraseSave').onclick=()=>menu('erase')
+    $('#openBindings').onclick=()=>bindings.open(()=>{menu('options');$('#openBindings').focus({preventScroll:true})})
+   }
    if($('#lastVision'))$('#lastVision').onclick=()=>{dispose();stageFinale(data.worlds.at(-1)||1,true)}
    for(const el of $$('[data-pref]'))el.onclick=()=>{
     const action=el.dataset.pref
@@ -76257,6 +76607,7 @@ const cinema=(()=>{
   shiftMode('field');sound('start',.87);render()
  }
  function key(e){
+  if(bindings.active)return true
   const k=e.code
   if(mode==='settle')return atlas.memoryKey(e)
   if(mode==='atlas'&&k==='Escape'){e.preventDefault();keyAudio.play("close");back();return true}
@@ -76273,7 +76624,7 @@ const cinema=(()=>{
    }
    return true
   }
-  if(k==='KeyM'){toggleMute();soundState();if(page==='options'&&mode==='menu')menu('options');return true}
+  if(bindings.matches('mute',k)&&!(k==='Space'&&e.target.closest?.('button'))){e.preventDefault();toggleMute();soundState();if(page==='options'&&mode==='menu')menu('options');return true}
   if(k==='Tab')return true
   const onButton=e.target.closest?.('button')
   if(onButton&&(k==='Space'||k==='Enter'))return true
@@ -76373,7 +76724,7 @@ const growthUI=(()=>{
   const i=+el.dataset.slot,m=spells[i],r=growth.rank()
   if(!m)return
   shown=el
-  card.innerHTML='<div class="rankTitle"><b>'+esc(m.name||'未命名魔法')+'</b><span>'+keys[i]+' / '+(i+1)+'　法力 '+baseMana(m)+'　冷却 '+bill(m).cooldown.toFixed(2)+' 秒</span></div>'+rows(r,details(m,r))
+  card.innerHTML='<div class="rankTitle"><b>'+esc(m.name||'未命名魔法')+'</b><span>'+esc(bindings.skillHint(i))+'　法力 '+baseMana(m)+'　冷却 '+bill(m).cooldown.toFixed(2)+' 秒</span></div>'+rows(r,details(m,r))
   card.hidden=false;position()
  }
  function mark(r){
@@ -76394,7 +76745,7 @@ const growthUI=(()=>{
    // The custom hover card replaces the old browser tooltip, including
    // its shortcut and cooldown. Keep the full text for assistive tech.
    el.removeAttribute('title')
-   el.setAttribute('aria-description',[keys[i]+' 或 '+(i+1),'冷却 '+bill(m).cooldown.toFixed(2)+' 秒','全书'+stageNames[r],d.bonus,d.today,d.next?d.next+' 级进阶，'+d.future:''].filter(Boolean).join('。'))
+   el.setAttribute('aria-description',[bindings.skillHint(i),'冷却 '+bill(m).cooldown.toFixed(2)+' 秒','全书'+stageNames[r],d.bonus,d.today,d.next?d.next+' 级进阶，'+d.future:''].filter(Boolean).join('。'))
   }
   if(shown)display(shown)
  }
@@ -76596,17 +76947,17 @@ const demoBook=(()=>{
   if(e.type==='click'){e.preventDefault();nudge()}
  }
  function keyboard(e){
-  if(!live()||e.altKey||e.code==='KeyM')return
+  if(!live()||e.altKey||bindings.matches('mute',e.code))return
   if(e.ctrlKey||e.metaKey){
    if(e.code==='KeyZ'&&!e.shiftKey){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)back()}
    return
   }
   e.stopImmediatePropagation()
-  if(!['Escape','Backspace','KeyB','Tab','Space','Enter','NumpadEnter'].includes(e.code))return
+  if(!['Escape','Backspace','Tab','Space','Enter','NumpadEnter'].includes(e.code)&&!bindings.matches('book',e.code))return
   e.preventDefault()
   if(e.repeat||leaving)return
   if(e.code==='Backspace')return back()
-  if(e.code==='Escape'||e.code==='KeyB')return nudge()
+  if(e.code==='Escape'||e.code!=='Tab'&&bindings.matches('book',e.code))return nudge()
   if(e.code==='Tab'){
    const choices=[focus,$('#undo:not(:disabled)'),$('#benchMute')].filter(el=>el?.offsetWidth)
    const i=choices.indexOf(document.activeElement)
@@ -76650,18 +77001,18 @@ const demo=(()=>{
  }
  const free=()=>['ready','horde','boss'].includes(phase)
  const frozen=()=>!['horde','boss'].includes(phase)
- const tab=touch?'点魔法书':'按 Tab'
- 
- const movementTip=touch?'拖动左下摇杆移动':'WASD 移动　空格跳跃'
+ const bookTip=()=>touch?'点魔法书':'按 '+bindings.label('book')
+ const moveTip=()=>touch?'拖动左下摇杆移动':bindings.moveHint()+' 移动　'+bindings.label('jump')+' 跳跃'
  function describe(){
+  const tab=bookTip()
   const steps={
-   fire:['第一幕　·　丧尸电影地球',touch?'点火球水晶，击倒一只丧尸':'瞄准丧尸，按左键发射火球',movementTip],
-   ice:['第一幕　·　控制',touch?'点蓝色水晶释放冻结':'瞄准丧尸，按右键冻结','冰箭能贯穿 3 个目标'],
-   dash:['第一幕　·　脱身',touch?'点中间的水晶闪避':'按 Shift 闪避一次',touch?'拖动摇杆选择方向':'移动时沿行进方向冲刺'],
+   fire:['第一幕　·　丧尸电影地球',touch?'点火球水晶，击倒一只丧尸':'瞄准丧尸，按左键或 '+keys[0]+' 发射火球',moveTip()],
+   ice:['第一幕　·　控制',touch?'点蓝色水晶释放冻结':'瞄准丧尸，按右键或 '+keys[2]+' 冻结','冰箭能贯穿 3 个目标'],
+   dash:['第一幕　·　脱身',touch?'点中间的水晶闪避':'按 '+keys[1]+' 闪避一次',touch?'拖动摇杆选择方向':'移动时沿行进方向冲刺'],
    write:['第二幕　·　改写火球',tab+'，给火球加一个判断','拿到雷电碎片，解锁分裂与闪电'],
-   prove:['第二幕　·　验证你的判断',touch?'再点火球，观察它的选择':'左键再发一颗火球','击倒就分裂追踪，否则释放连锁闪电'],
+   prove:['第二幕　·　验证你的判断',touch?'再点火球，观察它的选择':'按左键或 '+keys[0]+' 再发一颗火球','击倒就分裂追踪，否则释放连锁闪电'],
    ready:['第三幕　·　全书解锁','自由搭配，试出你的法术','刚才的火球　分裂 '+stats.yes+' 次　闪电 '+stats.no+' 次'],
-   horde:['第三幕　·　尸潮来袭','击倒丧尸，引出暴君',tab+' 随时改写法术'],
+   horde:[flanked?'第二波　·　小心两侧':'第三幕　·　尸潮来袭','击倒丧尸，引出暴君',tab+' 随时改写法术'],
    boss:['施法者确认　·　丧尸电影地球之王','丧尸暴君',''],
    win:['终幕　·　黎明','丧尸暴君已倒下','时间恢复流动']
   }
@@ -76860,12 +77211,16 @@ const demo=(()=>{
   if(mode==='pause'){overlay.hidden=true;overlay.innerHTML='';shiftMode('field');return}
   if(mode!=='field')return
   shiftMode('pause')
-  dialog('丧尸电影地球','<p>新手演示　·　不会改变远征存档</p><div class="manual">'+movementTip+'<br>'+(free()?tab+' 可随时改写，击败丧尸暴君。':'完成施法练习，给火球写下第一条判断。')+'</div>','<button class="gold" id="resume">继续演示</button><button id="exitDemo">返回主菜单</button>')
-  $('#resume').onclick=pause;$('#exitDemo').onclick=exit
+  function menu(){
+   dialog('丧尸电影地球','<p>新手演示　·　不会改变远征存档</p><div class="manual">'+moveTip()+'<br>'+(free()?bookTip()+' 可随时改写，击败丧尸暴君。':'完成施法练习，给火球写下第一条判断。')+'</div>','<button class="gold" id="resume">继续演示</button><button id="pauseBindings">键位设置</button><button id="exitDemo">返回主菜单</button>')
+   $('#resume').onclick=pause;$('#exitDemo').onclick=exit
+   $('#pauseBindings').onclick=()=>bindings.open(()=>{describe();hud();menu()})
+  }
+  menu()
  }
  function key(e){
   if(mode==='book')return false
-  if(phase==='ready'&&mode==='field'&&['Enter','KeyE'].includes(e.code)&&e.target.id!=='tryBook'){
+  if(phase==='ready'&&mode==='field'&&(e.code==='Enter'||bindings.matches('ritual',e.code))&&e.target.id!=='tryBook'){
    e.preventDefault();if(!e.repeat)unleash();return true
   }
   return false
@@ -77105,8 +77460,8 @@ function clearInput(){
  queued=null;down.clear();holds.clear();stick.x=stick.z=0;stick.id=null;$('#stick i').style.transform=''
 }
 function movement(){
- const x=stick.x+Number(down.has('KeyD')||down.has('ArrowRight'))-Number(down.has('KeyA')||down.has('ArrowLeft'))
- const z=stick.z+Number(down.has('KeyS')||down.has('ArrowDown'))-Number(down.has('KeyW')||down.has('ArrowUp'))
+ const x=stick.x+Number(bindings.held('right',down))-Number(bindings.held('left',down))
+ const z=stick.z+Number(bindings.held('down',down))-Number(bindings.held('up',down))
  const r=Math.max(1,hypot(x,z));return {x:x/r,z:z/r}
 }
 function jump(){
@@ -77127,32 +77482,31 @@ function startSlot(i,id){
  }
  cast(i)
 }
-const keyslot={Digit1:0,Digit2:1,Digit3:2,ShiftLeft:1,ShiftRight:1,KeyQ:2}
 addEventListener('keydown',e=>{
  const k=e.code
  if(e.ctrlKey||e.metaKey||e.altKey)return
  if(cinema.key(e))return
  if(campaign.data?.demo&&demo.key(e))return
  if(mode==='movie'&&['Escape','Space','Enter'].includes(k)){e.preventDefault();if(!e.repeat)endExtinction();return}
- if(e.target.tagName==='INPUT'&&k!=='Escape'&&k!=='Tab')return
+ if(e.target.tagName==='INPUT'&&k!=='Escape'&&!(k==='Tab'&&bindings.matches('book',k)))return
  if(mode==='atlas'||mode==='settle'){
-  if(k!=='KeyM'){
+  if(!bindings.matches('mute',k)){
    if(mode==='atlas'&&['ArrowLeft','ArrowRight','Enter'].includes(k)&&!e.repeat){activate();atlas.key(e)}
    return
   }
  }
- if(mode!=='book'&&['Space','Tab','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(k))e.preventDefault()
+ if(mode==='field'&&['Space','Tab','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(k)||bindings.matches('mute',k))e.preventDefault()
  if(e.repeat)return
  activate()
- if(mode==='book'&&(k==='Escape'||k==='Tab'||k==='KeyB')){e.preventDefault();keyAudio.play(pane?'back':'close');earthBook.close();return}
- if(k==='KeyE'){campaign.startRitual();return}
- if(k==='Tab'||k==='KeyB'){if(mode==='field'){keyAudio.play('open');fieldInventory()}return}
+ if(mode==='book'&&(k==='Escape'||bindings.matches('book',k))){e.preventDefault();keyAudio.play(pane?'back':'close');earthBook.close();return}
+ if(mode==='field'&&bindings.matches('ritual',k)){campaign.startRitual();return}
+ if(mode==='field'&&bindings.matches('book',k)){keyAudio.play('open');fieldInventory();return}
  if(k==='Escape'){if(mode==='field'||mode==='pause'){keyAudio.play(mode==='field'?'toggle':'back');pause()}return}
- if(k==='KeyM'){toggleMute();if($('#allSound'))$('#allSound').innerHTML=ico(muted?'mute':'sound');if($('#benchMute'))$('#benchMute').innerHTML=ico(muted?'mute':'sound');return}
+ if(bindings.matches('mute',k)){toggleMute();if($('#allSound'))$('#allSound').innerHTML=ico(muted?'mute':'sound');if($('#benchMute'))$('#benchMute').innerHTML=ico(muted?'mute':'sound');return}
  if(mode!=='field')return
  down.add(k)
- if(k==='Space')jump()
- if(k in keyslot)startSlot(keyslot[k],k)
+ if(bindings.matches('jump',k))jump()
+ for(let i=0;i<3;i++)if(bindings.matches('skill'+(i+1),k)){startSlot(i,k);break}
 })
 addEventListener('keyup',e=>{down.delete(e.code);holds.delete(e.code)})
 function point(e){
