@@ -2232,6 +2232,76 @@ body:is([data-tutorial=altar],[data-tutorial=win]) #hud #readout{display:none}
 @media(pointer:coarse){#quickGates kbd,#ways button i{display:none}}
 @media(max-height:470px){#hall #quickGates{right:1.7%;bottom:3%;min-height:31px;font-size:12px}#hallTip{font-size:10px;bottom:2%}#hall #ways button{font-size:11px}#hall #implements button{font-size:12px}}
 
+/* Hall side entrances and pre-flight spell contract */
+#hall .trialGate{left:2.9vw;bottom:4.5vh;z-index:3;padding:0 .8em 0 .45em;gap:.5em;min-height:44px;font-size:clamp(14px,1.25vw,20px);color:#ffeaba;background:linear-gradient(90deg,#17142fee,#221d3ed9);border-block:1px solid #ddb875ad;box-shadow:0 2px 15px #0c07184d}
+#hall .trialGate svg,.tPage header svg{width:2em;height:2em;color:#5cfff2;filter:drop-shadow(0 2px 1px #170922)}
+#hall .trialGate small{color:#8ff6ee;font:700 .71em Georgia;letter-spacing:.05em}
+#hall #startarena{bottom:calc(4.5vh + 53px)}
+#hall #startarena :is(svg,small),.tPage.versus header svg{color:#ff91a0}
+#hall .trialGate:hover{color:white;background:#463659;transform:translateX(3px)}
+#hall:not([data-view=floor]) .trialGate{display:none}
+#hall[data-view=floor] #hallTip{white-space:normal;max-width:58vw}
+body:is([data-mode=draft],[data-mode=trialResult],[data-mode=trialPause]) #hud,body[data-trial=arena] :is(#radarPanel,#radar,#fieldAction,.expBar){display:none!important}
+body[data-trial] #bookLabel{font-size:0}
+body[data-trial] #bookLabel::before{content:"战局记录";font-size:clamp(13px,1.08vw,19px)}
+body[data-trial] #learned{font-size:clamp(10px,.86vw,14px)}
+#overlay.trialMode{display:flex;overflow:auto;background:radial-gradient(ellipse at center,#26182a80,#100b20df);padding:16px 12px;overscroll-behavior:contain}
+.tPage{--gold:#ffd48d;--faint:#d6c9c5;--aqua:#8ef1dc;color:#fff0cf;font:500 clamp(13px,1.7vh,17px)/1.55 "Microsoft YaHei",sans-serif;position:relative;margin:auto;width:min(715px,98%);padding:clamp(17px,3.6vh,34px) clamp(16px,3vw,38px);background:linear-gradient(107deg,#20172fef,#31203bf7 59%,#23152afc),#24162f;box-shadow:0 0 0 2px #724c33,0 0 0 4px #301728,0 7px #170e1e,0 24px 80px #0c071ccc;border:2px solid #e4af65;outline:1px solid #976849;outline-offset:-8px;text-align:left;animation:tPageIn .28s both}
+.tPage.versus{--aqua:#ffacac}
+.tPage header{display:flex;align-items:center;gap:1em}
+.tPage header svg{width:4em;height:4em;align-self:center}
+.tPage header small{font-weight:800;color:var(--aqua);letter-spacing:.2em}
+.tPage h2{margin:0;color:var(--gold);font:900 clamp(23px,4vh,40px)/1.32 var(--heading);letter-spacing:.08em;text-shadow:0 3px #7d3822}
+.tPage #trialBack{margin-left:auto;align-self:flex-start;color:var(--gold);font:30px Georgia;background:transparent;border:0;padding:.05em .32em}
+.tPage p{color:var(--faint);margin:.85em 0}
+.tPage h3{font:800 1.1em var(--heading);display:flex;align-items:center;gap:.7em;color:var(--gold);letter-spacing:.04em;margin:1.25em 0 .65em;border-top:1px solid #ac795071;padding-top:.8em}
+.tPage h3 small{font:500 .8em "Microsoft YaHei";color:#ded1c4}
+.tTwins,.tStones,.tBonus{display:flex;gap:.6em}
+.tTwins>div{border-left:3px solid currentColor;background:#14102677;flex:1;padding:.4em .65em;display:flex;align-items:center;gap:.65em;color:#8ef1dc;flex-wrap:wrap}
+.tTwins>div+div{color:#ff9992}
+.tTwins span{font-size:.9em;color:white}
+.tRow{display:flex;align-items:flex-start;gap:.4em;font-size:.94em;line-height:1.9}
+.tRow svg{margin:.2em 0;flex:none}
+.tRow strong{white-space:nowrap;margin-right:.6em}
+.tRow span{display:inline-block;margin-right:.94em;line-height:1.6}
+.tRow div{flex:1}
+.tRow+.tRow{margin-top:.3em}
+.tStones>*{width:33%;min-width:0;background:#171225aa;gap:.58em;display:flex;align-items:center;border:1px solid #906942;color:#fff4d5;padding:.68em .6em;font:700 .95em "Microsoft YaHei";text-align:left}
+.tStones .gem{width:2.9em;height:2.9em;position:relative;flex:none}
+.tStones .gem .art{width:100%;height:100%}
+.tStones span:not(.gem){min-width:0}
+.tStones b{max-width:100%;display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tStones small{display:block;margin-top:.4em;color:#bfc6ef;font:500 .83em/1.25 "Microsoft YaHei"}
+.tPage .tFoe{font-size:.89em;color:#ffc5c4}
+.tBonus{flex-wrap:wrap;color:#92f9e8}
+.tBonus b{margin-right:.75em}
+.tPage footer{display:flex;margin-top:1.6em;justify-content:flex-end;gap:1em}
+.tPage footer button{min-width:29%;border:1px solid #dcac6e;background:#51334d;color:#ffe7bb;padding:.62em 1.35em;font:900 1.16em var(--heading);box-shadow:inset 0 0 0 3px #ffffff15,0 3px #140e26}
+.tPage footer .tPrimary{background:#ffc55e;color:#431f18;border-color:#fff1ad;box-shadow:inset 0 0 0 3px #ce843e,0 3px #783926}
+.tPage button:hover,.tPage button:focus-visible{border-color:#ffe7a3;filter:brightness(1.23);transform:translateY(-2px)}
+@keyframes tPageIn{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:900px),(max-height:550px){
+ #hall .trialGate{bottom:auto;top:2.9vh;left:3%;font-size:14px;min-height:36px}
+ #hall #startarena{bottom:auto;left:auto;right:3%}
+ #hall[data-view=floor] #hallTip{max-width:92vw}
+ .tStones>*{padding:.44em;gap:.4em}
+ .tPage h3{margin-top:.83em}
+}
+@media(max-width:610px){
+ .tTwins>div{display:block}
+ .tTwins span{display:block;font-size:.85em}
+ .tRow{font-size:.89em;line-height:1.55}
+ .tRow svg{width:16px;height:16px}
+ .tRow strong{margin-right:.2em}
+ .tStones>*{flex-direction:column;text-align:center;width:32%}
+ .tStones>* span{width:100%}
+ .tStones b{font-size:.9em}
+ .tPage h3 small{letter-spacing:0}
+ .tPage footer button{flex:1;padding:.8em .3em}
+ .tPage header svg{width:3em;height:3em}
+}
+@media(prefers-reduced-motion:reduce){.tPage{animation:none}}
+
 /* Guided fireball edit. Put the current instruction in the book binding
    and leave the caster, both branches and the real input targets visible. */
 #overlay.bookMode[data-lesson] .tome {
@@ -2539,6 +2609,71 @@ body:is([data-tutorial=altar],[data-tutorial=win]) #hud #readout{display:none}
  .readingLeaf .leafPrice svg{display:none}
  #overlay.bookMode .tome>header button#mageLeaves{padding:0 8px;gap:3px}
 }
+
+/* The sealed doors are still destinations in the observatory. */
+#hall .trialGate.sealed:disabled{opacity:1;cursor:default;color:#e1cbaa;background:linear-gradient(90deg,#191329f5,#221937be);transform:none;filter:none;border-color:#98774d}
+#hall .trialGate.sealed:disabled small{color:#dfba82}
+#hall .trialGate.sealed:disabled svg{width:1.55em;height:1.55em}
+@media(orientation:landscape){
+ body.touch[data-mode=field] #hud{
+  --orb:clamp(48px,min(15vh,8.4vw),84px);
+  --outer:clamp(17px,3.3vw,46px);
+  --base:clamp(25px,7.6vh,52px);
+  --gutter:clamp(9px,2.5vh,20px);
+  --joystick:clamp(96px,30vh,154px);
+  --socket:var(--orb);--sz:var(--orb);--gap:var(--gutter);
+  & :is(#jump,#stick,.cast,#openBook,#actions button){touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-touch-callout:none}
+  & #stick{left:var(--outer);bottom:var(--base);width:var(--joystick);height:var(--joystick)}
+  & #belt{position:absolute;display:block;left:auto;bottom:var(--base);right:var(--outer);width:0;height:0;transform:none;overflow:visible}
+  & #belt .cast{position:absolute;bottom:0;right:0;gap:0;width:var(--sz);height:var(--sz);padding:0;overflow:visible}
+  & #belt .cast[data-slot="0"]{--sz:calc(1.23*var(--orb))}
+  & #belt .cast[data-slot="1"]{right:calc(-.06*var(--orb));bottom:calc(1.55*var(--orb) + 7px)}
+  & #belt .cast[data-slot="2"]{right:calc(1.6*var(--orb));bottom:0}
+  & #belt .cast .frame{flex:none;width:var(--sz);height:var(--sz);min-height:0}
+  & #belt .cast.aiming .frame{outline:2px solid #ffdf86;outline-offset:5px;box-shadow:0 0 15px #ffcb4cbd!important}
+  & #belt .cast .caption{display:block;position:absolute;top:calc(100% + 4px);font-size:clamp(11px,3vh,15px);max-width:130%;line-height:1.2}
+  & #belt .cast kbd,& #how,& #openBook kbd,& #bookLabel{display:none}
+  & #jump{width:calc(.91*var(--orb));height:calc(.91*var(--orb));right:calc(var(--outer) + 1.41*var(--orb));bottom:calc(var(--base) + 1.38*var(--orb))}
+  & #actions{top:var(--gutter);right:var(--gutter);gap:10px}
+  & #actions .coin{width:clamp(38px,10vh,48px);height:clamp(38px,10vh,48px)}
+  & #radar:not(.zoomed){inset:calc(var(--gutter) + clamp(38px,10vh,48px) + 13px) calc(var(--gutter) + 6px) auto auto;width:clamp(69px,24vh,160px);max-width:none}
+  & #radar.zoomed{width:min(42vw,62vh);max-width:none;inset:50% auto auto 50%;margin-left:max(-21vw,-31vh);margin-top:max(-14.8vw,-21.84vh);z-index:8}
+  & #readout{bottom:var(--gutter);max-width:39vw;overflow:hidden;text-overflow:ellipsis;font-size:clamp(10px,3vh,14px)}
+  & #fieldAction{bottom:calc(var(--gutter) + 35px);top:auto;font-size:clamp(12px,3.4vh,16px);max-width:40vw}
+  & #openBook{top:calc(var(--gutter) + clamp(95px,24vh,125px));bottom:auto;left:calc(var(--gutter) + 5px);width:clamp(46px,12vh,67px);height:clamp(46px,12vh,67px);padding:0}
+  & #bookSign{inset:0;width:100%;height:100%}
+  & #toast{max-width:46vw;white-space:normal;text-align:center;top:calc(var(--gutter) + 71px);font-size:clamp(12px,3.35vh,16px);pointer-events:none}
+ }
+}
+@media(orientation:landscape) and (max-height:555px){
+ body.touch[data-mode=field] #hud{
+  & #portrait{inset:var(--gutter) auto auto var(--gutter);scale:1}
+  & #soul{width:43px;height:43px}
+  & #status{width:clamp(148px,22vw,185px);padding:4px 6px 5px 30px}
+  & #status>div:first-child{font-size:11px;letter-spacing:0;margin-bottom:3px;gap:2px}
+  & #track{height:9px}
+  & #blue{margin-top:4px}
+  & #goal{top:0;min-width:0;max-width:39vw}
+  & #quest{font-size:11px;white-space:normal;max-width:35vw;text-align:center}
+  & #wave{font-size:13px}
+  & #pursuit{top:calc(var(--gutter) + 54px);left:calc(var(--gutter) + 4px);right:auto;max-width:none;min-width:146px;white-space:nowrap;font-size:11px}
+  & #expedition{display:none}
+ }
+}
+@media(orientation:landscape){
+ body.touch #overlay.bookMode .tome>header #battle{white-space:nowrap;min-width:74px;min-height:32px;padding-inline:10px}
+ body.touch #overlay.bookMode .tome>header button{flex-shrink:0}
+ body.touch #hud #thumbHint{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);font:600 clamp(11px,2.85vh,16px)/1.6 "Microsoft Yahei",sans-serif;color:#fff4d3;text-align:center;pointer-events:none;background:#19122dcf;padding:.36em 1.1em;border-block:1px solid #ebc882;white-space:nowrap;animation:teachTouch 7s both}
+}
+@keyframes teachTouch{0%{opacity:0}9%,80%{opacity:1}100%{opacity:0;visibility:hidden}}
+@media(orientation:landscape) and (max-width:780px){
+ body.touch #overlay.bookMode .tome>header .logo b{display:none}
+ body.touch #overlay.bookMode .tome>header{padding:0 6px;gap:5px}
+ body.touch #overlay.bookMode .tome>header button{padding-inline:6px;font-size:12px}
+}
+@media(orientation:landscape) and (max-width:650px){
+ body.touch #overlay.bookMode .tome>header :is(.logo,#benchMute){display:none}
+}
 </style><!-- UnifrakturCook Bold
 Copyright (c) 2010, j. 'mach' wust, with Reserved Font Name UnifrakturCook.
 Copyright (c) 2009, Peter Wiegel.
@@ -2659,7 +2794,40 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <section id="overlay" hidden></section>
 <div id="fatal" hidden></div>
 <script>window.addEventListener('error',function(e){const div=document.getElementById('fatal');div.hidden=false;div.textContent='无法启动魔法世界　'+e.message},{once:true})</script>
-<script>/*
+<script>// Keep one live game viewport when the device turns. Browser hit testing and
+// WebGL projection stay in the same landscape coordinates, even in portrait lock.
+function mountLandscape(){
+ if(window!==window.top||!matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)>850)return false
+ const frame=document.createElement('iframe')
+ frame.title='碎星法师 · 横屏游戏'
+ frame.allow='autoplay; fullscreen'
+ frame.style.cssText='position:absolute;inset:0 auto auto 0;display:block;border:0;transform-origin:0 0;touch-action:none'
+ const box=document.createElement('div')
+ box.style.cssText='position:fixed;inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);overflow:hidden'
+ let rotated
+ function fit(){
+  const w=box.clientWidth,h=box.clientHeight
+  if(!w||!h)return
+  frame.style.width=Math.max(w,h)+'px'
+  frame.style.height=Math.min(w,h)+'px'
+  frame.style.transform=h>w?'translateX('+w+'px) rotate(90deg)':'none'
+  if(rotated!==undefined&&rotated!==(h>w))frame.contentWindow?.postMessage('sigil:turned','*')
+  rotated=h>w
+ }
+ // The hosted asset URLs resolve relative to this page. Reuse its markup
+ // without downloading a second copy of the standalone game on mobile.
+ if(location.hash||location.search||location.protocol==='file:'){
+  const src=new URL(location.href);src.searchParams.set('wide','1');frame.src=src
+ }else frame.srcdoc='<!doctype html>'+document.documentElement.outerHTML
+ document.body.replaceChildren(box)
+ fit();box.appendChild(frame)
+ addEventListener('resize',fit)
+ new ResizeObserver(fit).observe(box)
+ return true
+}
+
+if(!mountLandscape()){
+/*
 The MIT License
 
 Copyright © 2010-2024 three.js authors
@@ -61446,6 +61614,7 @@ function hpCap(n){
  if(n==null){
   const run=typeof campaign==='undefined'?null:campaign.data
   if(run?.demo)return 100
+  if(run?.coop)return hpCap(run.lv)+run.extraHP
   n=run?.lv||1
  }
  return Math.min(260,100+8*(n-1))
@@ -61454,6 +61623,7 @@ function manaCap(n){
  if(n==null){
   const run=typeof campaign==='undefined'?null:campaign.data
   if(run?.showcase)return 999
+  if(run?.coop||run?.arena)return manaCap(run.lv)+run.extraMP
   n=run?.lv||1
  }
  return Math.min(500,100+20*(n-1))
@@ -61602,19 +61772,22 @@ function fxTint(m,i,c){
  const a=m.instanceColor.array,j=i*3
  a[j]=rgb.r;a[j+1]=rgb.g;a[j+2]=rgb.b
 }
-function fxBox(m,x,y,z,sx,sy,sz,c,rx,ry,rz){
+function fxUpright(m,x,y,z,sx,sy,sz,c,cy,syaw){
  const i=m.count++,a=m.instanceMatrix.array,j=i*16
+ a[j]=cy*sx;a[j+1]=0;a[j+2]=-syaw*sx
+ a[j+4]=0;a[j+5]=sy;a[j+6]=0
+ a[j+8]=syaw*sz;a[j+9]=0;a[j+10]=cy*sz
+ a[j+12]=x;a[j+13]=y;a[j+14]=z
+ fxTint(m,i,c)
+}
+function fxBox(m,x,y,z,sx,sy,sz,c,rx,ry,rz){
  const cy=cos(ry),syaw=sin(ry)
- if(!rx&&!rz){
-  a[j]=cy*sx;a[j+1]=0;a[j+2]=-syaw*sx
-  a[j+4]=0;a[j+5]=sy;a[j+6]=0
-  a[j+8]=syaw*sz;a[j+9]=0;a[j+10]=cy*sz
- }else{
-  const cx=cos(rx),s=sin(rx),cz=cos(rz),t=sin(rz)
-  a[j]=cy*cz*sx;a[j+1]=(cx*t+s*cz*syaw)*sx;a[j+2]=(s*t-cx*cz*syaw)*sx
-  a[j+4]=-cy*t*sy;a[j+5]=(cx*cz-s*t*syaw)*sy;a[j+6]=(s*cz+cx*t*syaw)*sy
-  a[j+8]=syaw*sz;a[j+9]=-s*cy*sz;a[j+10]=cx*cy*sz
- }
+ if(!rx&&!rz)return fxUpright(m,x,y,z,sx,sy,sz,c,cy,syaw)
+ const i=m.count++,a=m.instanceMatrix.array,j=i*16
+ const cx=cos(rx),s=sin(rx),cz=cos(rz),t=sin(rz)
+ a[j]=cy*cz*sx;a[j+1]=(cx*t+s*cz*syaw)*sx;a[j+2]=(s*t-cx*cz*syaw)*sx
+ a[j+4]=-cy*t*sy;a[j+5]=(cx*cz-s*t*syaw)*sy;a[j+6]=(s*cz+cx*t*syaw)*sy
+ a[j+8]=syaw*sz;a[j+9]=-s*cy*sz;a[j+10]=cx*cy*sz
  a[j+12]=x;a[j+13]=y;a[j+14]=z
  fxTint(m,i,c)
 }
@@ -61629,7 +61802,35 @@ function fxVisible(x,z,r=3,y=0){
  const dz=z-eyeZ,half=span*.5*(1-(dz*lift+y*pitch)/viewRange)
  return Math.abs(x-eyeX)<half*aspect+r&&Math.abs(dz*pitch-y*lift)<half+r
 }
-const box=new T.BoxGeometry(1,1,1),bits=new T.InstancedMesh(box,new T.MeshBasicMaterial(),900)
+// These three opaque batches are unparented, unskewed boxes with no shadow
+// pass. A perspective camera can see at most one face of each opposite pair.
+// Keep +X,+Y,+Z. A half-turn maps a face onto its opposite, preserving
+// winding, the original triangle diagonal, Lambert normals and underside tint.
+const fxCube=(()=>{
+ const g=new T.BoxGeometry(),n=g.getAttribute('normal'),colors=[]
+ for(let i=0;i<n.count;i++){
+  const k=n.getY(i)>.5?1:Math.abs(n.getX(i))>.5?.65:.87
+  colors.push(k,k,k)
+ }
+ g.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+ g.setIndex(Array.from(g.index.array).filter(i=>n.getX(i)+n.getY(i)+n.getZ(i)>0))
+ g.clearGroups()
+ return g
+})()
+function fxFaces(shader){
+ shader.vertexShader=shader.vertexShader.replace('#include <color_vertex>',`
+  #include <color_vertex>
+  vec3 fxEye = cameraPosition - instanceMatrix[3].xyz;
+  bool opposite = dot(mat3(instanceMatrix) * normal, fxEye) < 0.0;
+  vec3 turn = opposite ? vec3(normal.y*2.-1.,1.-normal.y*2.,-1.) : vec3(1.);
+  #ifdef USE_COLOR
+   if (opposite && normal.y > 0.5) vColor.rgb *= 0.42;
+  #endif`)
+ .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nobjectNormal *= turn;')
+ .replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed *= turn;')
+}
+const bits=new T.InstancedMesh(fxCube,new T.MeshBasicMaterial(),900)
+bits.material.onBeforeCompile=fxFaces
 bits.frustumCulled=false;bits.instanceMatrix.setUsage(T.DynamicDrawUsage);bits.count=0;scene.add(bits)
 bits.setColorAt(0,new T.Color());bits.instanceColor.setUsage(T.DynamicDrawUsage)
 const particles=[],fx=[],labels=[]
@@ -62409,8 +62610,13 @@ function makeHorde(scene){
  const shadows=batch(new T.CircleGeometry(1,16),new T.MeshBasicMaterial({
   color:0x281b35,transparent:true,opacity:.26,depthWrite:false
  }))
- const disc=new T.Object3D()
- disc.rotation.x=-Math.PI/2
+ // A contact disc is always flat, with no yaw or lift. InstancedMesh
+ // initializes each slot to identity so we only touch the varying entries.
+ function shadow(slot,e,x,z){
+  const a=shadows.instanceMatrix.array,i=slot*16
+  a[i]=x;a[i+5]=a[i+10]=0;a[i+6]=-z;a[i+9]=1
+  a[i+12]=e.x;a[i+13]=.043;a[i+14]=e.z
+ }
  const idleRig=new T.Object3D(),idleMat=new T.MeshLambertMaterial({vertexColors:true})
  const frustum=new T.Frustum(),proj=new T.Matrix4(),bounds=new T.Sphere()
  // One instanced accessory pass shared by all skeletons and all biomes.
@@ -62419,6 +62625,8 @@ function makeHorde(scene){
  const kits=new Map(),gearRig=new T.Object3D(),part=new T.Object3D()
  const gearMatrix=new T.Matrix4(),gearColor=new T.Color()
  let gear=null,used=0
+ const colorsAt=[],gearSlots=capacity*28
+ let firstColor=gearSlots,lastColor=0
  function loadout(role,region){
   const key=role*16+region
   if(kits.has(key))return kits.get(key)
@@ -62617,7 +62825,7 @@ function makeHorde(scene){
  function outfit(e,yaw,lift,region,now){
   const role=e.role,frozen=e.ice>0
   if(!gear){
-   gear=batch(new T.BoxGeometry(),new T.MeshLambertMaterial(),capacity*28)
+   gear=batch(new T.BoxGeometry(),new T.MeshLambertMaterial(),gearSlots)
    gear.setColorAt(0,gearColor);gear.instanceColor.setUsage(T.DynamicDrawUsage)
   }
   const kit=loadout(role,region),t=frozen?0:now+(e.phase||0)
@@ -62627,16 +62835,39 @@ function makeHorde(scene){
   if(region===9&&e.k==='a')bob+=.19*Math.sin(t*6)
   const orbit=role===9&&(region===6||region===4)
   const swing=role===5?.58*cast:role===8?.16*cast:role===7?.079*Math.sin(t*5):0
-  gearRig.position.set(e.x,lift+bob,e.z)
-  gearRig.rotation.set(swing,yaw+(orbit?(region===6?t*.72:.33*Math.sin(t*3)):0),role===7?.08*Math.cos(t*3):0,'YXZ')
-  gearRig.updateMatrix()
-  for(const o of kit){
-   if(used>=gear.instanceMatrix.count)break
-   gearMatrix.multiplyMatrices(gearRig.matrix,o.m);gear.setMatrixAt(used,gearMatrix)
-   gearColor.copy(o.color)
+  const heading=yaw+(orbit?(region===6?t*.72:.33*Math.sin(t*3)):0)
+  const start=used,end=Math.min(used+kit.length,gearSlots)
+  if(swing||role===7){
+   gearRig.position.set(e.x,lift+bob,e.z)
+   gearRig.rotation.set(swing,heading,role===7?.08*Math.cos(t*3):0,'YXZ')
+   gearRig.updateMatrix()
+   for(;used<end;used++){
+    gearMatrix.multiplyMatrices(gearRig.matrix,kit[used-start].m)
+    gear.setMatrixAt(used,gearMatrix)
+   }
+  }else{
+   // Most loadouts only turn about Y. Transform their three axes and
+   // origin directly, keeping the baked tilt and scale of each piece.
+   const c=Math.cos(heading),s=Math.sin(heading),a=gear.instanceMatrix.array
+   for(;used<end;used++){
+    const m=kit[used-start].m.elements,i=used*16
+    for(let j=0;j<12;j+=4){
+     a[i+j]=c*m[j]+s*m[j+2];a[i+j+1]=m[j+1];a[i+j+2]=c*m[j+2]-s*m[j]
+    }
+    a[i+12]=c*m[12]+s*m[14]+e.x;a[i+13]=m[13]+lift+bob;a[i+14]=c*m[14]-s*m[12]+e.z
+   }
+  }
+  // Cache by slot rather than actor. A death, camera cull or role change
+  // can shift all following pieces into different slots.
+  for(let i=start;i<end;i++){
+   const o=kit[i-start],permanent=frozen||e.hurt>0?null:o
+   if(permanent&&colorsAt[i]===permanent)continue
+   colorsAt[i]=permanent
    if(frozen)gearColor.setRGB(.27,.85,1.16)
+   else gearColor.copy(o.color)
    if(e.hurt>0){gearColor.r+=e.hurt*7;gearColor.g+=e.hurt*3}
-   gear.setColorAt(used++,gearColor)
+   gear.setColorAt(i,gearColor)
+   firstColor=Math.min(firstColor,i);lastColor=i+1
   }
  }
  // Only the distant waiting ranks use this compact rigid pose. Keep the
@@ -62676,6 +62907,35 @@ function makeHorde(scene){
   shape.setIndex(indices)
   return group.reserve=batch(shape,idleMat,group.slots)
  }
+ // Voxel builders emit six independent quads per box. An entire quad
+ // strictly inside another solid on the same bone can never be seen,
+ // regardless of animation or camera. Keep boundaries and touching faces.
+ const exposed=new WeakMap()
+ function exteriorIndex(base){
+  if(exposed.has(base))return exposed.get(base)
+  const {position:p,normal:n}=base.attributes,idx=base.index.array,solids=[],kept=[]
+  if(p.count%24||idx.length!==p.count/24*36)return base.index
+  for(let i=0;i<p.count;i+=24){
+   // Only use axis-aligned boxes as occluders. Rotated boxes may still
+   // have enclosed faces, but their world-space AABB is not solid.
+   if(n.getX(i)!==1||n.getY(i)!==0||n.getZ(i)!==0||
+      n.getY(i+8)!==1||n.getX(i+8)!==0||n.getZ(i+8)!==0)continue
+   solids.push({x0:p.getX(i+4),x1:p.getX(i),y0:p.getY(i+12),y1:p.getY(i+8),z0:p.getZ(i+20),z1:p.getZ(i+16)})
+  }
+  outer:for(let i=0;i<p.count;i+=4){
+   let x0=Infinity,y0=Infinity,z0=Infinity,x1=-Infinity,y1=-Infinity,z1=-Infinity
+   for(let j=i;j<i+4;j++){
+    const x=p.getX(j),y=p.getY(j),z=p.getZ(j)
+    x0=Math.min(x0,x);y0=Math.min(y0,y);z0=Math.min(z0,z)
+    x1=Math.max(x1,x);y1=Math.max(y1,y);z1=Math.max(z1,z)
+   }
+   for(const box of solids)if(x0>box.x0&&x1<box.x1&&y0>box.y0&&y1<box.y1&&z0>box.z0&&z1<box.z1)continue outer
+   for(let j=i/4*6;j<i/4*6+6;j++)kept.push(idx[j])
+  }
+  const index=kept.length===idx.length?base.index:new T.BufferAttribute(new idx.constructor(kept),1)
+  exposed.set(base,index)
+  return index
+ }
  function create(k,key,region,needed,skin=-1){
   // Endless mode may encounter all 45 combinations, sometimes just a
   // single boss. Allocate only a power of two for each visible species.
@@ -62689,7 +62949,7 @@ function makeHorde(scene){
    // The shared model cache is also used by previews and illusions. Attach
    // per-instance data to a separate geometry wrapper, never to the cache.
    const g=new T.BufferGeometry(),base=source.geometry
-   g.setIndex(base.index)
+   g.setIndex(exteriorIndex(base))
    for(const name in base.attributes)g.setAttribute(name,base.attributes[name])
    g.setAttribute('hordeEmit',emit)
    const mesh=batch(g,material,slots)
@@ -62715,10 +62975,10 @@ function makeHorde(scene){
   world=id
   while(batches.length)retire(batches[batches.length-1])
  }
- function upload(attr,n){
+ function upload(attr,n,start=0){
   if(!n)return
   attr.clearUpdateRanges()
-  attr.addUpdateRange(0,n*attr.itemSize)
+  attr.addUpdateRange(start*attr.itemSize,n*attr.itemSize)
   attr.needsUpdate=true
  }
  function finish(mesh,n){
@@ -62751,7 +63011,7 @@ function makeHorde(scene){
    }
   }
   let count=0
-  used=0
+  used=0;firstColor=gearSlots;lastColor=0
   for(const group of batches)group.count=group.waiting=0
   // Cull before traversing a skeleton. InstancedMesh's own bounding sphere
   // would lag behind moving formations and discard entire ranks together.
@@ -62773,10 +63033,7 @@ function makeHorde(scene){
    // mageVis supplies the robed silhouette. Keep the contact shadow here
    // so it shares the same ground projection as the rest of the horde.
    if(e.codex&&e.k!=='k'){
-    if(count<capacity){
-     disc.position.set(e.x,.043,e.z);disc.scale.set(.86,.72,1);disc.updateMatrix()
-     shadows.setMatrixAt(count++,disc.matrix)
-    }
+    if(count<capacity)shadow(count++,e,.86,.72)
     continue
    }
    const region=needs?e.earth||2:world,key=training?'undead'+skin:needs?e.k+region:e.k
@@ -62814,12 +63071,14 @@ function makeHorde(scene){
    }
    if(count<capacity){
     const r=training?(e.k==='k'?2.44:.77*size):armoredCar?1.43:footSize[e.k]*size
-    disc.position.set(e.x,.043,e.z);disc.scale.set(r,r*.84,1);disc.updateMatrix()
-    shadows.setMatrixAt(count++,disc.matrix)
+    shadow(count++,e,r,r*.84)
    }
   }
   finish(shadows,count)
-  if(gear){finish(gear,used);upload(gear.instanceColor,used)}
+  if(gear){
+   finish(gear,used)
+   if(lastColor>firstColor)upload(gear.instanceColor,lastColor-firstColor,firstColor)
+  }
   for(const group of batches){
    const n=group.count
    if(group.reserve)finish(group.reserve,group.waiting)
@@ -64078,9 +64337,10 @@ const earthLand=(()=>{
   return f(16)<<16|f(8)<<8|f(0)
  }
  const mod=(x,p)=>x-p*floor(x/p)
+ const nextSeed=k=>(Math.imul(k,1664525)+1013904223)>>>0
  function sequence(seed){
   let k=seed>>>0
-  return ()=>((k=Math.imul(k,1664525)+1013904223>>>0)/4294967296)
+  return ()=>((k=nextSeed(k))/4294967296)
  }
  function tileSeed(seed,i,j){
   let x=(seed^Math.imul(i,0x5bf03635)^Math.imul(j,0x6c8e9cf5))>>>0
@@ -64116,18 +64376,22 @@ const earthLand=(()=>{
   }
   const slot=x=>max(0,min(PIXELS-1,CENTRE+round(x*2)))*6
   const readout={}
-  function inspect(x,z){
-   const i=slot(x),j=slot(z)
-   const X=abs(mod(x-tx-zs[j]+dx*.5,dx)-dx*.5),Z=abs(mod(z-tz-xs[i]+dz*.5,dz)-dz*.5)
+  const roadX=(x,j)=>abs(mod(x-tx-zs[j]+dx*.5,dx)-dx*.5)
+  const roadZ=(z,i)=>abs(mod(z-tz-xs[i]+dz*.5,dz)-dz*.5)
+  const elevation=(i,j,grain)=>xs[i+3]+zs[j+3]+.52*xs[i+4]*zs[j+4]+.21*grain
+  function shoreline(x,z,i,j,grain,checkLake=true){
    const bank=north?xs:zs,p=north?i:j,r=north?z:x
    const river=abs(mod(r-bank[p+1]+riverPeriod*.5,riverPeriod)-riverPeriod*.5)-bank[p+2]
+   const roughness=gridded?0:grain*.36
+   if(!checkLake)return river+roughness
    const u=(mod(x-lx+zs[j+3]*2,133)-66.5)/lakesX,v=(mod(z-lz+xs[i+3]*3,117)-58.5)/lakesZ
    const basin=6.7*(u*u+v*v-1)
-   const grain=xs[i+5]+zs[j+5],wave=xs[i+4]+zs[j+4]
-   const high=xs[i+3]+zs[j+3]+.52*xs[i+4]*zs[j+4]+.21*grain
-   const coast=min(river,basin)+(gridded?0:grain*.36)
-   readout.X=X;readout.Z=Z;readout.path=min(X,Z);readout.coast=coast
-   readout.high=high;readout.wave=wave;readout.grain=grain
+   return min(river,basin)+roughness
+  }
+  function inspect(x,z){
+   const i=slot(x),j=slot(z),grain=xs[i+5]+zs[j+5]
+   readout.path=min(roadX(x,j),roadZ(z,i));readout.coast=shoreline(x,z,i,j,grain)
+   readout.high=elevation(i,j,grain);readout.wave=xs[i+4]+zs[j+4]
    return readout
   }
   const abgr=c=>((255<<24)|((c&255)<<16)|(c&0xff00)|(c>>16))>>>0
@@ -64137,19 +64401,35 @@ const earthLand=(()=>{
   const dark=abgr(mix(road,0x0a1827,.44)),edge=abgr(trim)
   const plank=abgr(gridded?0x526375:0xae7148),rail=abgr(gridded?0xffd576:0x71462f)
   const indicator=abgr(id===6?0x41d5ff:0xffefbf),spark=abgr(mix(sand,pool,.35))
+  const worn=abgr(mix(road,rock,.33))
   const texel=(arr,i)=>arr[min(39,max(0,floor(i)))]
   function paint(buffer){
    const {left,right,top,bottom}=bounds
-   const roll=sequence(tileSeed(seed,id,942))
+   // Reject rows and columns that cannot touch even the outermost sand.
+   // At 1.2 radii the basin is >=2.948, minus at most .756 of grain.
+   // The coast tint ends at 1.77. Include the full warp of the sine fields.
+   const lakeX=new Uint8Array(PIXELS),lakeZ=new Uint8Array(PIXELS)
+   const gridX=gridded?new Float64Array(PIXELS):null,gridZ=gridded?new Float64Array(PIXELS):null
+   for(let k=0;k<PIXELS;k++){
+    const r=(k-CENTRE)*.5
+    lakeX[k]=abs(mod(r-lx,133)-66.5)<lakesX*1.2+3.33
+    lakeZ[k]=abs(mod(r-lz,117)-58.5)<lakesZ*1.2+4.99
+    if(gridded){gridX[k]=roadX(r,0);gridZ[k]=roadZ(r,0)}
+   }
+   // Each texel is already on the grid. Keep the arbitrary-point sampler
+   // for scenery placement; avoid its rounding and readout on 4M pixels.
+   let roll=tileSeed(seed,id,942)
    for(let iz=top;iz<bottom;iz++)for(let ix=left;ix<right;ix++){
-    const x=(ix-CENTRE)*.5,z=(iz-CENTRE)*.5
-    const {X,Z,path,coast,high,wave,grain}=inspect(x,z)
-    const p=path-roadWidth,n=roll(),s=n*5-.5
+    const i=ix*6,j=iz*6,x=(ix-CENTRE)*.5,z=(iz-CENTRE)*.5
+    const X=gridded?gridX[ix]:roadX(x,j),Z=gridded?gridZ[iz]:roadZ(z,i),path=min(X,Z)
+    const grain=xs[i+5]+zs[j+5],coast=shoreline(x,z,i,j,grain,lakeX[ix]&lakeZ[iz])
+    const p=path-roadWidth,n=(roll=nextSeed(roll))/4294967296
     const water=coast<0,sw=X<Z,along=sw?iz:ix,across=sw?ix:iz
     const roadPixel=p<.52&&(gridded||p<n*.95-.46||water||p<-.22)
     const bridge=roadPixel&&coast<.93,index=iz*PIXELS+ix
     surfaces[index]=bridge?2:water?1:0
     if(!buffer)continue
+    const wave=xs[i+4]+zs[j+4],s=n*5-.5
     let c
     if(roadPixel){
      c=texel(paving,1+9*n+2*wave)
@@ -64164,19 +64444,20 @@ const earthLand=(()=>{
       if(id===6&&cross>roadWidth+1&&path<.26&&along%12<3)c=indicator
       if(id===7&&((ix+1)%3===0||(iz+1)%3===0))c=dark
      }else if(id===2&&abs(path-.96)<.24)c=n>.3?abgr(0xb99056):abgr(0xca9a4b)
-     else if(id!==8&&id!==2&&(iz%3===0||(ix+floor(iz/3)*2)%5===0))c=abgr(mix(road,rock,.33))
+     else if(id!==8&&id!==2&&(iz%3===0||(ix+floor(iz/3)*2)%5===0))c=worn
     }else if(water){
      c=texel(lake,34+coast*5.6+grain*1.7+wave*1.6+s)
      if(coast>-.47&&n>.35||n>.973&&wave>.22)c=spark
     }else if(coast<1.12+n*.65){
      c=texel(beach,coast*13+10*n)
     }else{
+     const high=elevation(i,j,grain)
      let h=18+high*4.6+wave*4.1+grain*3.6+s
      if(gridded){
       h=(ix%5===0||iz%5===0?7:19)+high*4+grain*2+s
       if(id===7&&(floor(ix/5)+floor(iz/5))%2===0)h-=8
       if(id===6&&ix%10===1&&iz%10===1)h+=12
-     }else if(id===8)h=17+11*sin(.64*z+xs[slot(x)+3]*3+wave*.44)+high*3+grain+s
+     }else if(id===8)h=17+11*sin(.64*z+xs[i+3]*3+wave*.44)+high*3+grain+s
      else if(id===2&&high<-.72)h+=floor(iz/4)%2===0?8:2
      // The four rings of the expedition grow wilder towards the outer
      // frontier, but their paths and waterways are continuous.
@@ -64768,6 +65049,7 @@ const earthLand=(()=>{
     }
    }
    for(const [k,tile] of active)if(!needed.has(k))unload(k,tile)
+   if(typeof indexFieldBlocks==='function')indexFieldBlocks(blocks)
   }
   function update(dt,t,x,z){
    focus(x,z)
@@ -65830,7 +66112,10 @@ const fieldBrain=(()=>{
   const dir=Math.atan2(targetX-e.x,targetZ-e.z)
   const diff=Math.atan2(sin(dir-a),cos(dir-a))
   // Limit lateral travel. Even a packed second line keeps closing.
-  return a+clamp(diff,-1.14,1.14)
+  // The outer files keep their side of the formation on the approach.
+  // Drop that preference at the bridge, at corners, and at melee range.
+  const spread=e.approachSide&&d>3.5&&!(e.terrain>0)?e.approachSide*clamp((d-3.5)*.12,0,.34):0
+  return a+clamp(diff+spread,-1.14,1.14)
  }
  return {tick,reset,lead,lock,permit,escape,steer}
 })()
@@ -65862,12 +66147,35 @@ soul.visible=false
 const sound=(name,power=1)=>{if(!test&&!muted&&(mode!=='field'||['crash','start','pause','selectUI'].includes(name)))SFX.play(name,power)}
 function shiftMode(v){if(v!=='field')sight.hide();mode=v;if(!test)WarAudio.scene(v==='field');document.body.dataset.mode=v;clearInput();earthMusic.mode(v)}
 function blockDist(b,x,z){return hypot(Math.max(0,Math.abs(b.x-x)-b.w/2),Math.max(0,Math.abs(b.z-z)-b.d/2))}
+// Per active terrain window, not per simulation step. A point query visits
+// one bin. The padding covers a king's radius, even at a cell boundary.
+const fieldBins=new Map(),freeBins=[],binPadding=1.65
+let indexedBlocks=null
+function indexFieldBlocks(blocks){
+ for(const list of fieldBins.values()){list.length=0;freeBins.push(list)}
+ fieldBins.clear();indexedBlocks=blocks
+ for(const b of blocks){
+  const w=b.w*.5+binPadding,h=b.d*.5+binPadding
+  const left=Math.floor((b.x-w)/5),right=Math.floor((b.x+w)/5),end=Math.floor((b.z+h)/5)
+  for(let j=Math.floor((b.z-h)/5);j<=end;j++)for(let i=left;i<=right;i++){
+   const key=i+j*512
+   let list=fieldBins.get(key)
+   if(!list){list=freeBins.pop()||[];fieldBins.set(key,list)}
+   list.push(b)
+  }
+ }
+}
+const noBlocks=[]
+function localBlocks(x,z,r){
+ if(indexedBlocks!==land.blocks||r>binPadding)return land.blocks
+ return fieldBins.get(Math.floor(x/5)+Math.floor(z/5)*512)||noBlocks
+}
 function obstacle(x,z,r,h=.02){
- for(const b of land.blocks)if(b.hp>0&&h<b.h-.01&&Math.abs(x-b.x)<b.w/2+r&&Math.abs(z-b.z)<b.d/2+r)return b
+ for(const b of localBlocks(x,z,r))if(b.hp>0&&h<b.h-.01&&Math.abs(x-b.x)<b.w/2+r&&Math.abs(z-b.z)<b.d/2+r)return b
 }
 function floorAt(){
  let h=0
- for(let b of land.blocks)if(b.hp>0&&Math.abs(player.x-b.x)<b.w/2+player.r&&Math.abs(player.z-b.z)<b.d/2+player.r)h=Math.max(h,b.h)
+ for(let b of localBlocks(player.x,player.z,player.r))if(b.hp>0&&Math.abs(player.x-b.x)<b.w/2+player.r&&Math.abs(player.z-b.z)<b.d/2+player.r)h=Math.max(h,b.h)
  return h
 }
 function walk(o,dx,dz){
@@ -65916,6 +66224,10 @@ function nearest(p,r=1e4,except=null){
 }
 function harm(e,d,p,kick=1,allied=false,element=null,power=campaign.data?.power||0){
  if(!e||e.hp<=0)return
+ if(e.duel){
+  if(e.duel.safe>0)return
+  if(d>0)d=Math.max(1,Math.round(d*.52))
+ }
  if(!allied&&campaign.data&&d>0){campaign.disturb(e);d=Math.round(d*(1+power))}
  e.engaged=true
  if(e.marked>0)d=Math.round(d*1.5)
@@ -65931,6 +66243,7 @@ function harm(e,d,p,kick=1,allied=false,element=null,power=campaign.data?.power|
  if(typeof strikeFeedback==='function')strikeFeedback(e,p,d,e.hp<=0,kick,element)
  float(e,d,d>=55?'#fff076':'#fff',d>=55,e.k==='k'?3.8:1.96)
  if(e.hp<=0){
+  if(e.duel){burst(e,0xff779e,21,4);wave(e,0xffdfa3,4,.45,true);return}
   ++killed;++stats.kills;leaveSoul(e)
   campaign.defeat(e)
   stats.streak=stats.lastKO>=time-1.35?stats.streak+1:1;stats.lastKO=time
@@ -65945,6 +66258,7 @@ function harm(e,d,p,kick=1,allied=false,element=null,power=campaign.data?.power|
 function hurt(d){
  const p=player
  if(p.safe>0||p.hp<=0||objective)return
+ if(campaign.data?.coop&&campaign.data.threat===2)d=Math.ceil(d*1.15)
  if(interceptMagic())return
  if(campaign.data?.infinite)d=Math.ceil(d*(1.15+.075*campaign.data.surge))
  const shield=Math.min(d,p.shield);p.shield-=shield
@@ -66008,11 +66322,12 @@ function enemyTick(e,dt){
  e.cd-=dt;e.hurt=Math.max(0,e.hurt-dt);e.attack=Math.max(0,e.attack-dt*3.8)
  e.speed=0
  if(e.lift>0||e.launch>0){e.launch-=dt*21;e.lift=Math.max(0,e.lift+e.launch*dt)}
- if(e.ice>0){e.ice-=dt;e.wind=0;e.cd=Math.max(e.cd,.18);return}
+ if(e.ice>0){e.ice-=dt;e.wind=0;e.cd=Math.max(e.cd,.18);if(e.duel){e.duel.safe=0;magecraft.cancel(e)}return}
  // Enchanted foes were moved by tickMind. Everyone else can be drawn to a decoy.
  if(e.mindControlled){e.speed=e.mindSpeed||0;return}
  if(e.demo){if(!demo.frozen)zombies.tick(e,dt);return}
  if(!campaign.engage(e,dt))return
+ if(e.duel)return duelist.fight(e,dt,campaign.data)
  if(e.codex)return mageHunt.fight(e,dt)
  if(legions.tick(e,dt)||earthFoes.tick(e,dt))return
  const target=waveTarget(e)
@@ -66062,15 +66377,20 @@ function enemyTick(e,dt){
   }
  }
  const key=cell(e.x,e.z)
+ // Allow shoulder-to-shoulder fighting at contact and in a passage. In
+ // open ground, give the back line more breathing room than the vanguard.
+ const clearLane=brain&&!blocked&&!route?.corner&&e.terrain!==2&&target===player&&!campaign.data?.infinite
+ const margin=.22+(clearLane?clamp((d-2.1)*.36,0,bow?.78:.61):0)
  for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){
   const bucket=fightCells.get(key+di+dj*fightStride);if(!bucket)continue
   for(const f of bucket){
-   const space=e.r+f.r+.22
-   if(f===e||f.hp<=0||Math.abs(f.x-e.x)>=space||Math.abs(f.z-e.z)>=space)continue
-   const l=dist(e,f),extra=space-l
-   if(extra>0){
-    const b=l>.001?angle(f,e):(e.id+f.id)*2.39996+(e.id<f.id?pi:0)
-    const separation=extra*(e.rank?2.6:f.rank?9:6)*dt
+   if(f===e||f.hp<=0)continue
+   const space=Math.min(2.6,e.r+f.r+margin),sx=e.x-f.x,sz=e.z-f.z,l2=sx*sx+sz*sz
+   if(l2>=space*space)continue
+   const l=Math.sqrt(l2),separation=(space-l)*(e.rank?2.6:f.rank?9:6)*dt
+   if(l>.001){dx+=sx*separation/l;dz+=sz*separation/l}
+   else{
+    const b=(e.id+f.id)*2.39996+(e.id<f.id?pi:0)
     dx+=sin(b)*separation;dz+=cos(b)*separation
    }
   }
@@ -66276,6 +66596,7 @@ function resetElements(){
 // Normal soldiers can be chain-frozen. Named enemies get a short chance
 // to retaliate after thawing, including after the player shatters their ice.
 function freezeFoe(e,seconds){
+ if(e?.duel?.safe>0)return false
  if(!alive(e))return false
  if(e.rank&&(e.ice>0||e.thaw>0))return false
  e.ice=Math.max(e.ice||0,seconds)
@@ -68986,14 +69307,9 @@ const drawAuras3D=(()=>{
 // All combat effects share geometry, lights and two dynamic instance buffers.
 // The luminous blocks use shaded faces so their edges read even in full daylight.
 const {vox,voxLine,voxelLight,drawVoxelFx,voxelCounts}=(()=>{
- const geo=new T.BoxGeometry(),colors=[],normals=geo.getAttribute('normal')
- for(let i=0;i<normals.count;i++){
-  const k=normals.getY(i)>.5?1:normals.getY(i)<-.5?.42:Math.abs(normals.getX(i))>.5?.65:.87
-  colors.push(k,k,k)
- }
- geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
  function mesh(cap,material){
-  const m=new T.InstancedMesh(geo,material,cap)
+  material.onBeforeCompile=fxFaces
+  const m=new T.InstancedMesh(fxCube,material,cap)
   m.frustumCulled=false;m.count=0
   m.setColorAt(0,new T.Color());m.instanceMatrix.setUsage(T.DynamicDrawUsage);m.instanceColor.setUsage(T.DynamicDrawUsage)
   scene.add(m);return m
@@ -69025,19 +69341,33 @@ const {vox,voxLine,voxelLight,drawVoxelFx,voxelCounts}=(()=>{
   m[j+12]=(x1+x2)*.5;m[j+13]=(y1+y2)*.5;m[j+14]=(z1+z2)*.5
   fxTint(bright,i,c)
  }
+ // A shock front keeps the same angular samples throughout its lifetime.
+ // Reuse them across every simultaneous wave of the same resolution.
+ const rings=[]
+ function ring(n){
+  const samples=new Float64Array(n*3)
+  for(let j=0;j<n;j++){
+   const a=tau*j/n
+   samples[j*3]=sin(a);samples[j*3+1]=cos(a)
+   samples[j*3+2]=.48+.52*sin(j*311.423)**2
+  }
+  return rings[n]=samples
+ }
  function crest(f,k){
   if(k>=1||k<.045||!fxVisible(f.x,f.z,f.r+1,f.y))return
   const phase=1-k,major=f.fill&&f.r>=2.1,r=f.r*(1-k*k*k)
   const n=clamp(Math.round(f.r*(major?12:9)*(load===2?.54:load?.72:1)),major?16:8,load?42:68)
   const size=(major?.22:.106)*Math.min(1,k*2.25,phase*14)
-  const h=f.y+size*.4
+  const h=f.y+size*.4,l=(major?.93:.68)*tau*r/n
+  const samples=rings[n]||ring(n),bounce=major?sin(phase*pi):0
   for(let j=0;j<n;j++){
-   const a=tau*j/n,dx=sin(a),dz=cos(a),v=.48+.52*sin(j*311.423)**2
-   const l=(major?.93:.68)*tau*r/n
-   vox(f.x+dx*r,h,f.z+dz*r,l,size*(major?v*1.85:1),size,f.c,0,a)
+   const dx=samples[j*3],dz=samples[j*3+1],v=samples[j*3+2]
+   if(bright.count<bright.instanceMatrix.count&&l>0)
+    fxUpright(bright,f.x+dx*r,h,f.z+dz*r,l,size*(major?v*1.85:1),size,f.c,dz,dx)
    if(major&&j%(load===2?4:2)===0){
-    const d=r*.84,sh=sin(phase*pi)*v
-    vox(f.x+dx*d,h+.16*sh,f.z+dz*d,l*.85,size*.6,size*.8,0xfff6cc,0,a)
+    const d=r*.84,sh=bounce*v
+    if(bright.count<bright.instanceMatrix.count&&l>0)
+     fxUpright(bright,f.x+dx*d,h+.16*sh,f.z+dz*d,l*.85,size*.6,size*.8,0xfff6cc,dz,dx)
     const t=phase*(1.05+v*.45),fork=Math.max(0,4*t*(1-t))
     const scale=(.11+v*.22)*Math.min(k*4,1)
     if(fork>0)vox(f.x+dx*d*.97,.12+fork*v*1.54,f.z+dz*d*.97,scale,scale*.84,scale*1.32,j%4?0x987052:0x5f453a,j+t*5,j,t*6,true)
@@ -69983,7 +70313,7 @@ function refreshBelt(){
  <span class="frame">${spellGem(s)}<i class="mask"></i><i class="count"></i></span>
  <kbd>${keys[i]}</kbd><span class="caption">${esc(s.name)}</span></button>`).join('')
  fields=$$('.cast').map(el=>({el,mask:el.querySelector('.mask'),num:el.querySelector('.count'),recovery:bill(spells[+el.dataset.slot]).cooldown}))
- for(let i=0;i<3;i++)fields[i].el.onpointerdown=e=>{e.preventDefault();activate();startSlot(i,e.pointerId)}
+ for(let i=0;i<3;i++)fields[i].el.onpointerdown=e=>{e.preventDefault();activate();pressSkill(i,e)}
  $('#openBook').classList.toggle('unread',newInk)
  $('#learned').textContent=newInk?'新知识 · 可改写':'查看碎片与法术'
  lastGoal=''
@@ -70008,6 +70338,7 @@ function dialog(title,detail,footer){
  overlay.innerHTML='<div class="dialog"><div class="badge">'+art('book')+'</div><h2>'+title+'</h2>'+detail+footer+'</div>'
 }
 function pause(){
+ if(mode==='field'&&campaign.data?.locked)return trials.inspect(campaign.data)
  if(campaign.data?.demo)return demo.pause()
  if(mode==='pause'){overlay.hidden=true;overlay.innerHTML='';shiftMode('field');return}
  if(mode!=='field'||player.hp<=0)return
@@ -70074,6 +70405,7 @@ function stageFinale(theme=1,preview=false,slot=0){
 }
 function formatRunTime(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
 function result(won){
+ if(campaign.data?.coop)return trials.finish(campaign.data,won)
  if(won){sound('win');campaign.settle();return}
  shiftMode('lost');sound('lose')
  if(campaign.data.infinite){
@@ -70089,7 +70421,11 @@ function result(won){
 document.body.classList.toggle('touch',touch)
 $('#soul').innerHTML=art('hat');$('#pause').innerHTML=ico('pause');$('#jump').innerHTML=ico('jump')
 $('#bookSign').innerHTML=art('book')
-function fieldInventory(){if(campaign.data?.demo)return demo.inventory();earthBook.open()}
+function fieldInventory(){
+ if(campaign.data?.demo)return demo.inventory()
+ if(campaign.data?.locked&&mode==='field')return trials.inspect(campaign.data)
+ earthBook.open()
+}
 $('#openBook').onclick=fieldInventory
 $('#sound').onclick=toggleMute;$('#pause').onclick=pause
 soundIcon()
@@ -70263,7 +70599,7 @@ const paper=()=>library.find(p=>p.id===currentId)
 const writable=(dict,id)=>pageKnows(paper(),dict,id)
 const pageName=p=>p.name.trim()||'未命名魔法'
 const activeSlot=()=>beltIds.indexOf(currentId)
-const bookKey=i=>/^\d$/.test(keys[i])?keys[i]+' 键':keys[i]
+const bookKey=i=>touch?['右下','右上','左下'][i]:/^\d$/.test(keys[i])?keys[i]+' 键':keys[i]
 const copyTree=x=>JSON.parse(JSON.stringify(x))
 const glyph=(d,solid=false)=>'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" fill="'+(solid?'currentColor':'none')+'" aria-hidden="true"><path d="'+d+'"/></svg>'
 const manaGlyph=glyph('M12 2Q10 6 6 12A7 7 0 1 0 18 12Q14 6 12 2Z',true)
@@ -70307,6 +70643,7 @@ function mainSpellInfo(m){
  pop('主法术','<h3>'+sourceTitle(m)+(advanced?' · 当前':'')+'</h3>'+now+'<p>'+f[2]+'</p>'+(m.element?'<p>'+affinities[m.element][4]+'</p>':'')+'<h3>'+f[6]+'</h3><p>从此刻执行后续咒语。点彩色词替换，点羽毛笔修饰整句。</p>')
 }
 function enterBook(k=lastSlot){
+ if(campaign.data?.locked)return
  if(mode!=='field'||player.hp<=0)return
  running=false
  rackMode='words'
@@ -70378,6 +70715,7 @@ function drawBook(anim='',reveal){
   <footer><div class="stoneRack">${spells.map((v,i)=>'<button data-stone="'+i+'" class="'+(slot===i?'chosen':'')+'">'+spellGem(v)+'<span>'+esc(v.name)+'<small>'+(i+1)+' · '+bookKey(i)+' · 冷却 '+bill(v).cooldown.toFixed(2)+'s</small></span></button>').join('')}</div>
    <div class="grow"></div><span class="warning">战斗已暂停</span>${cssGold('battle','返回战斗')}
   </footer><div id="picker" hidden></div></div>`
+ if(touch)overlay.querySelector('.tome>header').appendChild($('#battle'))
  if(canvas){$('#benchCanvas').replaceWith(canvas);benchUpdate(m)}else benchStart($('#benchCanvas'),m)
  bindDesign(m);bindVerse(m)
  if(rackMode==='form')syncFormHints()
@@ -70988,6 +71326,9 @@ const earthBook=(()=>{
   'logic.marked':[forms.mark],
   'logic.delayed':[forms.stasis]
  }
+ function lendWords(id){
+  for(const word of prerequisites[id]||[])inheritedWords.add(word)
+ }
  const words=l=>l.labels.join(' · ')
  const first=l=>l.labels[l.entries[0][0]===schools?1:0]
  function info(line){
@@ -71011,7 +71352,7 @@ const earthBook=(()=>{
   foundLines.clear();inheritedLines.clear();inheritedWords.clear()
   for(const {id} of catalog(ids).slice(0,1)){
    inheritedLines.add(byId.get(id))
-   for(const word of prerequisites[id]||[])inheritedWords.add(word)
+   lendWords(id)
   }
   materials.magic=materials.logic=generic=0
   for(const f of magicFamilies)materials.byKind[f.id]=0
@@ -71023,6 +71364,7 @@ const earthBook=(()=>{
  }
  // Explicit grants only for the guided lesson, observatory and test harness.
  function earn(magic=0,logic=0,kind){
+  if(typeof campaign!=='undefined'&&campaign.data?.locked)return ''
   const m=Number.isFinite(magic)&&magic>0&&(!kind||familyLookup.has(kind))?Math.floor(magic):0
   const l=Number.isFinite(logic)&&logic>0?Math.floor(logic):0
   if(!m&&!l)return ''
@@ -71040,8 +71382,11 @@ const earthBook=(()=>{
   }
   return announce(pending.filter(line=>line.count<=(line.family?materials.byKind[line.family]:materials[line.mineral])))
  }
- function collect(line){
+ function collect(line,drafted=false){
+  if(typeof campaign!=='undefined'&&campaign.data?.locked)return ''
   if(!line||lineLearned(line))return ''
+  // A fixed trial hand cannot acquire the missing condition words in combat.
+  if(drafted)lendWords(line.key)
   materials[line.mineral]++
   if(line.family)materials.byKind[line.family]++
   return announce([line])
@@ -71115,7 +71460,8 @@ const earthBook=(()=>{
   return '<button id="openProgress"><b>'+text+'</b></button>'
  }
  function ledger(selected=recent[0]?.mineral||'magic',familyId){
-  const picks=featured()
+  const trial=campaign.data?.arena||campaign.data?.coop
+  const picks=trial?[]:featured()
   const tabs=minerals.map(({id,name})=>'<button data-track="'+id+'" class="'+(id===selected?'on':'')+'">'+mineralIcon(id)+name+' × '+materials[id]+'</button>').join('')
   function row(l){
    const inherited=inheritedLines.has(l),just=recent.includes(l)
@@ -71134,11 +71480,11 @@ const earthBook=(()=>{
      '<span>'+jewel(f)+name+badge+'</span><strong>'+count+' / '+max+'</strong><i><b style="width:'+Math.min(100,count/max*100)+'%"></b></i></button>'
    }).join('')
    const basics=fragmentTracks.magic.find(l=>l.key==='magic.split')
-   details='<p>形态和释放效果分别掉落。首枚魔法碎片优先给效果，精英、首领和封印更容易给出高稀有度碎片。</p>'+
+   details=(trial?'<p>本次抽取的形态和效果可自由搭配。部分逻辑碎片会附带可用的词条。</p>':'<p>形态和释放效果分别掉落。首枚魔法碎片优先给效果，精英、首领和封印更容易给出高稀有度碎片。</p>')+
     '<div class="kindList">'+list+'</div><h3>'+jewel(focus)+focus.name+'碎片</h3>'+
     focus.lines.map(l=>row(l)).join('')+
-    '<h3>共通招式<small>所有地球均可掉落</small></h3>'+row(basics)+
-    (inheritedWords.size?'<p>记忆附带　'+Array.from(inheritedWords,w=>w[0]).join('、')+'</p>':'')
+    '<h3>共通招式'+(trial?'':'<small>所有地球均可掉落</small>')+'</h3>'+row(basics)+
+    (inheritedWords.size?'<p>'+(trial?'逻辑碎片附带':'记忆附带')+'　'+Array.from(inheritedWords,w=>w[0]).join('、')+'</p>':'')
   }else{
    const list=fragmentTracks.logic.filter(l=>l.count)
    const unsealed=list.filter(l=>recent.includes(l)||inheritedLines.has(l))
@@ -71148,7 +71494,8 @@ const earthBook=(()=>{
    details='<p>收集新判断、落点与循环。基础的「如果…否则…」始终可用。</p>'+
     section('最近获得',unsealed)+section('待发现',pending)+section('已掌握',done)
   }
-  const tip=campaign.data?.demo?'演示中的碎片只在本次练习生效。':campaign.theme===10?'无限地球没有灭世仪式。跨过分区边界，常见碎片会随之改变。':'灭世后开启三个记忆宝箱，下次投放前选一段带入。'
+  const tip=trial?(campaign.data.arena?'对决期间水晶锁定，局间可使用同一组碎片改写。':'出发后水晶锁定，战斗中可获得祝福。'):
+   campaign.data?.demo?'演示中的碎片只在本次练习生效。':campaign.theme===10?'无限地球没有灭世仪式。跨过分区边界，常见碎片会随之改变。':'灭世后开启三个记忆宝箱，下次投放前选一段带入。'
   pop('本局魔法书','<div class="trackTabs">'+tabs+'</div>'+details+'<p>'+tip+'</p>')
   for(const b of $$('[data-track]'))b.onclick=()=>ledger(b.dataset.track)
   for(const b of $$('[data-family]'))b.onclick=()=>ledger('magic',b.dataset.family)
@@ -71285,6 +71632,7 @@ const earthRadar=(()=>{
  tip.fillStyle=radial;tip.fillRect(0,0,76,76)
  const discovered=new Uint8Array(gridSize*gridSize),regions=new Set(),seen=new Map()
  const shape={chest:'宝箱',elite:'精英营地',boss:'世界王',mage:'法师残页',seal:'金印',site:'仪式地',player:'你',magic:'魔法碎片',logic:'逻辑碎片',unknown:'未探索'}
+ const fullName=(s,k)=>s.coop&&k==='mage'?'异界法师':k==='blessing'?'祝福':shape[k]
  const short={elite:'精英',boss:'界王',mage:'法师',site:'法阵',seal:'金印',chest:'宝箱',unknown:'探索'}
  const gold='#ffce54',edge='#1c1427',cream='#fff3d8'
  const tone={chest:gold,elite:'#ff9d65',boss:'#ff8b98',mage:'#ebacff',seal:'#ffdc71',site:'#fff4b9',unknown:'#9be9e4'}
@@ -71383,6 +71731,9 @@ const earthRadar=(()=>{
   }else if(k==='seal'){
    polygon('#ffe37d',[-7,-5,0,-10,7,-5,7,5,0,10,-7,5],2)
    polygon('#ab5d13',[0,-6,4,0,0,6,-4,0],0)
+   disk(0,0,2,'white')
+  }else if(k==='blessing'){
+   polygon('#ffcf67',[0,-9,2,-3,8,0,2,3,0,9,-2,3,-8,0,-2,-3],1.7)
    disk(0,0,2,'white')
   }else{
    const c=k==='magic'?(typeof gemColor==='string'?gemColor:gemColor?cssColor(gemColor):'#5ccaff'):'#ec97ff'
@@ -71522,25 +71873,25 @@ const earthRadar=(()=>{
    icon(kind,ax,ay,sz*.97)
   }
  }
- function detail(target,x,y,w,f){
+ function detail(s,target,x,y,w,f){
   if(!target)return
   const {kind,angle,dist}=target,col=tone[kind]
   needle(x+f*.45,y,angle,col,f/16)
-  const name=large?shape[kind]:short[kind]
+  const name=large?fullName(s,kind):short[kind]
   label(name+' '+Math.round(dist)+(small?'':'格'),x+f*1.26,y,f,col,'left',w-f*1.26)
  }
  function bar(s,guide,elapsed){
   const r=rect,detailY=large?457:small?309:289
   const a=guide.closest||guide.main,b=guide.closest&&guide.main
   const f=large?16:small?31:23
-  if(a)detail(a,large?23:13,detailY,b?large?186:155:300,f)
+  if(a)detail(s,a,large?23:13,detailY,b?large?186:155:300,f)
   if(large&&!b&&(hover||tracking)){
    const v=hover||tracking
    label(v.task+'　储备 '+(v.stage-v.spent),397,detailY,14,tone.mage,'right',155)
   }
   if(b){
    const compact=small&&!large
-   detail(b,large?217:compact?13:179,compact?detailY+36:detailY,large?192:compact?300:158,f)
+   detail(s,b,large?217:compact?13:179,compact?detailY+36:detailY,large?192:compact?300:158,f)
   }
   const titleSize=large?19:small?32:22,heading=s.regionName||(s.theme===10?earths[themeAt()].name:earths[s.theme].place)
   const headerY=large?20:small?24:19
@@ -71562,7 +71913,7 @@ const earthRadar=(()=>{
    label('ABCDEFGHI'[i],r.x+u,r.y-9,11,brass,'center')
    label(i+1,r.x-10,r.y+u,11,brass,'center')
   }
-  const legend=['player','chest','elite','magic','logic']
+  const legend=s.coop?['player','chest','elite','blessing']:['player','chest','elite','magic','logic']
   if(activeMages(s).length)legend.push('mage')
   if(s.bossActive||s.bossDown||s.infinite)legend.push('boss')
   if(!s.infinite&&s.bossDown){legend.push('site');if(guide.closest&&legend.length>=8)legend.splice(1,1)}
@@ -71570,9 +71921,9 @@ const earthRadar=(()=>{
   legend.forEach((k,i)=>{
    const x=23+(i%4)*101,y=i<4?490:515
    icon(k,x,y,k==='boss'?.72:.89,Math.PI)
-   label(shape[k],x+14,y,14,cream)
+   label(fullName(s,k),x+14,y,14,cream)
   })
-  if(s.theme===10){
+  if(s.theme===10&&!s.coop){
    const ids=campaign.favored
    label('本区常见',227,515,13,brass)
    for(let j=0;j<2;j++){
@@ -71583,7 +71934,9 @@ const earthRadar=(()=>{
   }
   label('坐标 '+Math.round(player.x)+' , '+Math.round(player.z),19,543,13,brass)
   const seenMage=hover&&!hover.dead?hover:tracking
-  const hint=seenMage?seenMage.title+' · '+seenMage.spellName+(seenMage===tracking?'　取消追踪':'　追踪'):activeMages(s).length?'点紫色书页追踪法师':'每格 80　·　深色区域尚未探索'
+  const hint=seenMage?seenMage.title+' · '+seenMage.spellName+(seenMage===tracking?'　取消追踪':'　追踪'):
+   s.coop?(activeMages(s).length?'点紫色书标追踪法师，击败后获得祝福':'拾取祝福，强化已装备的法术'):
+   activeMages(s).length?'点紫色书页追踪法师':'每格 80　·　深色区域尚未探索'
   label(hint,404,543,13,seenMage?tone.mage:cream,'right',252)
  }
  function draw(state){
@@ -71611,7 +71964,7 @@ const earthRadar=(()=>{
   mapBase(state)
   if(!large){
    for(const e of foes)if(e.hp>0&&!e.rank&&within(e,sight))disk(X(e.x),Y(e.z),small?3.3:2.4,'#ff6164e0')
-   for(const p of state.drops||[])if((p.type==='magic'||p.type==='logic')&&within(p,sight))icon(p.type,X(p.x),Y(p.z),small?1.18:.94,0,p.color)
+   for(const p of state.drops||[])if((p.type==='magic'||p.type==='logic')&&within(p,sight))icon(state.coop?'blessing':p.type,X(p.x),Y(p.z),small?1.18:.94,0,p.color)
   }
   for(const p of seen.values())if(inside(X(p.x),Y(p.z)))icon('chest',X(p.x),Y(p.z),large?.7:small?1.56:1.21)
   for(const v of activeMages(state)){
@@ -74317,7 +74670,7 @@ const mageVis=(()=>{
   }
  }
  function reset(){flights.length=0}
- return {draw,defeat,reset}
+ return {draw,defeat,reset,actor}
 })()
 
 ;
@@ -74497,7 +74850,9 @@ const mageHunt=(()=>{
    }
    if(e.ice>0||e.mindControlled)magecraft.cancel(e)
    if(site.tier<5&&!s.sawMage&&dist(e,player)<14&&noticeTime<.4){
-    s.sawMage=true;notice('异界法师 · '+e.name,'击败后夺取「'+site.spellName+'」的残页',2.5)
+    s.sawMage=true
+    const hint=s.coop?'留意「'+site.spellName+'」，击败法师可获得祝福':'击败后夺取「'+site.spellName+'」的残页'
+    notice('异界法师 · '+e.name,hint,2.5)
    }
    work(site,e,plans.get(site),dt)
   }
@@ -74534,6 +74889,8 @@ const mageHunt=(()=>{
   const site=sites[e.shrine]
   if(!site||site.dead)return
   site.dead=true;actors.delete(site);plans.delete(site)
+  // Campaign loot handles co-op blessings. Do not fly a page to the book.
+  if(s.coop)return
   mageVis.defeat(e)
   const name=mageLeaves.award(e)
   if(!name)return
@@ -74878,6 +75235,21 @@ const river=(()=>{
 })()
 
 ;
+// Public build: the two test modes, their actors and draft logic are not shipped.
+const trials=Object.freeze({
+ enabled:false,key:()=>false,start:()=>false,
+ hallButtons(root){
+  for(const [id,name] of [['coop','合作战役'],['arena','竞技场']]){
+   const b=document.createElement('button')
+   b.className='trialGate sealed';b.id='start'+id;b.disabled=true
+   b.title='尚未开放';b.setAttribute('aria-label',name+' · 尚未开放')
+   b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#a28465" d="M6 11V5h2V3h8v2h2v6h-3V6H9v5z"/><path fill="#dca05c" d="M4 10h16v11H4z"/><path fill="#ffdf98" d="M4 10h16v2H4zM4 12h2v7H4z"/><path fill="#473444" d="M10 13h4v3h-1v2h-2v-2h-1z"/></svg><span>'+name+'</span><small>未开放</small>'
+   root.appendChild(b)
+  }
+ }
+})
+
+;
 // The last three prizes are candidates. Only one can enter a deployment.
 const campaign=(()=>{
  const hunts=typeof mageHunt==='undefined'?null:mageHunt
@@ -75002,7 +75374,7 @@ const campaign=(()=>{
    if(!s.infinite){
     const scale=durability(p.x,p.z)
     const rankHP=rank==='boss'?1.52:rank==='elite'?(s.elites?1.97:1.82):1
-    e.max=e.hp=Math.round(e.max*scale*rankHP)
+    e.max=e.hp=Math.round(e.max*scale*rankHP*(s.coop&&s.threat===0?1.2:1))
    }
    e.home={x:e.x,z:e.z};e.engaged=angry;e.plan=generator()*tau
   }
@@ -75010,18 +75382,41 @@ const campaign=(()=>{
  }
  function formation(center,list,angry=false,pack=null){
   const a=pack?pack.angle:angle(center,player)
+  // Keep a patrol's slots stable across unloads and casualties. Larger
+  // groups advance in two staggered files, with room between their tips.
+  // Local variation never consumes the world, loot or spell RNG streams.
+  const loose=!s.infinite&&list.length>1,files=loose&&list.length>=6
+  const phase=center.x*.73+center.z*.37+a
   let front=0,rear=0
   for(let i=0;i<list.length;i++){
    const member=list[i],role=member.role
+   const line=role===1||role===4||role===6||role===7||role===8,index=line?rear++:front++
    if(member.hp===0||member.active)continue
-   const line=[1,4,6,7,8].includes(role),index=line?rear++:front++
-   const shift=index===0?0:Math.ceil(index/2)*(index%2?-1:1)*2.08
-   const q=polar(polar(center,a,line?-2.3:.81),a+pi/2,shift)
+   let shift=Math.ceil(index/2)*(index%2?-1:1)*(loose?2.85:2.08)
+   let depth=line?-2.3:.81
+   if(loose){
+    const jitter=sin(phase+i*2.4),side=index%2?-1:1
+    if(files){
+     const column=index>>1
+     shift=side*((column%2?4.46:1.57)+(line?.27:0)+(column>1?1.02:0))
+     depth+=(line?-1:1)*(column>1?3.35:column?.75:.10)
+     if(column>=4){shift=(index-8)*2.8;depth=line?1.65:-1.65}
+    }else{
+     if(line)shift+=.66
+     depth+=index%2?.67:-.22
+    }
+    shift+=jitter*.22;depth+=.36*cos(phase+i*2.4)
+   }
+   const q=polar(polar(center,a,depth),a+pi/2,shift)
+   if(loose&&!withinWorld(q,1.5)){q.x=worldCoord(q.x,1.5);q.z=worldCoord(q.z,1.5)}
    if(!withinWorld(q,1.5)||dist(q,player)<4)continue
    const e=spawnUnit(q,roles[role],'',angry,role)
    if(!e)continue
+   if(loose)e.approachSide=clamp(shift/4,-1,1)
    if(pack){
     e.member=member;member.active=true
+    // Nearby patrols turn together instead of walking through one another.
+    if(loose)e.plan=pack.angle+.31*sin(phase+i*2.4)
     if(member.hp!=null){e.max=member.max;e.hp=member.hp;e.savedByBell=!!member.savedByBell}else member.max=e.max
    }
   }
@@ -75069,13 +75464,16 @@ const campaign=(()=>{
   if(e.engaged)return
   for(const f of foes)if(f.hp>0&&!f.mindControlled&&dist(e,f)<7+s.alert*.8){f.engaged=true;f.lost=0}
  }
- function deploy(theme,seed=Math.floor(Math.random()*4294967296),training=false,memory=null){
+ function deploy(theme,seed=Math.floor(Math.random()*4294967296),training=false,memory=null,kind=null){
+  if(kind&&(!trials.enabled||!['coop','arena'].includes(kind)))return false
   if(archive.pending&&!training)return settle(archive.pending)
   if(!Number.isInteger(theme)||theme<1||theme>10||theme===10&&!earthMosaic.unlocked(archive.worlds))return false
   if(theme===10)earthMosaic.reset(seed)
   atlas.hide();atlas.skin(theme)
   earthBook.reset(!training&&archive.saved.includes(memory)?[memory]:[])
   s=makeState(theme,seed)
+  if(kind)trials.setup(s,kind)
+  else if(typeof document!=='undefined'&&document.body?.dataset)delete document.body.dataset.trial
   if(training)s.demo=true
   resetField()
   if(training){
@@ -75083,11 +75481,15 @@ const campaign=(()=>{
    running=true;demo.setup(s);earthMusic.play(3);render()
    return
   }
-  hunts?.plan(s,spawnUnit)
+  if(!s.arena)hunts?.plan(s,spawnUnit)
   earthLand.reset(theme,seed,s.clear);earthFoes.reset(theme,seed);earthWeather.reset(theme,seed);earthRadar.reset()
   if(typeof river!=='undefined')river.reset(true)
   player.safe=2.25;player.yaw=.25
   legions.reset()
+  if(kind)trials.place(s)
+  if(s.arena){
+   earthMusic.play(theme);render();trials.preview(s);return
+  }
   if(!s.infinite){
    for(const c of s.camps){
     patrols.push({x:c.x,z:c.z,angle:angle(c,player),team:[2,1,4,7,3,0].map(role=>({role}))})
@@ -75097,6 +75499,7 @@ const campaign=(()=>{
    for(let j=0;j<6;j++)group(polar(player,j*tau/6,range(17,26)),5,true)
   }
   running=true;earthMusic.play(theme);sound('start')
+  if(s.coop){render();trials.preview(s);return}
   if(s.infinite){
    s.spawnTime=2.8;s.alert=2;level=2
    for(let j=0;j<2;j++)spawnUnit(polar(player,j*pi,24),'b','elite',true)
@@ -75156,6 +75559,7 @@ const campaign=(()=>{
   }
  }
  function reward(isMagic,rarity,region=s.region){
+  if(s.coop)return trials.bless(s,rarity)
   const type=isMagic?'magic':'logic'
   const line=earthDrop.draw(region,type,rarity,lootRandom(),null,isMagic&&!materials.magic)
   // A completed tier never upgrades to the next tier as a side effect.
@@ -75174,7 +75578,7 @@ const campaign=(()=>{
   s.xp+=points
   while(s.lv<21&&s.xp>=s.goal){
    s.xp-=s.goal;s.lv++;s.goal=growth.goal(s.lv)
-   s.power=growth.power(s.lv)
+   s.power=growth.power(s.lv)+(s.addPower||0)
    if(player.hp>0)player.hp=Math.min(hpCap(),player.hp+8)
    player.mp=Math.min(manaCap(),player.mp+20)
    wave(player,0xffdc6a,3,.59,true);sound('chain')
@@ -75183,6 +75587,8 @@ const campaign=(()=>{
   if(s.lv===21)s.xp=s.goal
  }
  function defeat(e){
+  if(s?.arena)return
+  if(s?.coop&&e.codex)scatter(e,'magic',1,'elite')
   if(!s)return
   if(s.demo){demo.down(e);return}
   if(e.member){e.member.hp=0;e.member.active=false}
@@ -75202,7 +75608,7 @@ const campaign=(()=>{
     s.nextLeadAt=time+1.1
    }else{
     s.bossDown=true;s.bossActive=false
-    notice('世界王已击败','拾取金色封印　·　可在暂停菜单选择自由探索',3.8)
+    notice('世界王已击败',s.coop?'拾取金色封印　·　与澜前往金色法阵':'拾取金色封印　·　可在暂停菜单选择自由探索',3.8)
    }
   }else if(!e.codex){
    s.fieldKills=(s.fieldKills||0)+1
@@ -75296,6 +75702,7 @@ const campaign=(()=>{
   group(p,boss?6+step:s.elites?6:4,true)
  }
  function startRitual(){
+  if(s?.arena)return
   if(mode!=='field'||s.demo||!ready()||s.ritual||dist(player,s.site)>5||player.hp<=0)return
   s.travel=false;s.ritual=true;s.spawnTime=0;s.pulse=0
   player.mp=manaCap();player.hp=Math.min(hpCap(),player.hp+38);player.safe=2
@@ -75352,6 +75759,7 @@ const campaign=(()=>{
  }
  function tick(dt){
   if(s?.demo){demo.tick(dt);return}
+  if(s?.arena)return trials.arenaTick(s,dt)
   if(!s||player.hp<=0||test&&s.lab)return
   if((refresh-=dt)<=0){refresh=.48;population()}
   if(!s.infinite){
@@ -75361,15 +75769,18 @@ const campaign=(()=>{
    if(fighting)for(const e of foes)if(e.rank&&e.rank!=='mage'&&e.hp>0)escort(e)
   }
   hunts?.update(s,dt)
+  if(player.hp<=0)return
+  if(s.coop&&!s.travel)companion.tick(s,dt)
   loot(dt)
   if(!s.travel&&(s.alert>0||s.infinite||s.ritual))earthWeather.tick(dt)
+  if(player.hp<=0)return
   if(player.hurt>0)s.quiet=0;else s.quiet+=dt
   if(s.quiet>5)player.hp=Math.min(hpCap(),player.hp+dt*1.35)
   if(s.travel){for(const e of foes)e.vx=e.vz=0;return}
   if(s.infinite)endless(dt)
   else if((s.alert>=2||s.ritual)&&(s.spawnTime-=dt)<=0){
    reinforce()
-   s.spawnTime=s.ritual?2:[0,0,23,20,18,16][s.alert]
+   s.spawnTime=(s.ritual?2:[0,0,23,20,18,16][s.alert])*(s.coop&&s.threat===1?.75:1)
   }
   if(s.ritual&&dist(player,s.site)<=6.5&&player.hp>0){
    s.progress=Math.min(1,s.progress+dt/24)
@@ -75392,12 +75803,15 @@ const campaign=(()=>{
   }
  }
  function resumeBook(){
+  if((s?.arena||s?.coop)&&!s.locked)return trials.preview(s)
   overlay.hidden=true;overlay.innerHTML='';shiftMode('field');running=true
   pointer.live=false;refreshBelt();render()
  }
  function draw(){
   if(!s)return
   if(s.demo){demoStreet.draw();zombies.draw();demo.draw();return}
+  if(s.arena)return trials.drawArena(s)
+  if(s.coop)companion.draw(s)
   earthProps.draw(s);hunts?.draw(s);if(typeof river!=='undefined')river.draw();shardFx.draw();if(!s.travel){legions.draw();earthWeather.draw()}
  }
  function objectiveText(){
@@ -75407,8 +75821,8 @@ const campaign=(()=>{
   if(ready())return s.travel?'自由探索 · 可随时前往法阵':'前往金色法阵 · 仪式可选'
   if(missing.length)return '拾取金色封印'
   if(!s.opened&&!stats.kills)return '击败巡逻兵　·　搜寻宝箱'
-  if(!s.infinite&&!s.camps[0].id&&s.mages?.some(v=>!v.dead&&dist(v,player)<75))return '追踪紫色书页 · 夺取法术'
-  if(!s.alert&&stats.kills<3)return '拾取碎片　·　改写法术'
+  if(!s.infinite&&!s.camps[0].id&&s.mages?.some(v=>!v.dead&&dist(v,player)<75))return s.coop?'追踪异界法师 · 获得祝福':'追踪紫色书页 · 夺取法术'
+  if(!s.alert&&stats.kills<3)return s.coop?'收集祝福　·　追踪精英':'拾取碎片　·　改写法术'
   if(s.bossActive)return '清除 '+earthFoes.info(s.theme).k
   const i=s.elites
   if(s.camps[i]?.id)return '击败精英　'+i+' / 2'
@@ -75418,12 +75832,14 @@ const campaign=(()=>{
  function hud(){
   if(!s)return
   if(s.demo){demo.hud();return}
+  if(s.arena)return trials.status(s)
+  if(s.coop)companion.hud(s)
   earthRadar.draw(s);hunts?.hud(s)
   if(typeof river!=='undefined')river.hud()
   const leaves=hunts?mageLeaves.count():0
   const target=$('#fieldAction'),at=!s.infinite&&dist(s.site,player)<=5
   target.hidden=!(at&&!s.ritual&&ready())
-  const id=[s.theme,s.seals,s.xp,s.lv,s.travel,s.alert,objectiveText(),materialTotal(),newInk,leaves].join()
+  const id=[s.theme,s.seals,s.xp,s.lv,s.travel,s.alert,objectiveText(),materialTotal(),newInk,leaves,s.buffCount].join()
   if(id!==lastGoal){
    lastGoal=id
    $('#status b').textContent='法强 +'+Math.round(s.power*100)+'%'
@@ -75437,6 +75853,8 @@ const campaign=(()=>{
    $('#learned').textContent=leaves?'待研读残页 × '+leaves:newInk?'新 · '+(s.latest||'点击改写'):'点击改写法术'
    $('#learned').style.color=leaves?'#f7c6ff':newInk?rarities[s.latestGrade||0].color:''
    $('#openBook').classList.toggle('unread',newInk)
+   $('#openBook').setAttribute('aria-label',s.coop?'查看本次祝福与法术':'随时改写魔法书')
+   if(s.coop)$('#learned').textContent='祝福 × '+s.buffCount+' · 查看'
   }
   const [x,y]=s.site?pos(s.site.x,s.site.z,3.6):[-1,-1]
   if(x>10&&x<W-10&&y>0&&y<H&&!s.ritual)textAt(x,y,ready()?'仪式之地':'封印  '+s.seals+' / 3','#ffe59b',clamp(unit*.72,13,19))
@@ -75452,6 +75870,7 @@ const campaign=(()=>{
   }
  }
  function record(){
+  if(s.coop||s.arena)return
   if(s.infinite)return
   const pool=Array.from(foundLines,line=>line.key)
   archive.pending=deal({pool,theme:s.theme,kills:stats.kills,lv:s.lv,opened:s.opened,seconds:Math.round(time)})
@@ -79676,6 +80095,7 @@ function makePortalHall({data,memo,action,enter}){
  root.id='hall';root.setAttribute('aria-label','碎星法师 · 九界远征')
  root.innerHTML='<div id="hallTip" role="status"></div><button id="quickGates" aria-pressed="false"><i>✦</i><span>快速到达</span><kbd>Tab</kbd></button><div id="implements" hidden></div><div id="ways" hidden></div><div id="through"></div>'
  overlay.appendChild(root)
+ trials.hallButtons(root,action)
  const tip=$('#hallTip'),quick=$('#quickGates'),ways=$('#ways'),items=$('#implements')
  const step=tau/10,dirs=earths.slice(1).map(({id,name,gold})=>{
   const a=(id-1)*step,dx=sin(a),dz=-cos(a)
@@ -80208,6 +80628,7 @@ const cinema=(()=>{
    const action=id=>{
     if(!hall)return
     if(id==='openLedger')menu('ledger')
+    else if(id==='coop'||id==='arena'){dispose();trials.start(id)}
     else if(id==='openOptions')menu('options')
     else if(id==='startJourney'){dispose();campaign.home()}
     else if(id==='startDemo'){dispose();demo.start()}
@@ -81227,18 +81648,19 @@ const sight=(()=>{
  function draw(){
   if(mode!=='field'||player.hp<=0){hide();return}
   const held=Array.from(holds.values()).at(-1)
-  const i=chanting?.slot??held??(now<until?slot:0)
+  const thumb=touchAim&&!touchAim.held?touchAim:null
+  const i=thumb?.i??chanting?.slot??held??(now<until?slot:0)
   const m=spells[i]
-  if(!m||!over&&!chanting)return
-  const q=chanting?.aim||direction(i)
+  if(!m||!over&&!chanting&&!thumb)return
+  const q=thumb?(thumbTarget(thumb)||direction(i)):chanting?.aim||direction(i)
   const lock=q.heart?core:q.id!=null&&alive(q)?q:null
-  const charging=!!chanting,remaining=charging?0:Math.max(0,cool[i])
+  const charging=!!chanting&&!thumb,remaining=charging?0:Math.max(0,cool[i])
   const low=!charging&&player.mp+.001<baseMana(m)
   const color=cssColor(magicColor(m))
   const c=low?'#68caff':remaining?'#e1d5db':color
   const power=charging?.97:remaining||low?.43:.81
   ctx.save();ctx.lineJoin='round'
-  if(pointer.live&&over||charging)project(m,q,c,lock,power)
+  if(pointer.live&&over||charging||thumb)project(m,q,c,lock,power)
   ctx.restore()
   if(!over)return
   face.style.opacity=time-hitAt<.16?'.79':'1'
@@ -81280,10 +81702,10 @@ const impactLab = test ? {
 
 ;
 const pointer={x:0,y:0,live:false,finger:null},down=new Set(),holds=new Map(),stick={x:0,z:0,id:null}
-let queued=null
+let queued=null,touchAim=null,explainThumb=touch
 function clearInput(){
  if(pointer.finger!==null){pointer.finger=null;pointer.live=false}
- queued=null;down.clear();holds.clear();stick.x=stick.z=0;stick.id=null;$('#stick i').style.transform=''
+ cancelSkill();queued=null;down.clear();holds.clear();stick.x=stick.z=0;stick.id=null;$('#stick i').style.transform=''
 }
 function movement(){
  const x=stick.x+Number(bindings.held('right',down))-Number(bindings.held('left',down))
@@ -81296,7 +81718,7 @@ function jump(){
 }
 function activate(){if(!test){SFX.unlock();WarAudio.unlock()}}
 function toggleMute(){muted=!muted;SFX.mute(muted);WarAudio.mute(muted);activate();soundIcon();remember();earthMusic.adjust();if(muted)keyAudio.stop();else keyAudio.play('toggle')}
-function startSlot(i,id){
+function startSlot(i,id,fixed=null){
  if(mode!=='field'||demo.phase==='win')return
  sight.select(i)
  holds.set(id,i)
@@ -81304,14 +81726,15 @@ function startSlot(i,id){
   if(spells[i].form==='dash'&&cool[i]<=0&&player.mp>=baseMana(spells[i])){
    player.mp=Math.min(manaCap(),player.mp+baseMana(spells[chanting.slot]))
    cool[chanting.slot]=0;chanting=null;queued=null;if(!test)WarAudio.cancel()
-  }else{queued={i,until:time+.38};return}
+  }else{queued={i,fixed,until:time+.38};return}
  }
- cast(i)
+ cast(i,fixed)
 }
 addEventListener('keydown',e=>{
  const k=e.code
  if(e.ctrlKey||e.metaKey||e.altKey)return
  if(cinema.key(e))return
+ if(trials.key(e))return
  if(campaign.data?.demo&&demo.key(e))return
  if(mode==='movie'&&['Escape','Space','Enter'].includes(k)){e.preventDefault();if(!e.repeat)endExtinction();return}
  if(e.target.tagName==='INPUT'&&k!=='Escape'&&!(k==='Tab'&&bindings.matches('book',k)))return
@@ -81346,11 +81769,35 @@ stage.onpointerdown=e=>{
 stage.onmousedown=e=>{if(e.buttons===3)startSlot(e.button===2?2:0,'extra'+e.button)}
 addEventListener('mouseup',e=>{holds.delete('extra'+e.button);if(e.buttons)for(let [k,s] of holds)if(typeof k==='number'&&s===(e.button===2?2:0))holds.delete(k)})
 stage.onpointermove=e=>{if(e.pointerType!=='touch'||holds.has(e.pointerId))point(e)}
-// A skill button keeps implicit touch capture after a drag leaves the belt.
-// A tap on the button alone still uses the automatic target.
-addEventListener('pointermove',e=>{
- if(e.target!==stage&&e.pointerType==='touch'&&holds.has(e.pointerId)&&document.elementFromPoint(e.clientX,e.clientY)===stage)point(e)
-})
+// Short tap auto-targets. Dragging uses the direction from the initial thumb
+// contact, so the aiming area doesn't need to extend to the edge of the map.
+function cancelSkill(){
+ if(touchAim)touchAim.button.classList.remove('aiming')
+ touchAim=null
+}
+function pressSkill(i,e){
+ if(e.pointerType!=='touch')return startSlot(i,e.pointerId)
+ if(mode!=='field'||touchAim||demo.phase==='win')return
+ const button=e.currentTarget
+ touchAim={i,button,id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dz:0,drag:false,since:performance.now()}
+ button.setPointerCapture(e.pointerId)
+ button.classList.add('aiming')
+ sight.select(i)
+}
+function aimMove(e){
+ const a=touchAim
+ if(!a||e.pointerId!==a.id||a.held)return
+ const x=e.clientX-a.x,z=(e.clientY-a.y)*1.24,n=hypot(x,z)
+ a.drag=n>9
+ if(a.drag){
+  const reach=clamp((n-7)*.29,2,26)
+  a.dx=x*reach/n;a.dz=z*reach/n
+ }
+}
+function thumbTarget(a){
+ return a.drag?{x:player.x+a.dx,z:player.z+a.dz}:null
+}
+addEventListener('pointermove',aimMove)
 addEventListener('pointerdown',activate)
 addEventListener('contextmenu',e=>e.preventDefault())
 $('#jump').onpointerdown=e=>{activate();jump()}
@@ -81359,9 +81806,17 @@ function stickMove(e){
  const r=$('#stick').getBoundingClientRect(),dx=e.clientX-r.x-r.width*.5,dz=e.clientY-r.y-r.height*.5,n=Math.max(r.width*.33,hypot(dx,dz))
  stick.x=dx/n;stick.z=dz/n;$('#stick i').style.transform='translate('+stick.x*r.width*.28+'px,'+stick.z*r.width*.28+'px)'
 }
-$('#stick').onpointerdown=e=>{stick.id=e.pointerId;$('#stick').setPointerCapture(e.pointerId);stickMove(e)}
+$('#stick').onpointerdown=e=>{if(stick.id!==null)return;stick.id=e.pointerId;$('#stick').setPointerCapture(e.pointerId);stickMove(e)}
 $('#stick').onpointermove=stickMove
 function released(e){
+ if(touchAim?.id===e.pointerId){
+  const a=touchAim
+  if(e.type==='pointerup'&&!a.held){
+   aimMove(e)
+   startSlot(a.i,a.id,thumbTarget(a))
+  }
+  cancelSkill()
+ }
  holds.delete(e.pointerId)
  if(stick.id===e.pointerId){stick.x=stick.z=0;stick.id=null;$('#stick i').style.transform=''}
  if(e.pointerId===pointer.finger){
@@ -81374,7 +81829,8 @@ function released(e){
 }
 addEventListener('pointerup',released);addEventListener('pointercancel',released)
 addEventListener('blur',()=>{clearInput();if(mode==='field'&&running&&!test)pause()})
-addEventListener('resize',()=>{resize();render()})
+addEventListener('resize',()=>{if(touch)clearInput();resize();render()})
+addEventListener('message',e=>{if(e.source===parent&&e.data==='sigil:turned')clearInput()})
 addEventListener('wheel',e=>{
  if(mode!=='field'||e.ctrlKey||e.target.closest?.('#radarPanel'))return
  e.preventDefault()
@@ -81382,6 +81838,16 @@ addEventListener('wheel',e=>{
  lens()
 },{passive:false})
 function tick(dt){
+ if(explainThumb&&mode==='field'&&!campaign.data?.demo&&running){
+  explainThumb=false
+  const tip=document.createElement('div');tip.id='thumbHint'
+  tip.textContent='点按自瞄 · 拖动定向 · 长按连发'
+  tip.addEventListener('animationend',()=>tip.remove(),{once:true})
+  $('#hud').appendChild(tip)
+ }
+ if(touchAim&&!touchAim.drag&&!touchAim.held&&performance.now()-touchAim.since>350){
+  touchAim.held=true;startSlot(touchAim.i,touchAim.id)
+ }
  if(mode==='movie'){
   endTime+=dt
   if(endTime>=14.5)endExtinction()
@@ -81392,6 +81858,8 @@ function tick(dt){
  if((noticeTime-=dt)<=0)$('#toast').hidden=true
  if((readTime-=dt)<=0)$('#readout').hidden=true
  const p=player
+ if(p.hp<=0&&campaign.data?.arena)return trials.endRound(campaign.data)
+ if(p.hp<=0&&campaign.data?.coop)companion.rescue(campaign.data)
  if(p.hp<=0){if(campaign.data?.demo)return demo.recover();deadTime+=dt;if(deadTime>.6)result(false);return}
  let v=demo.phase==='win'?{x:0,z:0}:movement()
  p.speed=hypot(v.x,v.z)
@@ -81399,7 +81867,7 @@ function tick(dt){
  if(!running)return
  time+=dt;p.mp=Math.min(manaCap(),p.mp+dt*(9+(campaign.data?.regen||0)));p.safe-=dt;p.hurt=Math.max(0,p.hurt-dt);p.attack=Math.max(0,p.attack-dt*3.5)
  if((p.ward-=dt)<=0)p.shield=0
- for(let i=0;i<3;i++)cool[i]=Math.max(0,cool[i]-dt)
+ for(let i=0;i<3;i++)cool[i]=Math.max(0,cool[i]-dt*(campaign.data?.recovery||1))
  if(chanting){
   const c=chanting,m=spells[c.slot],color=magicColor(m)
   steerChant(c)
@@ -81409,11 +81877,11 @@ function tick(dt){
   if(c.t<=0){chanting=null;cool[c.slot]=bill(m).cooldown;releaseSpell(c.slot,c.aim)}
  }
  if(queued&&queued.until<time)queued=null
- if(queued&&!chanting&&cool[queued.i]<=0){cast(queued.i);queued=null}
+ if(queued&&!chanting&&cool[queued.i]<=0){cast(queued.i,queued.fixed);queued=null}
  for(const i of Array.from(holds.values()).reverse())cast(i)
  if(mode!=='field')return
  if(typeof river!=='undefined')river.tick(dt)
- const stride=dt*6.35*(p.haste>0?1.6:1)*(1+(campaign.data?.stride||0))
+ const stride=dt*6.35*(p.haste>0?1.6:1)*(1+(campaign.data?.stride||0))*(campaign.data?.coop&&campaign.data.boon===2?1.15:1)
  if(p.slow>0)p.slow=Math.max(0,p.slow-dt)
  if(p.haste>0)p.haste=Math.max(0,p.haste-dt)
  walk(p,v.x*stride,v.z*stride)
@@ -81455,6 +81923,7 @@ function paintMarks(){
  }
  if(player.shield>0){const [x,y]=pos(player.x,player.z,player.y+1.1);trace(x,y,unit*1.68,'#78faff',3,.18)}
  let hovered=null,best=Infinity
+ const trackHover=pointer.live&&!touch&&stage.matches(':hover')
  for(const e of foes){
   if(Math.abs(e.x-cx)>span*aspect*.68+7||Math.abs(e.z-cz)>span)continue
   if(e.codex)continue
@@ -81462,7 +81931,7 @@ function paintMarks(){
   const [x,y]=pos(e.x,e.z,king?5.2:e.k==='b'?3.85:e.k==='o'?5.65:3.04)
   const width=clamp(unit*(king?3.6:e.k==='b'?1.38:1.04),21,160)
   if(x<8||y<4||x>W-8||y>H-6||e.hp<=0)continue
-  if(pointer.live&&!touch&&stage.matches(':hover')){
+  if(trackHover){
    const nearness=hypot(x-pointer.x,y+unit*.95-pointer.y)
    if(nearness<best&&nearness<Math.max(26,unit*1.33)){best=nearness;hovered={e,x,y}}
   }
@@ -81473,15 +81942,15 @@ function paintMarks(){
    ctx.fillStyle='#ffffff59';ctx.fillRect(x-width/2,y-1,width*e.hp/e.max,1)
    if(king)textAt(x,y-7,e.name, '#ffdf7f',16)
   }
-  const [u,v]=pos(e.x,e.z,.08)
   if(e.wind>0&&waveTarget(e)===player){
+   const [u,v]=pos(e.x,e.z,.08)
    if(e.k==='a'){
     ctx.beginPath();ctx.moveTo(u,v);ctx.lineTo(...pos(e.x+sin(e.lock)*14,e.z+cos(e.lock)*14,.25));ctx.strokeStyle='#e6234dab';ctx.lineWidth=3;ctx.setLineDash([8,9]);ctx.stroke();ctx.setLineDash([])
    }else{
     trace(u,v,unit*e.radius,'#fa3636',2,.12);trace(u,v,unit*e.radius*(1-e.wind/e.span),'#ff6534',2,.15)
    }
   }
-  if(e.ice>0){trace(u,v,unit*(e.r+.41),'#9efaff',2,.17);textAt(x,y-5,'❄','#adfcff',19)}
+  if(e.ice>0){const [u,v]=pos(e.x,e.z,.08);trace(u,v,unit*(e.r+.41),'#9efaff',2,.17);textAt(x,y-5,'❄','#adfcff',19)}
  }
  if(hovered&&!hovered.e.rank){
   const {e,x,y}=hovered
@@ -81546,4 +82015,5 @@ else{
  requestAnimationFrame(run)
 }
 
-})();</script></body></html>
+})();
+}</script></body></html>
