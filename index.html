@@ -2489,6 +2489,56 @@ body:is([data-tutorial=altar],[data-tutorial=win]) #hud #readout{display:none}
  #bindingsPanel[open]{animation:bindRaise .22s ease-out}
  @keyframes bindRaise{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
 }
+
+/* Reuse the editor's voxel keys, paper stock and live workbench. */
+#overlay.bookMode .tome>header button#mageLeaves{
+ background:#fac75b;color:#46251f;padding:0 14px;white-space:nowrap;
+ font-weight:bold;text-shadow:0 1px #ffe59f;gap:7px
+}
+#overlay.bookMode .tome.voxelEditor>header button#mageLeaves.veReady{background:none;color:#46251f}
+#mageLeaves b{font:700 18px Georgia}
+.tome .leafLoan{color:#7c4430;font-weight:700;font-size:14px;line-height:1.6;padding:6px 8px;background:#e6bc7254;border-left:3px solid #b67536}
+.readingLeaf .leafLoan{margin-bottom:14px}
+.readingLeaf>header,.readingLeaf>footer{color:#ffe9b7}
+.readingLeaf>header strong{letter-spacing:.09em}
+.readingLeaf #leaveLeaf,.readingLeaf .leafActions button{padding:6px 16px;font-weight:bold;color:#fff1c3}
+.readingLeaf .leafActions{display:flex;gap:12px;flex:none}
+.readingLeaf .leafActions button{font-size:17px;min-height:43px}
+.readingLeaf .leafNote{max-width:52em;font-size:15px;line-height:1.6}
+.leafShelf{display:flex;gap:10px;overflow-x:auto;scrollbar-width:thin;padding:12px}
+.leafShelf [data-leaf]{flex:0 0 auto;padding:10px 15px;gap:12px;color:#ffebc4;text-align:left}
+.leafShelf [data-leaf][aria-pressed=true]{color:#432022;text-shadow:none}
+.leafShelf small,.leafStudies small{display:block;font-size:13px;margin-top:4px}
+.leafShelf .gem,.readingLeaf .pageHead .gem{width:40px;height:40px;flex:none}
+.readingLeaf .pageHead{gap:10px;font-size:clamp(19px,2vw,27px)}
+.readingLeaf .pageHead small{margin-left:auto;color:#8c5336;font-size:14px}
+.readingLeaf .leafText :is(.vCopy,.vMenu,.vAdd,.vGrip,#mainInfo){display:none}
+.readingLeaf .leafText :is(.vWord,button){pointer-events:none}
+.readingLeaf .leafText .vWord:after{display:none}
+.readingLeaf .leafPrice{display:flex;justify-content:space-between;flex-wrap:wrap;color:#844723;padding:12px 0 20px;margin-top:auto;font-size:14px;font-weight:700}
+.readingLeaf .leafPrice span{display:flex;align-items:center;gap:5px}
+.readingLeaf .leafPrice span:first-child{color:#255989}
+.readingLeaf #parchment>h3{margin:4px 0 12px}
+.leafStudies{display:grid;gap:9px;padding:4px 8px}
+.leafStudies [data-learn]{display:block;text-align:left;padding:12px 14px;color:#4c2c24}
+.leafStudies [data-learn] em{font-style:normal;font-size:14px}
+.leafStudies [data-learn][aria-pressed=true]{outline:3px solid #aa531f!important;outline-offset:1px}
+@media(max-width:1100px){
+ .tome header:has(#mageLeaves) .logo{display:none}
+}
+@media(max-width:820px),(max-height:515px){
+ #overlay.bookMode .tome.readingLeaf>footer{flex-direction:column;gap:5px;padding:8px 4vw 12px;position:sticky;bottom:0}
+ .readingLeaf>footer .grow{display:none}
+ .readingLeaf .leafNote{font-size:13px;text-align:center}
+ .readingLeaf .leafActions button{font-size:15px;padding:6px 10px}
+ .tome header:has(#mageLeaves) .grow{flex:1}
+ .leafShelf{padding:8px}
+ .leafShelf [data-leaf]{font-size:14px;padding:7px 11px}
+ .readingLeaf .pageHead small{font-size:12px}
+ .readingLeaf .leafPrice{font-size:12px;padding:7px 0 16px}
+ .readingLeaf .leafPrice svg{display:none}
+ #overlay.bookMode .tome>header button#mageLeaves{padding:0 8px;gap:3px}
+}
 </style><!-- UnifrakturCook Bold
 Copyright (c) 2010, j. 'mach' wust, with Reserved Font Name UnifrakturCook.
 Copyright (c) 2009, Peter Wiegel.
@@ -61349,30 +61399,34 @@ function defaults(){
   {id:'first-ice',name:'冻结',school:'evocation',element:'ice',form:'arrow',body:[]}
  ]
 }
-function validTree(body){
+function validTree(body,known=unlocked){
  if(!Array.isArray(body))return false
  for(const n of body){
   if(!n||typeof n!=='object')return false
   switch(n.type){
    case 'act':
-    if(!unlocked(acts,n.act)||!unlocked(places,n.at))return false
+    if(!known(acts,n.act)||!known(places,n.at))return false
     break
    case 'wait':if(!Number.isFinite(n.seconds)||n.seconds<.1||n.seconds>10)return false;break
    case 'if':case 'third':
-    if(n.type==='if'?!unlocked(tests,n.test):!unlocked(grammar,'third')||!Number.isInteger(n.every)||n.every<2||n.every>12)return false
-    if(!validTree(n.yes)||!validTree(n.no))return false
+    if(n.type==='if'?!known(tests,n.test):!known(grammar,'third')||!Number.isInteger(n.every)||n.every<2||n.every>12)return false
+    if(!validTree(n.yes,known)||!validTree(n.no,known))return false
     break
    case 'repeat':case 'until':
-    if(!unlocked(grammar,n.type)||!Number.isInteger(n.times)||n.times<1||n.times>12)return false
-    if(n.type==='until'&&!unlocked(tests,n.test))return false
-    if(!validTree(n.body))return false
+    if(!known(grammar,n.type)||!Number.isInteger(n.times)||n.times<1||n.times>12)return false
+    if(n.type==='until'&&!known(tests,n.test))return false
+    if(!validTree(n.body,known))return false
     break
    default:return false
   }
  }
  return true
 }
-const validPage=p=>p&&typeof p.id==='string'&&/^[\w-]+$/.test(p.id)&&typeof p.name==='string'&&unlocked(schools,p.school)&&schools[p.school][3].includes(p.form)&&unlocked(forms,p.form)&&patterns[p.form].slice(1).includes(shapeOf(p))&&(p.school!=='evocation'||unlocked(affinities,p.element))&&validTree(p.body)
+const checkPage=(p,known)=>p&&typeof p.id==='string'&&/^[\w-]+$/.test(p.id)&&typeof p.name==='string'&&known(schools,p.school)&&schools[p.school][3].includes(p.form)&&known(forms,p.form)&&patterns[p.form].slice(1).includes(shapeOf(p))&&(p.school!=='evocation'||known(affinities,p.element))&&validTree(p.body,known)
+function pageKnows(p,dict,id){
+ return unlocked(dict,id)||(typeof mageLeaves!=='undefined'&&mageLeaves.allows(p?.id,dict,id))
+}
+const validPage=p=>checkPage(p,(dict,id)=>pageKnows(p,dict,id))
 let pages=defaults(),spells=pages.slice()
 const resolveSlots=(book,ids)=>ids.map(id=>book.find(p=>p.id===id))
 const totalKnow=()=>lessons().map(l=>l.dict[l.id])
@@ -62716,6 +62770,15 @@ function makeHorde(scene){
     bounds.radius=(e.k==='k'?6.4:large?3.4:2.35)*size+lift*.5
     if(!frustum.intersectsSphere(bounds))continue
    }
+   // mageVis supplies the robed silhouette. Keep the contact shadow here
+   // so it shares the same ground projection as the rest of the horde.
+   if(e.codex&&e.k!=='k'){
+    if(count<capacity){
+     disc.position.set(e.x,.043,e.z);disc.scale.set(.86,.72,1);disc.updateMatrix()
+     shadows.setMatrixAt(count++,disc.matrix)
+    }
+    continue
+   }
    const region=needs?e.earth||2:world,key=training?'undead'+skin:needs?e.k+region:e.k
    const group=groups[key]||create(e.k,key,region,needs?.[key],skin)
    group.seen=now
@@ -63026,7 +63089,7 @@ const earthFoes=(()=>{
    }
   }
   for(const e of foes){
-   if((!e.rank&&e.k!=='k')||e.hp<=0||remain<16)continue
+   if(e.codex||(!e.rank&&e.k!=='k')||e.hp<=0||remain<16)continue
    const boss=e.k==='k',r=Math.max(e.r+.4,boss?2.25:1.34),c=boss?0xff2f48:0xffc326
    arc(e,r,0,tau,.16,c,.13,16)
    for(let j=0;j<4;j++){
@@ -65378,6 +65441,7 @@ function harm(e,d,p,kick=1,allied=false,element=null,power=campaign.data?.power|
  if(!allied&&campaign.data&&d>0){campaign.disturb(e);d=Math.round(d*(1+power))}
  e.engaged=true
  if(e.marked>0)d=Math.round(d*1.5)
+ if(e.codex)d=magecraft.absorb(e,d)
  d=legions.damage(e,d,p);if(d<=0)return
  e.hp=Math.max(e.hp-d,0);e.hurt=.14
  const a=angle(p,e),v=kick*(e.k==='k'?.2:e.k==='b'?.55:e.k==='o'?.68:1)
@@ -65470,6 +65534,7 @@ function enemyTick(e,dt){
  if(e.mindControlled){e.speed=e.mindSpeed||0;return}
  if(e.demo){if(!demo.frozen)zombies.tick(e,dt);return}
  if(!campaign.engage(e,dt))return
+ if(e.codex)return mageHunt.fight(e,dt)
  if(legions.tick(e,dt)||earthFoes.tick(e,dt))return
  const target=waveTarget(e)
  const d=dist(e,target),a=angle(e,target),king=e.k==='k',bow=e.k==='a',big=e.k==='b',orc=e.k==='o'
@@ -65563,6 +65628,7 @@ function repaintModels(){
  if(objective){soul.position.set(core.x,1.6+sin(now*3)*.22,core.z);soul.rotation.y=now}
 }
 function resetField(){
+ if(typeof mageHunt!=='undefined')mageHunt.reset()
  resetElements();resetChrono();resetSummons();resetMind();resetSchools()
  mineralNews.length=0;needHint=materialTotal()===0
  shardFx.reset();spellWake.reset();spellStage.reset();army.reset();serial=0;pointer.live=false
@@ -67344,17 +67410,18 @@ function spend(cost){
  player.mp=Math.max(0,player.mp-cost);return true
 }
 function ruleCondition(id,r){
+ const caster=r.s.caster
  switch(id){
  case 'kill':return r.pre>0&&r.e?.hp<=0
- case 'near':return !!nearest(r.q,4)
+ case 'near':return caster?dist(player,r.q)<4:!!nearest(r.q,4)
  case 'startNear':return !!r.s.startNear
- case 'cold':return r.initial?r.cold:r.e?.ice>0
+ case 'cold':return r.initial?r.cold:caster?magecraft.frozen():r.e?.ice>0
  case 'wet':return r.wet
  case 'burn':return r.burn
  case 'marked':return r.e?.marked>0
  case 'summoned':return liveSummons()>0
  case 'delayed':return timeFactor(r.q)<1
- case 'guarded':return player.shield>0||hasProtection()
+ case 'guarded':return caster?caster.codex.shield>0:player.shield>0||hasProtection()
  case 'souls':return souls.some(s=>dist(s,r.q)<=6)
  case 'wall':return !!r.b
  case 'pack':{
@@ -67362,9 +67429,9 @@ function ruleCondition(id,r){
   for(const f of foes)if(alive(f)&&(f.x-r.q.x)**2+(f.z-r.q.z)**2<25&&++count===2)return true
   return false
  }
- case 'danger':return player.hp<(typeof hpCap==='undefined'?100:hpCap())*.5
- case 'low':return player.mp<30
- case 'full':return player.mp>=(typeof manaCap==='undefined'?100:manaCap())-.001
+ case 'danger':return caster?caster.hp<caster.max*.5:player.hp<(typeof hpCap==='undefined'?100:hpCap())*.5
+ case 'low':return (caster?.codex||player).mp<30
+ case 'full':return caster?caster.codex.mp>=caster.codex.maxMP-.001:player.mp>=(typeof manaCap==='undefined'?100:manaCap())-.001
  case 'dizzy':return r.s.air
  case 'strong':return r.e?.k==='b'||r.e?.k==='k'||r.e?.k==='o'
  case 'heart':return r.heart
@@ -67376,6 +67443,14 @@ function deferRule(record,delay){
  zones.push({kind:'repeat',record,due:time+delay,t:delay})
 }
 function resolveRule(record){
+ if(!record.s.caster)return advanceRule(record)
+ if(record.s.caster.hp<=0)return
+ advanceRule(record)
+ // Damage from simultaneous words shares one hit. Waits and loop yields
+ // resume through resolveRule and get their own impact and dodge check.
+ magecraft.finish(record)
+}
+function advanceRule(record){
  const {stack,s}=record
  let batch=0
  while(stack.length&&mode==='field'){
@@ -67419,7 +67494,7 @@ function resolveRule(record){
    if(node.type==='third'){
     // Nodes are shared by repeated casts of the same saved spell, and are
     // replaced on edit. Reaching this particular node advances only its count.
-    const counts=triggers[s.slot]||(triggers[s.slot]=new WeakMap())
+    const counts=s.caster?.codex.counts||triggers[s.slot]||(triggers[s.slot]=new WeakMap())
     const n=(counts.get(node)||0)+1
     counts.set(node,n%node.every)
     yes=n===node.every;label='第 '+n+' 次'
@@ -67430,7 +67505,10 @@ function resolveRule(record){
    stack.push({list:yes?node.yes:node.no,index:0,label,yes})
    continue
   }
-  if(node.type==='act')runEffect(record,node,top)
+  if(node.type==='act'){
+   if(s.caster)magecraft.effect(record,node)
+   else runEffect(record,node,top)
+  }
  }
  if(record.heart&&mode==='field'&&!s.gen)notice('星核仍在运转','瞄准金色星核，直接施放任意魔法',2.75)
 }
@@ -69658,6 +69736,7 @@ addEventListener('sigil-bindings',syncBindingHints)
 // While the book is open all edits live in a separate draft.
 let library,currentId,beltIds,undoStack=[],redoStack=[],focusName=false,rowRefs=[],blockRefs=[],pane=null
 const paper=()=>library.find(p=>p.id===currentId)
+const writable=(dict,id)=>pageKnows(paper(),dict,id)
 const pageName=p=>p.name.trim()||'未命名魔法'
 const activeSlot=()=>beltIds.indexOf(currentId)
 const bookKey=i=>/^\d$/.test(keys[i])?keys[i]+' 键':keys[i]
@@ -69729,6 +69808,7 @@ function change(fn,tag=''){
 }
 function goPage(id){safely(()=>{currentId=library.some(p=>p.id===id)?id:beltIds[0];rackMode='words';drawBook('turn')})}
 function newPage(clone=false){
+ if(clone&&!checkPage(paper(),unlocked))return
  const item=clone?copyTree(paper()):{school:'evocation',form:'ball',element:'fire',name:'',body:[]}
  item.id=pageId()
  if(clone)item.name=(item.name.slice(0,9)+' 副本').trim()
@@ -69808,6 +69888,7 @@ function drawBook(anim='',reveal){
  for(let el of $$('[data-add]'))el.onclick=()=>addMenu(blockRefs[+el.dataset.block])
  for(let el of $$('[data-row]'))el.onclick=()=>rowMenu(rowRefs[+el.dataset.row])
  for(let el of $$('[data-edit]'))el.onclick=()=>editWord(rowRefs[+el.dataset.line].n,el.dataset.edit,el)
+ if(typeof mageLeaves!=='undefined')mageLeaves.decorate(m)
  dirtyInk()
 }
 function changed(){
@@ -69835,6 +69916,7 @@ function infuse(after){
  if(baseMana(paper())>manaCap()){
   if(!validPage(paper()))return pop('还有未解锁的词条','<p>请先收集对应的碎片。</p>')
   const draft=copyTree(paper())
+  if(spells.some(p=>p.id===draft.id)&&!checkPage(draft,unlocked))return pop('残页只能保留一份','<p>这道咒语仍在使用残页专属词条。请降低起手法力，或先用其他法术替换这枚水晶，再改写残页。</p>')
   if(spells.some(p=>p.id===draft.id)){draft.id=pageId();draft.name=(pageName(draft).slice(0,9)+' 草稿')}
   draft.name=draft.name.trim()||sourceTitle(draft)
   const i=pages.findIndex(p=>p.id===draft.id)
@@ -69895,15 +69977,16 @@ function pop(title,content,select){
  
 }
 function closePick(){
+ if(pane==='leaf')return drawBook('turn')
  const pick=$('#picker');if(!pick)return
  for(const area of pick.parentElement.querySelectorAll('article,header,footer,aside'))area.inert=false
  pick.hidden=true;pick.innerHTML='';pane=null
 }
 function selectWord(dict,selected,title,done){
  if(dict===acts)return effectPicker(selected,done)
- const items=Object.keys(dict).filter(id=>recipeFor(dict,id)).sort((a,b)=>Number(unlocked(dict,b))-Number(unlocked(dict,a)))
+ const items=Object.keys(dict).filter(id=>recipeFor(dict,id)).sort((a,b)=>Number(writable(dict,b))-Number(writable(dict,a)))
  const row=id=>{
-  const [name,_,info]=dict[id],ok=unlocked(dict,id)
+  const [name,_,info]=dict[id],ok=writable(dict,id)
   const price=''
   return `<button data-value="${id}" class="choice ${id===selected?'on':''}" ${ok?'':'disabled'}>${ok?(id===selected?ico('check'):ico('spark')):ico('lock')}<span><b>${esc(name)}</b><small>${esc(ok?info:requirement(dict,id))}</small></span>${ok?price:''}</button>`
  }
@@ -69921,7 +70004,7 @@ function insertStatement({block,index},node){
 }
 function addMenu(dest){
  const option=(kind,text,sub,icon,key)=>{
-  const locked=key&&!unlocked(grammar,key)
+  const locked=key&&!writable(grammar,key)
   return '<button data-kind="'+kind+'" '+(locked?'disabled':'')+'>'+(locked?ico('lock'):icon)+'<span><b>'+text+'</b><small>'+(locked?requirement(grammar,key):sub)+'</small></span></button>'
  }
  const content=option('act','加一个动作','爆炸、诱饵、召唤、汲取法力等',ico('spark'))+option('if','如果 … 否则 …','按条件走不同分支，可继续嵌套',branchGlyph)+option('wait','等待','稍等片刻再继续下一行',hourGlyph)+option('repeat','重复几次','每隔半秒重复一次，点数字修改次数',undoGlyph,'repeat')+option('third','每隔几次','指定次数触发，其余执行另一分支',ico('reset'),'third')+option('until','重复 … 直到 …','条件成立就停止，可调整次数上限',undoGlyph,'until')
@@ -69937,7 +70020,8 @@ function addMenu(dest){
 }
 function pageMenu(){
  const m=paper(),i=library.indexOf(m)
- pop('本页操作',cmd('copy','复制为新魔法','保留原页，修改副本')+cmd('clear','清空效果','保留名称和施法方式')+cmd('reset','恢复初始效果','使用当前原型的初始写法','',!defaults().some(p=>p.form===m.form))+cmd('remove','删除这页',activeSlot()>=0?'先用另一页替换这个装备位':'可通过撤销恢复','',activeSlot()>=0),id=>{
+ const copyable=checkPage(m,unlocked)
+ pop('本页操作',cmd('copy','复制为新魔法',copyable?'保留原页，修改副本':'尚未学会的词条只能在这张残页中使用','',!copyable)+cmd('clear','清空效果','保留名称和施法方式')+cmd('reset','恢复初始效果','使用当前原型的初始写法','',!defaults().some(p=>p.form===m.form))+cmd('remove','删除这页',activeSlot()>=0?'先用另一页替换这个装备位':'可通过撤销恢复','',activeSlot()>=0),id=>{
   if(id==='copy')return newPage(true)
   change(()=>{
    if(id==='remove'){library.splice(i,1);currentId=library[Math.max(i-1,0)].id}
@@ -70035,9 +70119,9 @@ function effectPresentation(id){
 function showWords(m,node=null,el=null){
  rackMode='words'
  markSlot(el)
- const primary=actionsFor(m.school,m).filter(id=>unlocked(acts,id)).slice(0,2)
+ const primary=actionsFor(m.school,m).filter(id=>writable(acts,id)).slice(0,2)
  const lesson=campaign.data?.demo&&demo.phase==='edit'?['split','chain']:[]
- const keys=[...new Set([...lesson,...(node?[node.act]:[]),...earthBook.recentEffects(),...primary,'split','chill','mana','fuse','ward','repel','lure','callWolf','expose','quicken',...Object.keys(acts)])].filter(id=>unlocked(acts,id)).slice(0,8)
+ const keys=[...new Set([...lesson,...(node?[node.act]:[]),...earthBook.recentEffects(),...primary,'split','chill','mana','fuse','ward','repel','lure','callWolf','expose','quicken',...Object.keys(acts)])].filter(id=>writable(acts,id)).slice(0,8)
  const header=trayHeading(m,node?'换掉「'+verbName(node.act)+'」':'再加一个效果',button('allEffects','全部效果 '+ico('arrow'))+(node?button('doneWords',ico('close'),'取消替换'):''))
  const icons={split:'light',fuse:'fire',repel:'wind',chill:'ice',mana:'water',ward:'abjuration',lure:'illusion',callWolf:'conjuration',quicken:'transmutation',expose:'divination',shatter:'ice',chain:'thunder',well:'dark',rain:'fire'}
  const item=id=>{
@@ -70048,7 +70132,7 @@ function showWords(m,node=null,el=null){
  $('#tray').innerHTML=header+'<div class="wordGrid">'+keys.map(item).join('')+hint+'</div>'
  const dest={block:m.body}
  const use=a=>{
-  if(!unlocked(acts,a))return
+  if(!writable(acts,a))return
   if(node){checkpoint();if(localAction(node.act))node.at='here';node.act=a;drawBook('',node);benchPulse('cast')}
   else insertStatement(dest,actNode(a))
  }
@@ -70066,7 +70150,7 @@ function fillRack(m){
   const dict={school:schools,element:affinities,form:forms,shape:forms}[key]
   const options=key==='shape'?choicesFor(m.school,id):key==='school'?schools[id][3]:[id]
   const source=key==='school'?forms:dict
-  const disabled=!options.some(f=>unlocked(source,f))
+  const disabled=!options.some(f=>writable(source,f))
   const fresh=options.some(f=>earthBook.fresh(source,f))
   const line=options.map(f=>recipeFor(source,f)).sort((a,b)=>(a.rarity||0)-(b.rarity||0))[0]
   const type=rarities[line.rarity||0]
@@ -70098,8 +70182,8 @@ function fillRack(m){
    const changed=school?school!==m.school:element?element!==m.element:shape?shape!==shapeOf(m):form!==m.form
    if(changed)change(()=>{
     if(school||element||form)rackMode='words'
-    if(school){m.school=school;m.form=schools[school][3].find(f=>unlocked(forms,f));m.element=school==='evocation'?'fire':null;delete m.shape}
-    if(shape){m.shape=shape;const options=choicesFor(m.school,shape).filter(f=>unlocked(forms,f));if(!options.includes(m.form))m.form=options[0]}
+    if(school){m.school=school;m.form=schools[school][3].find(f=>writable(forms,f));m.element=school==='evocation'?'fire':null;delete m.shape}
+    if(shape){m.shape=shape;const options=choicesFor(m.school,shape).filter(f=>writable(forms,f));if(!options.includes(m.form))m.form=options[0]}
     if(form)m.form=form
     if(element)m.element=element
    })
@@ -70208,9 +70292,9 @@ function buildBody(nodes,depth=0,lead=''){
 }
 function quickIf(m){
  const ex=disciplines[m.school][2]
- if(m.school==='evocation'&&m.element!=='ice'&&unlocked(acts,'split'))return ifNode('kill',[actNode('split')],[actNode(unlocked(acts,'fuse')?'fuse':'repel')])
- if(ex&&unlocked(tests,ex[0])&&unlocked(acts,ex[1])&&unlocked(acts,ex[2])&&unlocked(places,ex[3]||'here'))return ifNode(ex[0],[actNode(ex[1],ex[3])],[actNode(ex[2])])
- return ifNode('near',[actNode('repel')],[actNode(unlocked(acts,'ward')?'ward':'quicken')])
+ if(m.school==='evocation'&&m.element!=='ice'&&writable(acts,'split'))return ifNode('kill',[actNode('split')],[actNode(writable(acts,'fuse')?'fuse':'repel')])
+ if(ex&&writable(tests,ex[0])&&writable(acts,ex[1])&&writable(acts,ex[2])&&writable(places,ex[3]||'here'))return ifNode(ex[0],[actNode(ex[1],ex[3])],[actNode(ex[2])])
+ return ifNode('near',[actNode('repel')],[actNode(writable(acts,'ward')?'ward':'quicken')])
 }
 function verseTools(m){
  return '<div class="vToolbar">'+addButton('root',m.body)+'<button id="fork">'+branchGlyph+'如果…否则…</button><button id="pauseWord">'+hourGlyph+'等待</button></div><div class="vHelp">点彩色词替换，点双页复制，点羽毛笔加条件或重复。</div>'
@@ -70226,7 +70310,7 @@ function duplicateStatement({n,nodes,i}){
  clone.querySelector('.vCopy')?.focus({preventScroll:true})
 }
 function rowMenu({n,nodes,i}){
- const unlock=unlocked(grammar,'until'),fixed=unlocked(grammar,'repeat')
+ const unlock=writable(grammar,'until'),fixed=writable(grammar,'repeat')
  const phrase=n.type==='act'?verbName(n.act):n.type==='wait'?'等待 '+n.seconds+' 秒':n.type==='if'?'如果'+tests[n.test][0]:n.type==='third'?'每触发 '+n.every+' 次':'重复 '+n.times+' 次'
  const outer=n.type==='if'||n.type==='third'||n.type==='repeat'||n.type==='until'
  const items=cmd('wrapIf','如果…否则…','条件成立才做这件事',branchGlyph)+cmd('wrapDelay','延迟','先等待，再执行这句',hourGlyph)+cmd('wrapRepeat','重复',fixed?'多做几次，每次间隔半秒':requirement(grammar,'repeat'),fixed?ico('reset'):ico('lock'),!fixed)+
@@ -70296,7 +70380,7 @@ let heardTrial=null
 function benchTrace(spell,node,label){
  if(!node)heardTrial=null
  if(!test&&heardTrial===spell&&node?.type==='act'&&label===acts[node.act]?.[0])WarAudio.trialStep(node.act,spell.element)
- if(mode!=='book'||spell!==paper())return
+ if(mode!=='book'||(pane!=='leaf'&&spell!==paper()))return
  const line=$('#castTrace')
  if(!line)return
  line.textContent=node?label:''
@@ -70333,7 +70417,7 @@ function actionsFor(group,m){
   const preferred={fire:['fuse','split'],ice:['chill','shatter'],wind:['repel'],thunder:['chain','repel'],water:['chill','chain'],dark:['well'],light:['repel']}[m.element]||[]
   ids=[...new Set([...preferred,...ids])]
  }
- return ids.sort((a,b)=>Number(unlocked(acts,b))-Number(unlocked(acts,a)))
+ return ids.sort((a,b)=>Number(writable(acts,b))-Number(writable(acts,a)))
 }
 function effectPicker(selected,done,dest,tab=selected?actionSchool(selected):paper().school){
  const m=paper(),groups=Object.keys(disciplines).filter(k=>k!=='secret')
@@ -70341,7 +70425,7 @@ function effectPicker(selected,done,dest,tab=selected?actionSchool(selected):pap
  const [title,law,exampleSpec]=disciplines[tab]
  const list=actionsFor(tab,m).map(id=>{
   const {attrs,badge,name,desc,source}=effectPresentation(id)
-  const ok=unlocked(acts,id),current=id===selected
+  const ok=writable(acts,id),current=id===selected
   return `<button class="choice ${current?'on ':''}${ok&&earthBook.fresh(acts,id)?'newWord':''}" data-value="${id}" ${ok?'':'disabled'} ${attrs}>
    ${ico(!ok?'lock':current?'check':'spark')}<span class="effectCopy">
     <span class="effectHeading"><b>${name}</b>${badge}${ok?'':'<small class="effectLocked">未解锁</small>'}</span>
@@ -70352,14 +70436,14 @@ function effectPicker(selected,done,dest,tab=selected?actionSchool(selected):pap
  if(exampleSpec){
   const [testId,yes,no,place='here']=exampleSpec
   node=ifNode(testId,[actNode(yes,place)],[actNode(no)])
-  const missing=[[tests,testId],[acts,yes],[acts,no],[places,place]].find(([dict,id])=>!unlocked(dict,id))
+  const missing=[[tests,testId],[acts,yes],[acts,no],[places,place]].find(([dict,id])=>!writable(dict,id))
   if(missing)blocked=requirement(...missing)
   example='<div class="conditionNote"><span><b>如果</b>'+tests[testId][0]+'，就'+(place==='here'?'':places[place][0])+acts[yes][0]+'，<b>否则</b>'+acts[no][0]+'。'+(dest&&blocked?'<small>'+blocked+'</small>':'')+'</span>'+(dest?button('insertLogic',blocked?'未解封':'加入判断','把这两条分支一起写进魔法书',!!blocked):'')+'</div>'
  }
  pop('释放效果','<div class="studyTabs effectTabs">'+tabs+'</div><div class="law"><b>'+title+'</b>　'+law+'</div>'+example+'<div class="verbList">'+list+'</div>')
  for(const el of $$('[data-discipline]'))el.onclick=()=>effectPicker(selected,done,dest,el.dataset.discipline)
- if($('#insertLogic'))$('#insertLogic').onclick=()=>{if(!blocked&&node&&validTree([node]))insertStatement(dest,node)}
- for(const el of $$('#picker [data-value]'))el.onclick=()=>{if(unlocked(acts,el.dataset.value))done(el.dataset.value)}
+ if($('#insertLogic'))$('#insertLogic').onclick=()=>{if(!blocked&&node&&validTree([node],writable))insertStatement(dest,node)}
+ for(const el of $$('#picker [data-value]'))el.onclick=()=>{if(writable(acts,el.dataset.value))done(el.dataset.value)}
 }
 
 ;
@@ -70399,6 +70483,7 @@ const earthBook=(()=>{
  }
  function memories(){return lines.filter(lineLearned).map(info)}
  function reset(ids=[]){
+  if(typeof mageLeaves!=='undefined')mageLeaves.reset()
   foundLines.clear();inheritedLines.clear();inheritedWords.clear()
   for(const {id} of catalog(ids).slice(0,1)){
    inheritedLines.add(byId.get(id))
@@ -70552,6 +70637,117 @@ const earthBook=(()=>{
 })()
 
 ;
+// A transcription grants individual words to one page ID. Never add these
+// grants to the learned set, serialized spell data or undo snapshots.
+const mageLeaves=(()=>{
+ const pending=[],loans=new Map()
+ function reset(){pending.length=0;loans.clear()}
+ function allows(page,dict,id){return loans.get(page)?.words.has(dict[id])||false}
+ function award(enemy){
+  const src=enemy?.codex?.spell
+  if(!src)return ''
+  const spell=copyTree(src),words=new Map()
+  spell.id=pageId()
+  // The same walk checks nested logic and records its exact vocabulary.
+  // A school opens with its form. Never offer an unrelated starter form.
+  if(!checkPage(spell,(dict,id)=>{
+   if(!recipeFor(dict,id))return false
+   words.set(dict[id],[dict,id])
+   return true
+  }))return ''
+  pending.push({spell,words,author:enemy.name||'异界法师'})
+  return spell.name
+ }
+ function missing(leaf){
+  const lines=new Set()
+  for(const [dict,id] of leaf.words.values()){
+   if(dict!==schools&&!unlocked(dict,id))lines.add(recipeFor(dict,id))
+  }
+  return [...lines]
+ }
+ function decorate(m){
+  if(pending.length){
+   $('#resources').insertAdjacentHTML('afterend',button('mageLeaves','残页 <b>'+pending.length+'</b>','试放、抄录或拆解异界法师的残页'))
+   $('#mageLeaves').onclick=()=>safely(()=>preview(pending.at(-1)))
+  }
+  const leaf=loans.get(m.id)
+  if(!leaf)return
+  const names=[...leaf.words.values()].filter(([dict,id])=>dict!==schools&&!unlocked(dict,id)).map(([dict,id])=>dict[id][0])
+  $('#parchment').insertAdjacentHTML('afterbegin','<div class="leafLoan">'+esc(leaf.author)+' · 抄本'+(names.length?'　仅本页可用　'+names.join('、'):'　词条已全部学会')+'</div>')
+ }
+ function consume(leaf,line){
+  const i=pending.indexOf(leaf)
+  if(i<0||pane!=='leaf'||mode!=='book')return
+  if(line){
+   if(!missing(leaf).includes(line)||!earthBook.collect(line))return
+  }else{
+   const m=copyTree(leaf.spell)
+   loans.set(m.id,leaf)
+   pages.push(m)
+   library=copyTree(pages);currentId=m.id;rackMode='words'
+   undoStack=[];redoStack=[]
+  }
+  pending.splice(i,1)
+  drawBook('turn');keyAudio.play('seal');benchPulse('infuse')
+  tellBench(line?'已学会 '+line.labels.join(' · '):'已抄入目录 · 可改写或装备')
+ }
+ function preview(leaf){
+  if(!leaf||mode!=='book'||!pending.includes(leaf))return
+  const {spell:m,author}=leaf,b=bill(m),lines=missing(leaf),cost=b.base
+  const n=pending.indexOf(leaf)
+  // Keep the 3D bench alive. Preview directly from the captured spell tree,
+  // without creating a draft, altering a crystal or granting a single word.
+  pane='leaf';rowRefs=[];blockRefs=[]
+  const tree=buildBody(m.body),tome=$('.tome')
+  tome.classList.add('readingLeaf')
+  tome.querySelector('header').innerHTML=button('leaveLeaf',arrowGlyph+' 返回魔法书')+'<div class="grow"></div><strong>异界法师残页　'+(n+1)+' / '+pending.length+'</strong>'
+  $('#leaveLeaf').onclick=closePick
+  tome.querySelector('footer').innerHTML='<div class="leafNote"></div><div class="grow"></div><div class="leafActions"></div>'
+  $('#tray').innerHTML=trayHeading(m,'残页匣','试放不消耗残页')+
+   '<div class="leafShelf">'+pending.map(({spell,author},i)=>'<button data-leaf="'+i+'" aria-pressed="'+(n===i)+'">'+spellGem(spell)+'<span>'+esc(spell.name)+'<small>'+esc(author)+'</small></span></button>').join('')+'</div>'
+  const shelf=$('.leafShelf')
+  for(const el of shelf.querySelectorAll('[data-leaf]'))el.onclick=()=>preview(pending[+el.dataset.leaf])
+  const active=shelf.children[n]
+  shelf.scrollLeft=active.offsetLeft-shelf.offsetLeft+(active.offsetWidth-shelf.clientWidth)/2
+  const article=tome.querySelector('article')
+  article.innerHTML='<div class="pageHead">'+spellGem(m)+'<b>'+esc(m.name)+'</b><small>'+esc(author)+'</small></div>'+
+   '<section id="parchment"><div class="leafText">'+recipeLine(m).replace('我的咒语','残页原文')+'<div class="writing">'+(tree?'<div class="when">'+forms[m.form][6]+'，</div>':'')+tree+'</div></div></section>'+
+   '<div class="tools leafPrice"><span>'+manaGlyph+' 起手 '+cost+' / '+manaCap()+'</span><span>'+hourGlyph+' 吟诵 '+duration(m).toFixed(2)+' 秒</span><span>'+ico('reset')+' 冷却 '+b.cooldown.toFixed(2)+' 秒</span></div>'+
+   (cost>manaCap()?'<div class="leafLoan">尚缺 '+(cost-manaCap())+' 点法力上限，抄录后可先改写。</div>':'')
+  for(const el of article.querySelectorAll('button'))el.tabIndex=-1
+  $('#trial').onclick=()=>{benchPulse('cast');if(!test){heardTrial=m;WarAudio.trial(m)}}
+  $('#feedback').hidden=true
+  benchUpdate(m)
+  const note=$('.leafNote'),actions=$('.leafActions')
+  note.textContent=lines.length?'抄录可改写，未学词条仅限本页。拆解会消耗残页。':'你已学会这里的全部词条。可将整道咒语抄入目录。'
+  actions.innerHTML=button('studyLeaf','拆解学一项','挑选一个词条',!lines.length)+cssGold('copyLeaf',nib+' 完整抄录')
+  $('#copyLeaf').onclick=()=>consume(leaf)
+  $('#studyLeaf').onclick=()=>{
+   const options=lines.map((l,i)=>{
+    const desc=l.entries.filter(([dict])=>dict!==schools).map(([dict,id])=>dict[id][dict===affinities?4:2]).join('　'),tier=rarities[l.rarity]
+    return '<button data-learn="'+i+'" aria-pressed="false"><b><em style="color:'+tier.ink+'">'+tier.name+'</em>　'+l.labels.join(' · ')+'</b><small>'+esc(desc)+'</small></button>'
+   }).join('')
+   $('#parchment').innerHTML='<h3>选择一项知识</h3><div class="leafStudies">'+options+'</div>'
+   $('#parchment').scrollTop=0
+   note.textContent='学会的词条本局所有法术可用，并加入结算记忆池。拆解后无法抄录。'
+   actions.innerHTML=button('cancelStudy','返回原文')+cssGold('learnLeaf','确认拆解')
+   $('#cancelStudy').onclick=()=>preview(leaf)
+   let choice=null
+   const confirm=$('#learnLeaf')
+   confirm.disabled=true
+   for(const el of $$('[data-learn]'))el.onclick=()=>{
+    choice=lines[+el.dataset.learn]
+    for(const b of $$('[data-learn]'))b.setAttribute('aria-pressed',String(b===el))
+    confirm.disabled=false
+    note.textContent='拆解后失去「'+m.name+'」，学会「'+choice.labels.join(' · ')+'」。'
+   }
+   confirm.onclick=()=>{if(choice)consume(leaf,choice)}
+  }
+ }
+ return {award,reset,allows,decorate,count:()=>pending.length}
+})()
+
+;
 // North is negative Z. The same projected map serves the close radar and
 // world chart. Exploration belongs to the current expedition only.
 const earthRadar=(()=>{
@@ -70564,11 +70760,14 @@ const earthRadar=(()=>{
  radial.addColorStop(0,'#fff');radial.addColorStop(.53,'#fffd');radial.addColorStop(1,'#fff0')
  tip.fillStyle=radial;tip.fillRect(0,0,76,76)
  const discovered=new Uint8Array(gridSize*gridSize),regions=new Set(),seen=new Map()
- const shape={chest:'宝箱',elite:'精英营地',boss:'异界法师',seal:'金印',site:'仪式地',player:'你',magic:'魔法碎片',logic:'逻辑碎片',unknown:'未探索'}
- const short={elite:'精英',boss:'法师',site:'法阵',seal:'金印',chest:'宝箱',unknown:'探索'}
+ const shape={chest:'宝箱',elite:'精英营地',boss:'世界王',mage:'法师残页',seal:'金印',site:'仪式地',player:'你',magic:'魔法碎片',logic:'逻辑碎片',unknown:'未探索'}
+ const short={elite:'精英',boss:'界王',mage:'法师',site:'法阵',seal:'金印',chest:'宝箱',unknown:'探索'}
  const gold='#ffce54',edge='#1c1427',cream='#fff3d8'
- const tone={chest:gold,elite:'#ff9d65',boss:'#ff8b98',seal:'#ffdc71',site:'#fff4b9',unknown:'#9be9e4'}
+ const tone={chest:gold,elite:'#ff9d65',boss:'#ff8b98',mage:'#ebacff',seal:'#ffdc71',site:'#fff4b9',unknown:'#9be9e4'}
  let theme,source,ink,brass,glow,large=false,small=false,last=-1,prev=null,region='',entered=-10
+ let tracking=null,hover=null
+ const mageAt=v=>foes.find(e=>e.id===v.actorId&&e.hp>0)||v
+ const activeMages=s=>(s?.mages||[]).filter(v=>!v.dead&&v.tier<5)
  let known=0,lastX=Infinity,lastZ=Infinity
  let x0,y0,unit,rect
  const X=x=>x0+x*unit,Y=z=>y0+z*unit
@@ -70640,6 +70839,11 @@ const earthRadar=(()=>{
    polygon(edge,[-7,-5,-1,-2,-3,1,-6,0],0)
    polygon(edge,[7,-5,1,-2,3,1,6,0],0)
    g.fillStyle=edge;g.fillRect(-2.5,6,1.5,4);g.fillRect(1,6,1.5,4)
+  }else if(k==='mage'){
+   disk(0,0,11.7,'#3b1d5e','#efacf9',1.25)
+   polygon('#deb6ff',[-8,-7,-3,-7,0,-5,3,-7,8,-7,8,5,3,5,0,7,-3,5,-8,5],1.5)
+   g.fillStyle='#71379d';g.fillRect(-1,-5,2,11)
+   g.fillStyle='#fff';g.fillRect(-6,-5,3,2);g.fillRect(3,-5,3,2)
   }else if(k==='elite'){
    polygon('#ff7436',[-8,0,0,-10,8,0,0,9],2.4)
    polygon('#fff0dc',[-3,1,0,-5,3,1,0,0],0)
@@ -70684,7 +70888,7 @@ const earthRadar=(()=>{
   const unbounded=s.theme===10
   const seals=unbounded?[]:(s.drops||[]).filter(p=>p.type==='seal')
   const bosses=[],elites=[]
-  for(const e of foes)if(e.hp>0&&e.rank)(e.rank==='boss'?bosses:elites).push(e)
+  for(const e of foes)if(e.hp>0&&e.rank&&e.rank!=='mage')(e.rank==='boss'?bosses:elites).push(e)
   let main=null
   if(unbounded)main=nearest('boss',bosses)||nearest('elite',elites)
   else if(s.bossDown)main=target('site',s.site)
@@ -70693,6 +70897,12 @@ const earthRadar=(()=>{
    const camp=nearest('elite',(s.camps||[]).filter(p=>p?.id&&!p.cleared))
    const e=nearest('elite',elites)
    main=e&&e.dist<sight?e:camp||e
+  }
+  if(tracking?.dead||s.ritual)tracking=null
+  if(!unbounded&&!s.ritual&&tracking)main=target('mage',mageAt(tracking))
+  if(!main&&!seals.length){
+   const side=nearest('mage',activeMages(s).map(mageAt))
+   if(side&&side.dist<75)main=side
   }
   if(!main&&!seals.length){
    const chest=nearest('chest',seen.values())
@@ -70800,6 +71010,10 @@ const earthRadar=(()=>{
   const a=guide.closest||guide.main,b=guide.closest&&guide.main
   const f=large?16:small?31:23
   if(a)detail(a,large?23:13,detailY,b?large?186:155:300,f)
+  if(large&&!b&&(hover||tracking)){
+   const v=hover||tracking
+   label(v.task+'　储备 '+(v.stage-v.spent),397,detailY,14,tone.mage,'right',155)
+  }
   if(b){
    const compact=small&&!large
    detail(b,large?217:compact?13:179,compact?detailY+36:detailY,large?192:compact?300:158,f)
@@ -70825,9 +71039,10 @@ const earthRadar=(()=>{
    label(i+1,r.x-10,r.y+u,11,brass,'center')
   }
   const legend=['player','chest','elite','magic','logic']
+  if(activeMages(s).length)legend.push('mage')
   if(s.bossActive||s.bossDown||s.infinite)legend.push('boss')
-  if(!s.infinite&&s.bossDown)legend.push('site')
-  if(!s.infinite&&(guide.closest||s.seals))legend.push('seal')
+  if(!s.infinite&&s.bossDown){legend.push('site');if(guide.closest&&legend.length>=8)legend.splice(1,1)}
+  if(!s.infinite&&guide.closest)legend.push('seal')
   legend.forEach((k,i)=>{
    const x=23+(i%4)*101,y=i<4?490:515
    icon(k,x,y,k==='boss'?.72:.89,Math.PI)
@@ -70843,7 +71058,9 @@ const earthRadar=(()=>{
    }
   }
   label('坐标 '+Math.round(player.x)+' , '+Math.round(player.z),19,543,13,brass)
-  label('每格 80　·　深色区域尚未探索',404,543,13,cream,'right')
+  const seenMage=hover&&!hover.dead?hover:tracking
+  const hint=seenMage?seenMage.title+' · '+seenMage.spellName+(seenMage===tracking?'　取消追踪':'　追踪'):activeMages(s).length?'点紫色书页追踪法师':'每格 80　·　深色区域尚未探索'
+  label(hint,404,543,13,seenMage?tone.mage:cream,'right',252)
  }
  function draw(state){
   if(!state||mode!=='field'||!valid(player))return
@@ -70873,7 +71090,16 @@ const earthRadar=(()=>{
    for(const p of state.drops||[])if((p.type==='magic'||p.type==='logic')&&within(p,sight))icon(p.type,X(p.x),Y(p.z),small?1.18:.94,0,p.color)
   }
   for(const p of seen.values())if(inside(X(p.x),Y(p.z)))icon('chest',X(p.x),Y(p.z),large?.7:small?1.56:1.21)
-  for(const e of foes)if(e.hp>0&&e.rank&&within(e,sight)&&(e.rank!=='boss'||state.infinite||state.bossActive)){
+  for(const v of activeMages(state)){
+   const p=mageAt(v)
+   if((large||within(p,54))&&inside(X(p.x),Y(p.z))){
+    if(v===hover&&large)disk(X(p.x),Y(p.z),14,'#874cc5','#ffe896')
+    icon('mage',X(p.x),Y(p.z),large?.83:small?1.4:1.12)
+    if(large)for(let j=v.spent;j<v.stage;j++)disk(X(p.x)+(j-v.spent-1)*5,Y(p.z)+11,2.35,'#ffe2a5',edge,.75)
+    if(large)label(['','Ⅰ','Ⅱ','Ⅲ','Ⅳ'][v.tier],X(p.x)+9,Y(p.z)-9,10,'#ffdc9a','center')
+   }
+  }
+  for(const e of foes)if(e.hp>0&&e.rank&&e.rank!=='mage'&&within(e,sight)&&(e.rank!=='boss'||state.infinite||state.bossActive)){
    icon(e.rank,X(e.x),Y(e.z),large?.92:small?1.4:1.1)
   }
   point(guide.main,tick,!guide.closest)
@@ -70897,7 +71123,7 @@ const earthRadar=(()=>{
   bar(state,guide,tick-entered)
  }
  function zoom(value){
-  large=value
+  large=value;hover=null
   canvas.classList.toggle('zoomed',large)
   canvas.title=large?'点击收起地图 · Esc':'点击展开世界地图'
   canvas.setAttribute('aria-label',canvas.title)
@@ -70906,16 +71132,33 @@ const earthRadar=(()=>{
   if(prev)draw(prev)
  }
  function reset(){
-  prev=source=theme=ink=null;region='';entered=-10
+  tracking=null;prev=source=theme=ink=null;region='';entered=-10
   lastX=lastZ=Infinity;known=0;discovered.fill(0);seen.clear();regions.clear()
   mist.globalCompositeOperation='source-over'
   mist.fillStyle='#101021';mist.fillRect(0,0,720,720)
   mist.globalCompositeOperation='destination-out'
   zoom(false)
  }
+ function hitMage(e){
+  if(!large||!prev||prev.ritual)return null
+  const b=canvas.getBoundingClientRect(),x=(e.clientX-b.left)*424/b.width,y=(e.clientY-b.top)*560/b.height
+  let best=15,match=null
+  for(const v of activeMages(prev)){
+   const p=mageAt(v),d=Math.hypot(X(p.x)-x,Y(p.z)-y)
+   if(d<best){best=d;match=v}
+  }
+  return match
+ }
+ canvas.addEventListener('pointermove',e=>{if(large)hover=hitMage(e)})
+ canvas.addEventListener('pointerleave',()=>{hover=null})
  canvas.tabIndex=0;canvas.setAttribute('role','button')
  canvas.addEventListener('click',e=>{
   if(mode!=='field')return
+  const v=hitMage(e)
+  if(v){
+   tracking=tracking===v?null:v
+   notice(tracking?'追踪 · '+v.title:'已取消追踪',tracking?v.spellName+'　·　'+v.task:'恢复追踪仪式线索',2)
+  }
   e.stopPropagation();zoom(!large)
  })
  addEventListener('keydown',e=>{
@@ -72930,8 +73173,896 @@ const shardFx=(()=>{
 })()
 
 ;
+// A rival owns an ordinary spellbook page. Only the targeting, presentation
+// and incoming damage scale change when that page faces the player.
+const magecraft=(()=>{
+ const ranks=['','学徒','法师','高阶法师','大魔导师','世界王']
+ const limits=[null,[1,2,28],[2,4,38],[4,6,64],[6,10,106],[10,13,235]]
+ // Titles, elemental palette, favourite forms and follow-up words.
+ const worlds=[null,
+  ['白塔','霜灯','ice water light','beam arrow ball','chill shatter ward'],
+  ['赤牙','焚营','fire fire wind','ball meteor wave','fuse repel rain'],
+  ['亡骨','葬钟','dark ice ice','drain ball arrow','slowArea well chill'],
+  ['天劫','惊鸿','thunder wind water','beam wave omen','chain repel expose'],
+  ['胧月','影缚','wind water ice','arrow wave mark','expose slowArea scout'],
+  ['脉冲','裂相','thunder ice light','mark beam arrow','slowArea chain expose'],
+  ['暮血','夜宴','dark fire water','drain drain ball','heal well expose'],
+  ['日轮','砂葬','light fire wind','meteor beam wave','ward fuse rain'],
+  ['荒兽','灾变','fire wind dark','ball wave meteor','repel well shatter']
+ ]
+ const formNames={ball:'球',arrow:'箭',beam:'束',wave:'潮',meteor:'陨星',drain:'汲魂',mark:'天眼',omen:'落雷'}
+ // A high-rank page opens with a readable combination. Check BOTH words
+ // against its grade, and use a common pairing when the roll falls short.
+ const signatures=[null,
+  ['碎晶','chill','shatter'],['震爆','fuse','repel'],['寒狱','slowArea','chill'],
+  ['引雷','slowArea','chain'],['破绽','expose','scout'],['迟爆','slowArea','fuse'],
+  ['回春','heal','repel'],['守御','ward','fuse'],['震星','rain','repel']
+ ]
+ const missiles=[],fields=[],charging=new Set()
+ let cold=0,wet=0,burn=0,marked=0,drain=0
+ function reset(){
+  for(const e of charging)e.codex.cast=0
+  missiles.length=fields.length=0;charging.clear()
+  if(typeof zones!=='undefined')for(let i=zones.length-1;i>=0;i--){
+   if(zones[i].kind==='repeat'&&zones[i].record?.s.caster)zones.splice(i,1)
+  }
+  cold=wet=burn=marked=drain=0
+ }
+ function cancel(e){
+  if(!e.codex?.cast)return
+  charging.delete(e);e.codex.cast=0;e.codex.pause=.35
+ }
+ function create(theme,tier,seed){
+  const [title,name,palette,formsText,words]=worlds[theme]||worlds[1]
+  const [min,max,maxMP]=limits[tier]
+  let n=((seed>>>0)^Math.imul(10337,theme)^Math.imul(8731,tier))>>>0
+  n=Math.imul(n^n>>>16,0x45d9f3b)
+  const roll=()=>{n=(Math.imul(1664525,n)+1013904223)>>>0;return n/4294967296}
+  const pick=list=>list[Math.floor(roll()*list.length)]
+  const grade=(d,id)=>recipeFor(d,id)?.rarity||0
+  // One ceiling per page. Legendary fragments never enter the ordinary pool,
+  // and even a legendary page may contain only one such word.
+  const r=roll(),ceiling=r<[0,0,0,0,.015,.065][tier]?3:r<[0,0,0,.1,.38,.85][tier]?2:r<[0,0,.27,.72,1,1][tier]?1:0
+  const choose=(d,text)=>pick(text.split(' ').filter(k=>grade(d,k)<=ceiling))
+  const id='rival-'+theme+'-'+tier+'-'+(seed>>>0).toString(36)
+  const target=min+Math.floor(roll()*(max-min+1))
+  const form=choose(forms,formsText)
+  const school=form==='drain'?'necromancy':['omen','mark'].includes(form)?'divination':'evocation'
+  const element=school==='evocation'?choose(affinities,palette):null
+  const body=[],spell={id,name:'',school,element,form,shape:patterns[form][1],body}
+  const markedForm=school==='divination'
+  const pool=(words+' '+words+' repel slowArea expose fuse ward chill chain rain').split(' ').filter(x=>
+   grade(acts,x)<=ceiling&&!(x==='expose'&&markedForm)&&!(x==='scout'&&!markedForm)&&!(x==='shatter'&&element!=='ice'))
+  const action=(except='',loop=false)=>{
+   if(target===2&&body.length===1){
+    const link={expose:'scout',slowArea:'fuse',chill:'shatter',fuse:'repel'}[body[0].act]
+    if(link&&grade(acts,link)<=ceiling)return actNode(link)
+   }
+   const fresh=pool.filter(a=>a!==except&&!hasEffect(body,a)&&!(a==='rain'&&body[0]?.act==='split')&&
+    (!loop||['chain','fuse','repel','rain','heal'].includes(a)))
+   if(fresh.length)return actNode(pick(fresh))
+   // Never repeat a status, mark or shield. A late damage echo is useful.
+   return actNode(except==='repel'||body.at(-1)?.act==='repel'?'fuse':'repel')
+  }
+  if(ceiling===3)body.push(actNode(pick(['mana','split'])))
+  let prefix=name,follow=null
+  if(tier>=3){
+   let pair=signatures[theme]||signatures[1]
+   if(pair.slice(1).some(a=>grade(acts,a)>ceiling))pair=pick([signatures[2],signatures[5],signatures[6]])
+   // Do not multiply an entire meteor shower by fourteen descendants.
+   if(body[0]?.act==='split'&&pair[1]==='rain')pair=signatures[2]
+   if(markedForm)pair=['洞穿','scout','fuse']
+   prefix=body.length?(body[0].act==='split'?'裂变':'汲魔'):pair[0]
+   body.push(actNode(pair[1]))
+   if(target===4)follow=actNode(pair[2])
+   else body.push(actNode(pair[2]))
+  }
+  const baseName=(element?affinities[element][0]:'')+formNames[form]
+  spell.name=(tier===5?'禁咒·'+prefix:prefix+'·')+baseName
+  let usedBranch=false,usedLoop=false
+  while(bill(spell).lines<target){
+   const remaining=target-bill(spell).lines,last=body.at(-1)
+   let node
+   if(!usedBranch&&remaining>=3&&target>=3){
+    const test=follow?'near':choose(tests,'danger startNear low'+(hasEffect(body,'ward')?' guarded':''))
+    const a=follow||action(),b=action(a.act)
+    node=ifNode(test,[a],[b]);usedBranch=true
+   }else if(!usedLoop&&remaining>=2&&ceiling>=2&&roll()<.45){
+    node=roll()<.5?{type:'repeat',times:2,body:[action('',true)]}:{type:'third',every:3,yes:[action()],no:[]}
+    usedLoop=true
+   }else if(last&&last.type!=='wait'&&remaining>1)node=waitNode(.65)
+   else node=action()
+   body.push(node)
+   if(bill(spell).base>maxMP){
+    body.pop()
+    // Prefer a cheaper instruction over an unaffordable branch/loop.
+    body.push(actNode(last?.act==='repel'?'fuse':'repel'))
+    if(bill(spell).base<=maxMP)continue
+    body.pop()
+    if(last?.type==='wait')body.pop()
+    break
+   }
+  }
+  const cost=bill(spell)
+  return {title:title+ranks[tier],theme,tier,spell,mp:maxMP,maxMP,cost,cast:0,yaw:0,
+   cooldown:0,pause:.3+roll()*.45,shield:0,ward:0,counts:new WeakMap()}
+ }
+ function absorb(e,damage){
+  const m=e.codex
+  if(!m?.shield)return damage
+  const saved=Math.min(m.shield,damage)
+  m.shield-=saved
+  return damage-saved
+ }
+ const point=q=>({x:q.x,z:q.z})
+ const inside=(q,r)=>dist(player,q)<r+player.r&&player.y<1.4
+ function tick(e,dt){
+  const m=e.codex
+  if(!m||e.hp<=0)return false
+  m.cooldown=Math.max(0,m.cooldown-dt);m.pause-=dt
+  m.mp=Math.min(m.maxMP,m.mp+dt*(6+2*m.tier))
+  if((m.ward-=dt)<=0)m.shield=0
+  if(!m.cast){
+   const target=typeof waveTarget==='function'?waveTarget(e):player
+   if(m.cooldown>0||m.pause>0||dist(e,target)>18||m.mp+.001<m.cost.base)return false
+   // A separate, visible aim tell precedes the page's exact billed chant.
+   m.cost=bill(m.spell);m.lead=.52;m.len=m.lead+m.cost.ticks/100
+   m.left=m.len;m.paid=false;m.aim=point(target);m.yaw=angle(e,m.aim)
+   charging.add(e)
+   if(typeof WarAudio!=='undefined'&&!test)WarAudio.warning(true,Math.sin(m.yaw)*-.45)
+  }
+  m.left-=dt
+  if(!m.paid&&m.left<=m.len-m.lead){
+   m.mp=Math.max(0,m.mp-m.cost.base);m.paid=true
+   m.cooldown=m.left+m.cost.cooldown
+  }
+  m.cast=Math.max(.001,1-m.left/m.len)
+  if(m.left>0)return true
+  charging.delete(e)
+  m.cast=0;m.cooldown=m.cost.cooldown;m.pause=.95-m.tier*.11
+  e.attack=1
+  const s={caster:e,spell:m.spell,origin:point(e),aim:m.aim,a:angle(e,m.aim),
+   gen:0,startNear:dist(player,e)<4,c:magicColor(m.spell)}
+  release(s)
+  return false
+ }
+ function shoot(s,from,a,speed,range){
+  if(missiles.length>=48)return
+  missiles.push({...point(from),s,a,speed,range,age:0})
+ }
+ function zone(kind,q,s,d,r){
+  if(fields.length<48)fields.push({...point(q),kind,s,d,t:d,r})
+ }
+ function release(s){
+  const f=s.spell.form
+  if(f==='meteor'||f==='omen')zone(f,s.aim,s,f==='meteor'?.56:.75,f==='meteor'?3.45:2.6)
+  else if(f==='mark')impactAt(s,s.aim,3)
+  else if(f==='beam'||f==='drain'){
+   const p=s.origin,v=Math.max(0,Math.min(24,(player.x-p.x)*Math.sin(s.a)+(player.z-p.z)*Math.cos(s.a)))
+   const q=polar(p,s.a,v),hit=inside(q,.52)
+   const end=hit?q:polar(p,s.a,24)
+   streak(p,end,s.c,.24)
+   if(hit)impactAt(s,q,.52)
+  }else shoot(s,s.origin,s.a,f==='arrow'?19:f==='wave'?12:14,f==='wave'?18:24)
+ }
+ function strike(s,damage){
+  if(player.safe>0||player.hp<=0)return false
+  const hp=player.hp
+  hurt(Math.round((damage+s.caster.codex.tier*1.45)*(s.gen?.58:1)*(marked>0?1.5:1)))
+  return hp>player.hp
+ }
+ function slow(t){player.slow=Math.max(player.slow||0,t)}
+ function push(a,d){
+  const steps=Math.ceil(d/.22)
+  for(let i=0;i<steps;i++)walk(player,Math.sin(a)*d/steps,Math.cos(a)*d/steps)
+ }
+ function pending(r){
+  return r.pending||(r.pending={direct:0,extra:0,mark:false,consume:false,freeze:false,shatter:false,repel:false,slow:false})
+ }
+ function finish(record){
+  const p=record.pending
+  if(!p)return
+  record.pending=null
+  if(player.safe>0||player.hp<=0)return
+  const {s}=record,f=s.spell.form,hp=player.hp
+  const damage=p.direct+Math.min(11,p.extra)
+  if(damage&&!strike(s,damage))return
+  if(p.direct){
+   if(f==='drain')s.caster.hp=Math.min(s.caster.max,s.caster.hp+Math.min(10,hp-player.hp))
+   if(f==='mark'||f==='omen')marked=4
+   switch(s.spell.element){
+    case 'ice':cold=wet>0?1.35:.72;slow(cold);break
+    case 'water':wet=5;burn=0;break
+    case 'wind':push(s.a,1.1);break
+    case 'dark':zone('pull',record.q,s,1.5,5);break
+    case 'fire':burn=2;break
+    case 'light':burn=0;break
+   }
+  }
+  if(p.slow)slow(.8)
+  if(p.repel)push(s.a,.64)
+  if(p.freeze){cold=.92;slow(.92)}
+  if(p.shatter)cold=0
+  if(p.mark)marked=4
+  if(p.consume)marked=0
+ }
+ function impactAt(s,q,r,wall=null){
+  const {spell,caster,c}=s,f=spell.form,hit=inside(q,r),pre=player.hp
+  const record={s,q:point(q),e:hit?player:null,b:wall,pre,cold:cold>0,wet:wet>0,burn:burn>0,
+   stack:[{list:spell.body,index:0,label:'命中',yes:true}],left:4096,initial:true}
+  burst(q,c,15,4);wave(q,c,r,.28,true)
+  if(wall)wreck(wall,32,s.a,false)
+  const d=f==='meteor'?14:f==='drain'?10:7
+  if(hit)pending(record).direct=d+(spell.element==='thunder'?(wet>0?6:3):0)
+  resolveRule(record)
+ }
+ function effect(record,node){
+  const {s,q,e}=record,m=s.caster.codex,a=node.act,c=s.c
+  switch(a){
+   case 'ward':m.shield=24;m.ward=4;wave(s.caster,0x5effe6,2,.35);return
+   case 'heal':s.caster.hp=Math.min(s.caster.max,s.caster.hp+6);streak(q,s.caster,0x37ed89,.4);return
+   case 'mana':
+    if((e||record.b)&&drain<=0){m.mp=Math.min(m.maxMP,m.mp+21);drain=.8;streak(q,s.caster,0x52baff,.35)}
+    return
+   case 'split':
+    if(s.gen<3)for(const sign of [-1,1]){
+     const dir=s.a+sign*1.13
+     shoot({...s,gen:s.gen+1,a:dir},q,dir,9,14)
+    }
+    return
+   case 'fuse':zone(a,q,s,.65,3.28);return
+   case 'well':zone(a,q,s,1.95,5);return
+   case 'rain':
+    for(let i=0;i<5;i++)zone(a,polar(q,i*2.4,i?2.65:0),s,.44+.15*i,2.15)
+    return
+  }
+  const r={repel:4.3,chain:6,scout:6,shatter:3.8}[a]||4
+  wave(q,c,r,.23)
+  if(!inside(q,r))return
+  const p=pending(record)
+  if(a==='slowArea'){p.slow=true;return}
+  if(a==='repel')p.repel=true
+  if(a==='chill'){p.freeze=true;record.initial=false}
+  if(a==='expose'){p.mark=true;return}
+  if(a==='scout'&&marked<=0&&!p.mark&&s.spell.form!=='mark'&&s.spell.form!=='omen')return
+  if(a==='chain'||a==='scout')streak(q,player,c,.26)
+  const frozen=p.freeze||cold>0||(p.direct&&s.spell.element==='ice')
+  p.extra+=a==='scout'||(a==='shatter'&&frozen)?10:a==='chill'?2:5
+  if(a==='shatter'){p.shatter=true;record.initial=false}
+  if(a==='scout')p.consume=true
+ }
+ function update(dt){
+  wet-=dt;cold-=dt;marked-=dt;drain-=dt
+  if(burn>0){
+   if(burn>.85&&burn-dt<=.85)hurt(3)
+   burn-=dt
+  }
+  for(const e of charging)if(e.hp<=0||!e.codex.cast)charging.delete(e)
+  for(let i=missiles.length-1;i>=0;i--){
+   const p=missiles[i],s=p.s,f=s.spell.form
+   if(s.caster.hp<=0){missiles.splice(i,1);continue}
+   p.age+=dt
+   if(s.gen&&p.age>.21){
+    const a=angle(p,player)-p.a
+    p.a+=Math.max(-dt*5,Math.min(dt*5,Math.atan2(Math.sin(a),Math.cos(a))))
+   }
+   const length=Math.min(p.range,p.speed*dt)
+   p.x+=Math.sin(p.a)*length;p.z+=Math.cos(p.a)*length;p.range-=length
+   const r=width(p),wall=obstacle(p.x,p.z,.13,.95)
+   if((!s.gen||p.age>.25)&&(wall||inside(p,r))){
+    missiles.splice(i,1);impactAt(s,p,!s.gen&&f==='ball'?2.3:r,wall)
+   }else if(p.range<=0)missiles.splice(i,1)
+  }
+  for(let i=fields.length-1;i>=0;i--){
+   const p=fields[i],{s,kind,r}=p
+   if(s.caster.hp<=0){fields.splice(i,1);continue}
+   p.t-=dt
+   if(kind==='well'||kind==='pull'){
+    if(player.safe<=0&&inside(p,r)&&dist(player,p)>.24)push(angle(player,p),dt*2.3)
+    if(p.t>0)continue
+    if(kind==='pull'){fields.splice(i,1);continue}
+   }
+   if(p.t>0)continue
+   fields.splice(i,1)
+   if(kind==='meteor'||kind==='omen')impactAt(s,p,r)
+   else{
+    burst(p,s.c,15,4);wave(p,s.c,r,.32,true)
+    if(inside(p,r))strike(s,8)
+   }
+  }
+ }
+ function width(p){return !p.s.gen&&p.s.spell.form==='wave'?1.5+3.5*(1-p.range/18):.36}
+ function ring(q,r,c,progress,y=.11){
+  for(let j=0;j<28;j++){
+   const a=Math.PI*j/14,p=polar(q,a,r)
+   vox(p.x,y,p.z,.17*r,.09,.11,j/28<progress?0xffe6a3:c,0,a)
+  }
+ }
+ function draw(){
+  for(const e of charging){
+   const m=e.codex,f=m.spell.form
+   if(['meteor','mark','omen'].includes(f))ring(m.aim,f==='meteor'?3.45:f==='mark'?3:2.6,0xff3846,m.cast)
+   else{
+    const range=f==='wave'?18:24
+    for(let i=1;i<=range;i++){
+     const p=polar(e,m.yaw,i)
+     const c=i/range<m.cast?0xffc46a:0xff4040
+     if(f==='wave'){
+      for(const sign of [-1,1]){
+       const side=polar(p,m.yaw+sign*Math.PI/2,1.5+3.5*i/range)
+       vox(side.x,.12,side.z,.13,.08,.72,c,0,m.yaw+sign*.19)
+      }
+     }else vox(p.x,.12,p.z,.13,.08,.72,c,0,m.yaw)
+    }
+   }
+  }
+  for(const p of missiles){
+   const {s,a}=p,r=width(p),t=p.age*7
+   if(r>1){
+    const lo=polar(p,a+Math.PI/2,r),hi=polar(p,a-Math.PI/2,r)
+    voxLine(lo.x,.64,lo.z,hi.x,.64,hi.z,.42,s.c)
+    voxLine(lo.x,.24,lo.z,hi.x,.24,hi.z,.16,0xff4444)
+   }
+   for(let j=4;j>=0;j--){
+    const q=polar(p,a,-j*.24),d=.56-j*.092
+    vox(q.x,1,q.z,d,d,d,j===0?0xfff4d7:s.c,t,a,t)
+   }
+   vox(p.x,.14,p.z,.55,.08,.55,0xff263a,0,t)
+  }
+  for(const p of fields){
+   const k=1-p.t/p.d
+   ring(p,p.r,0xff263a,k)
+   if(['meteor','rain','omen'].includes(p.kind)){
+    const d=p.kind==='meteor'?1.6:.88
+    vox(p.x,.65+10*(1-k),p.z,d,d,d,p.s.c,k*4,k*7,k*3)
+   }else ring(p,p.r*(1-k),p.s.c,0,.23)
+  }
+ }
+ return {create,tick,update,draw,reset,cancel,absorb,effect,finish,frozen:()=>cold>0}
+})()
+
+;
+// Spell thieves and their lecterns. All animation runs on the field clock
+// and shares the two combat instance buffers. No additional scene objects.
+const mageVis=(()=>{
+ const gold=0xffc052,ivory=0xfff3c5,ink=0x1d152a,paper=0xffefa8,flights=[]
+ // Cloth, mantle, rune light and metal by local Earth (including the mosaic).
+ const colors=[null,
+  [0x233974,0x406abe,0x57eeff,0xdce8ff],
+  [0x792516,0xdc4325,0xffa731,0xffdf9b],
+  [0x40246a,0x814fcb,0x6affbd,0xfff3d2],
+  [0x135673,0x18b4a1,0x9cfff6,gold],
+  [0x312757,0xab234d,0xff6eb7,0xffdc83],
+  [0x343078,0x7065ff,0x37ffff,0xd8edff],
+  [0x57132c,0xba0e42,0xff3663,gold],
+  [0x193457,0x197698,0xffbd2d,gold],
+  [0x4e2538,0xbc3e32,0xcef63e,0xffe190]
+ ]
+ const palette=n=>colors[n]||colors[3]
+ function tome(x,y,z,s,c,t){
+  // Heavy gilded covers and two separate fluttering page blocks, open
+  // towards the camera. The binding stays still as the folios breathe.
+  const tilt=.26+.13*cos(t)
+  for(let side=-1;side<=1;side+=2){
+   const a=tilt*side,h=.30*sin(tilt)
+   vox(x+side*.31*s,y+(h-.085)*s,z,.65*s,.13*s,.94*s,0x6d2332,0,0,a)
+   vox(x+side*.31*s,y+(h-.02)*s,z,.66*s,.07*s,.93*s,gold,0,0,a)
+   vox(x+side*.30*s,y+(h+.06)*s,z,.59*s,.12*s,.82*s,paper,0,0,a)
+   for(let j=0;j<3;j++)vox(x+side*.30*s,y+(h+.13)*s,z+(j-1)*.18*s,
+    (j===1?.24:.37)*s,.027*s,.068*s,j===0?0xdd523a:0x704250,0,0,a)
+  }
+  vox(x,y+.03*s,z,.105*s,.23*s,1.02*s,gold)
+  vox(x,y+.16*s,z+.38*s,.17*s,.17*s,.17*s,c,0,pi/4,pi/4)
+  vox(x,y,z+.54*s,.13*s,.04*s,.36*s,0xe13237)
+ }
+ function figure(e,tier,p,a,t,q,theme){
+  const ice=e.ice>0,hit=e.hurt>.055
+  const [robe,mantle,spark,trim]=ice?[0x5187bd,0x83dfff,ivory,0xc5faff]:hit?[0xce708e,0xffcaab,ivory,ivory]:p
+  const k=.92+.067*tier,cy=cos(a)*k,sy=sin(a)*k
+  const bob=ice?0:sin(t*3.3)*.072
+  const base=(e.lift||0)+.12+bob+.33*q-.12*(e.hurt>0?1:0)
+  function b(u,y,w,sx,h,sz,c,r=0){
+   vox(e.x+u*cy+w*sy,base+y*k,e.z+w*cy-u*sy,sx*k,h*k,sz*k,c,0,a,r)
+  }
+  // Flared coat, stole, sash, epaulettes and luminous eyes in a deep cowl.
+  b(0,.19,-.10,1.04,.21,.86,ink)
+  b(0,.29,-.10,1.07,.095,.88,trim)
+  b(0,.55,-.06,.95,.49,.81,robe)
+  b(0,.96,0,.75,.72,.66,mantle)
+  b(0,.84,0,.85,.15,.72,ink)
+  b(0,.84,.38,.24,.19,.09,trim)
+  b(0,1.3,0,1.33,.23,.77,robe)
+  b(0,1.43,0,1.26,.095,.76,trim)
+  b(0,1.41,.42,.22,.22,.1,spark,pi/4)
+  b(0,1.79,-.04,.92,.69,.82,robe)
+  b(0,1.79,.26,.76,.55,.32,ink)
+  for(let d=-1;d<=1;d+=2){
+   b(.16*d,1.8,.44,.122,.2,.046,spark,-d*.14)
+   b(.18*d,.53,.357,.10,.58,.066,mantle)
+   b(.65*d,1.20+q*.2,.20,.32,.48,.45,mantle,d*.27)
+   b(.75*d,1.13+q*.25,.44,.29,.21,.17,trim)
+   b(.75*d,1.17+q*.25,.56,.23,.22,.2,ink)
+   b(.3*d,.90,-.44,.48,1.01,.13,robe,d*.12)
+   if(tier>=2)b(.78*d,1.54,-.05,.15,.51,.4,trim,-d*.43)
+   if(tier>=3)b(.90*d,1.82,-.13,.12,.34,.24,spark,-d*.24)
+  }
+  // Broad, asymmetric silhouette readable from the high camera.
+  b(0,2.105,-.045,1.56,.10,1.28,trim)
+  b(0,2.18,-.045,1.72,.105,1.4,robe)
+  b(0,2.31,-.08,1.03,.21,.93,mantle)
+  b(0,2.415,-.08,1.045,.094,.96,trim)
+  b(.08,2.58,-.12,.82,.28,.73,robe)
+  // The crown is visible even when the player approaches from behind.
+  if(theme===1||theme===6){
+   b(0,2.72,-.08,.65,.19,.58,mantle)
+   b(0,2.84,-.08,.4,.08,.34,spark)
+   for(let d=-1;d<=1;d+=2){
+    b(.52*d,2.48,-.18,.21,.32,.41,trim)
+    b(.53*d,2.74,-.24,.08,theme===6?.69:.40,.09,spark)
+   }
+  }else if(theme===3){
+   b(0,2.81,-.08,.57,.41,.52,ivory)
+   for(let d=-1;d<=1;d+=2)b(.14*d,2.98,.15,.14,.16,.2,ink)
+   b(0,2.69,.22,.25,.19,.1,ivory)
+  }else if(theme===8){
+   for(let j=0;j<4;j++)b(0,2.73+.11*j,-.13,.86-.15*j,.11,.79-.13*j,j%2?trim:robe)
+   for(let d=-1;d<=1;d+=2)b(.62*d,2.34,.15,.19,.15,1,trim)
+  }else{
+   b(.23,2.79,-.17,.57,.22,.51,mantle)
+   b(.45,2.96,-.22,.47,.15,.32,robe)
+   b(.72,2.93,-.22,.18,.17,.18,spark,.66)
+   for(let d=-1;d<=1;d+=2){
+    if(theme===2||theme===9){
+     b(.64*d,2.47,.15,.24,.61,.23,theme===9?spark:ivory,-d*.77)
+     b(.86*d,2.76,.15,.14,.37,.15,ivory,-d*.25)
+    }else if(theme===7){
+     b(.71*d,2.5,-.38,.25,.71,.51,mantle,-d*.77)
+     b(.96*d,2.75,-.43,.18,.48,.28,ink,-d*.38)
+    }else{
+     const w=.52+.18*sin(t*5+d)
+     b(.48*d,2.05,-.91,.19,.11,1.24,theme===4?ivory:mantle)
+     b(.48*d,2.05,-1.51,.19,.11,w,theme===4?trim:spark)
+    }
+   }
+  }
+  b(0,2.415,.44,.29,.29,.09,ink,pi/4)
+  b(0,2.415,.51,.20,.20,.08,spark,pi/4)
+  if(tier>=3&&theme!==2&&theme!==9)for(let d=-1;d<=1;d+=2){
+   b(.62*d,2.46,0,.14,.48,.25,trim,-.49*d)
+   b(.76*d,2.77,0,.13,.36,.19,tier===4?spark:trim)
+  }
+  // Crystal-headed staff rises with the casting hand.
+  const u=-.90,w=.62,h=q*.38
+  b(u,1.25+h,w,.115,2.3,.115,0x582a22)
+  b(u,.27+h,w,.16,.24,.16,trim)
+  b(u,2.22+h,w,.27,.23,.27,trim)
+  for(let d=-1;d<=1;d+=2)b(u+.20*d,2.45+h,w,.095,.43,.18,trim,-d*.49)
+  b(u,2.67+h,w,.34,.47,.34,spark,.63)
+  b(u,2.74+h,w+.12,.16,.18,.19,ivory,.63)
+  if(tier===4)for(let j=0;j<8;j++){
+   const r=t*.87+j*pi/4
+   b(1.09*sin(r),2.39+.13*sin(r*2),1.09*cos(r),.15,.15,.15,j%2?gold:spark,r)
+  }
+ }
+ function actor(e,site){
+  const m=e.codex,boss=e.k==='k',h=e.lift||0
+  if(!m||e.hp<=0||!fxVisible(e.x,e.z,boss?6:3,h+2))return
+  const tier=m.tier||site.tier||1,p=palette(site.theme||m.theme||e.earth)
+  const q=clamp(m.cast||0,0,1),t=now+(e.phase||0)
+  const a=m.yaw??e.mindFacing??e.yaw??Math.atan2(player.x-e.x,player.z-e.z)
+  if(!boss)figure(e,tier,p,a,t,q,site.theme||m.theme||e.earth)
+  const c=p[2],s=boss?1.25:.63+.043*tier
+  // The volume floats beside the silhouette rather than hiding behind it
+  // when the enemy turns away from the player.
+  const reach=boss?2.86:1.50+.06*tier
+  const x=e.x+reach+.075*sin(t*2),y=h+(boss?2.85:1.57)+sin(t*3)*.14+q*.78,z=e.z+.34
+  tome(x,y,z,s,c,t*(4+q*8))
+  const ring=boss?2.82:1.21+.058*tier
+  for(let j=0;j<(boss?16:8);j++){
+   const r=t*.44+j*tau/(boss?16:8)
+   vox(e.x+ring*sin(r),.095,e.z+ring*cos(r),j%2?.18:.35,.052,.1,j%2?c:p[3],0,r)
+  }
+  if(!q)return
+  // A contracting helical current funnels into a jewel over the pages.
+  const orb=y+.60*s,sz=(.15+.36*q)*s
+  vox(x,orb,z,sz,sz,sz,c,t*5,t*3,pi/4)
+  vox(x,orb+.10*s,z,.48*sz,sz*1.13,.48*sz,ivory,0,t*6,pi/4)
+  const n=fxPressure()===2?10:22
+  for(let j=0;j<n;j++){
+   const f=(j/n+q*1.43)%1,r=j*pi+q*11+f*4.5,radius=(1-f)*ring
+   const d=s*(.066+.10*f)
+   vox(lerp(e.x,x,f)+radius*sin(r),lerp(.16,orb,f),lerp(e.z,z,f)+radius*cos(r),
+    d,d,d,j%3?c:ivory,0,r,r)
+  }
+  if(q>.42)voxelLight(x,orb,z,c,q*6,4)
+ }
+ function altar(site){
+  const {x,z,job,tier,dead}=site
+  if(!fxVisible(x,z,4))return
+  const p=palette(site.theme),r=2.17+.13*tier
+  const trim=dead?0x746055:p[3],c=dead?0x544453:p[2],base=0x332741
+  // The three gaps leave the approach open. Dead shrines stay dim.
+  for(let j=0;j<24;j++){
+   const a=j*pi/12,u=x+r*sin(a),w=z+r*cos(a)
+   if(j%8!==4)vox(u,.058,w,.49,.042,.092,j%2?trim:c,0,a)
+   if(j%8!==0)continue
+   vox(u,.16,w,.58,.32,.58,base,0,a)
+   vox(u,.34,w,.51,.095,.51,trim,0,a)
+   const ready=j/8<(site.stage||0)-(site.spent||0)
+   if(!dead)vox(u,.59+sin(now*3+j)*.1,w,.21,.21,.21,ready?c:trim,0,now,pi/4)
+   if(!dead&&ready)vox(u,1.01+sin(now*3+j)*.1,w,.10,.10,.10,ivory,0,now,pi/4)
+  }
+  // Offset the plinth from the mage's hat and the overhead nameplate.
+  const left=x-r*.88,back=z-r*.85
+  function tile(dx,y,width,height,col,angle=0){
+   vox(left+dx,y,back,width,height,.23,col,0,0,angle)
+  }
+  vox(left,.20,back,1.47,.4,.79,base)
+  vox(left,.44,back,1.55,.10,.86,trim)
+  if(dead)return
+  // Each discipline leaves its own relic standing on the back plinth.
+  switch(job){
+   case 'raise':
+    tile(0,.95,.3,1.08,ivory);tile(0,1.15,.97,.21,ivory);break
+   case 'time':
+    tile(0,1,.63,.63,c,pi/4)
+    for(const d of [-1,1])tile(.51*d,1,.09,1,trim)
+    tile(0,1.5,1.22,.11,trim);break
+   case 'storm':
+    tile(-.12,1.30,.25,.79,c,-.63);tile(.1,.87,.23,.84,c,-.63);break
+   case 'hunt':
+    for(const d of [-1,1])tile(0,1,.12,1.37,ivory,d*.75)
+    break
+   case 'blood':
+    tile(0,.83,.16,.7,trim);tile(0,1.17,.78,.27,trim);tile(0,1.34,.68,.1,0xff153e);break
+   case 'ward':
+    tile(0,1,.84,.84,trim,pi/4);vox(left,1,back+.10,.63,.63,.16,p[0],0,0,pi/4);break
+   case 'machine':
+    for(let j=0;j<4;j++)tile(0,1,.22,1.25,trim,j*pi/4)
+    break
+   case 'mutate':
+    for(let j=-1;j<=1;j++)tile(.36*j,.96,.24,j?.82:1.37,c,-j*.32)
+    break
+   default:
+    for(const d of [-1,1])tile(.46*d,.96,.16,.99,trim,d*.31)
+  }
+  vox(left,1.08,back+.23,.28,.28,.23,c,0,now*2,pi/4)
+ }
+ function defeat(e){
+  const m=e.codex
+  if(!m)return
+  if(flights.length>=8)flights.shift()
+  const boss=e.k==='k'
+  flights.push({x:e.x+(boss?2.86:1.50+.06*(m.tier||1)),z:e.z+.34,
+   y:(boss?2.85:1.57)+(e.lift||0),c:palette(m.theme||e.earth)[2],time:now})
+ }
+ function burstPages(f,t){
+  const {x,y,z,c}=f
+  const rise=Math.min(1,t/.37),fold=clamp((t-.35)/.34,0,1),peak=y+1.82
+  if(t<.69){
+   const h=y+1.82*rise*(2-rise),s=(1-fold)*(1.11+.66*rise)
+   tome(x,h,z,s,c,t*27)
+   for(let j=0;j<6;j++){
+    const a=j*tau/6,d=(.06+.11*sin(t*14+j))*s
+    if(d<=0)continue
+    const u=x+1.53*sin(a),v=z+1.03*cos(a)
+    vox(u,h,v,d*2.35,.06,d*.38,ivory)
+    vox(u,h,v,d*.38,.06,d*2.35,ivory)
+   }
+   voxelLight(x,h,z,c,10*(1-fold),5)
+  }
+  if(t<.28)return
+  const u=(t-.28)/1.13,px=player.x,pz=player.z,py=(player.y||0)+1.44
+  for(let j=0;j<14;j++){
+   const k=clamp(u*1.26-j*.018,0,1)
+   if(k===0||k===1)continue
+   const a=j*2.4+3*k,arc=sin(pi*k),r=(1.42+j%4*.4)*sin(pi*Math.sqrt(k))
+   const mix=k*k*(3-2*k),s=.40*Math.min(1,arc*5)
+   const dx=lerp(x,px,mix)+r*sin(a),dz=lerp(z,pz,mix)+r*cos(a)
+   const h=lerp(peak,py,mix)+arc*(.35+j%3*.62)
+   vox(dx,h,dz,s,.059,1.31*s,j%3?paper:c,k*8,a,k*7)
+   if(j%2===0&&k>.25){
+    const l=k-.049,b=a-.147,offset=(1.42+j%4*.4)*sin(pi*Math.sqrt(l)),w=l*l*(3-2*l)
+    voxLine(dx,h,dz,lerp(x,px,w)+offset*sin(b),lerp(peak,py,w)+sin(pi*l)*(.35+j%3*.62),
+     lerp(z,pz,w)+offset*cos(b),s*.15,j%4?gold:c)
+   }
+   vox(dx-.18*sin(a),h+.13,dz-.18*cos(a),s*.36,s*.36,s*.36,j%2?gold:c,k,a,a)
+  }
+  if(u>.77&&u<1.1){
+   const v=(u-.77)/.33,d=.13*sin(v*pi)
+   for(let j=0;j<14;j++){
+    const a=j*tau/14
+    vox(px+1.38*v*sin(a),py+v,pz+1.38*v*cos(a),d,d*3,d,j%2?gold:c,0,a)
+   }
+  }
+ }
+ function draw(sites){
+  for(const site of sites){
+   if(!site.dead&&site.actor)actor(site.actor,site)
+   altar(site)
+  }
+  for(let i=flights.length-1;i>=0;i--){
+   const t=now-flights[i].time
+   if(t<0||t>=1.53)flights.splice(i,1)
+   else burstPages(flights[i],t)
+  }
+ }
+ function reset(){flights.length=0}
+ return {draw,defeat,reset}
+})()
+
+;
+// The world chart holds only persistent landmarks, never live rigs or
+// references back into the simulation. The spell is fixed by the run seed.
+const mageHunt=(()=>{
+ const jobs=['','machine','summon','raise','storm','hunt','time','blood','ward','mutate']
+ // Two satellite shrines practise a second ritual local to this world.
+ const secondaryJobs=[null,['ward','hunt'],['mutate','hunt'],['blood','summon'],['ward','time'],
+  ['storm','summon'],['machine','ward'],['raise','hunt'],['raise','storm'],['summon','mutate']]
+ const actions={machine:'架设电塔',summon:'集结战团',raise:'唤醒亡者',storm:'布下雷劫',hunt:'设伏追猎',time:'回溯守军',blood:'汲取鲜血',ward:'守军加护',mutate:'改造兽群'}
+ const hues={machine:0x4ed8ff,summon:0xa9ec44,raise:0xc790ff,storm:0x83ffff,hunt:0xff90d3,time:0x5ffffa,blood:0xff355c,ward:0xffd36e,mutate:0x95ff76}
+ const baseHP=[0,96,152,218,314]
+ const plans=new Map(),actors=new Map()
+ const capFor=site=>Math.min(3,site.tier+1)
+ let sites=[],spawnAt
+ function reset(){
+  plans.clear();actors.clear();sites=[];spawnAt=null
+  magecraft.reset();mageVis.reset()
+ }
+ function plan(s,spawnUnit){
+  spawnAt=spawnUnit
+  s.mages=sites
+  if(s.infinite)return
+  const [a,b]=s.camps
+  const steps=[[{x:0,z:18},a,.38,1],[a,b,.24,2],[a,b,.72,3],[b,s.lair,.29,3],[b,s.lair,.74,4]]
+  for(const [from,to,k,tier] of steps){
+   const n=sites.length,seed=(s.seed^Math.imul(n+1,0x9918e51d))>>>0
+   const book=magecraft.create(s.theme,tier,seed)
+   const center={x:lerp(from.x,to.x,k),z:lerp(from.z,to.z,k)}
+   // Keep a safe margin from quest fights and a clear approach through the terrain.
+   let p
+   for(let j=0;j<65;j++){
+    p=worldPoint(polar(center,seed*.01+2.39996*j,3.9*Math.sqrt(j)),12)
+    if(dist(p,{x:0,z:18})<30||s.clear.some(o=>dist(p,o)<o.r+7)||
+       [a,b,s.lair,s.site].some(o=>dist(p,o)<24)||sites.some(o=>dist(p,o)<34))continue
+    break
+   }
+   s.clear.push({...p,r:6.6})
+   const job=n===1?secondaryJobs[s.theme][0]:n===3?secondaryJobs[s.theme][1]:jobs[s.theme]
+   if(n===3)book.title=book.title.replace('高阶法师','咒术师')
+   const site={...p,n,tier,theme:s.theme,job,title:book.title,spellName:book.spell.name,
+    task:actions[job],dead:false,actorId:null,stage:0,spent:0,progress:tier===1?.65:0,work:0}
+   sites.push(site)
+   plans.set(site,{book,graves:[],alarm:null,echo:null})
+  }
+ }
+ function bind(e,site){
+  const plan=plans.get(site)
+  e.codex=plan.book;e.shrine=site.n;site.actorId=e.id
+  e.codex.yaw=e.yaw=angle(e,player)
+  if(e.rank==='mage'){
+   e.name=e.codex.title
+   e.max=e.hp=Math.round(baseHP[site.tier]*e.max/36)
+  }
+  actors.set(site,e)
+ }
+ function king(s,e){
+  const theme=e.earth||s.region,job=jobs[theme]
+  const book=magecraft.create(theme,5,(s.seed^Math.imul(s.surge,0xa9c1783d))>>>0)
+  const site={x:e.x,z:e.z,n:sites.length,theme,tier:5,job,dead:false,title:e.name,
+   spellName:book.spell.name,task:actions[job],stage:2,spent:0,progress:1,work:3}
+  plans.set(site,{book,graves:[],alarm:null,echo:null});sites.push(site);bind(e,site)
+ }
+ function minion(e,at,role){
+  if(foes.length>=180)return
+  const m=spawnAt(at,['g','a','o','g','a','b','a','g','a','b'][role],'',e.engaged,role)
+  if(!m)return
+  m.thrall=true;m.hp=m.max=Math.ceil(m.max*.72)
+  streak(e,m,hues[sites[e.shrine].job],.48);wave(m,0xf2d3ff,1.2,.4)
+  return m
+ }
+ function allies(e){
+  return foes.filter(f=>!f.rank&&!f.mindControlled&&f.hp>0&&dist(e,f)<12)
+ }
+ // A completed task is a finite resource. Distant rituals progress even
+ // when no model is loaded. Patrols cannot be farmed by walking out and in.
+ function work(site,e,plan,dt){
+  const job=site.job,c=hues[job],d=dist(e,player)
+  if(plan.alarm){
+   const q=plan.alarm
+   if((q.left-=dt)<=0){
+    plan.alarm=null;wave(q,c,q.r,.32,true);burst(q,c,13,4)
+    if(job==='storm')streak({...q,y:12},q,c,.36)
+    else streak(site,q,c,.32)
+    if(dist(q,player)<q.r&&player.y<1.22)hurt(job==='storm'?12:8)
+   }
+  }
+  if(site.stage<=site.spent||e.ice>0||e.mindControlled||d>22||(site.work-=dt)>0)return
+  let ok=false
+  const army=allies(e)
+  const place=polar(e,e.plan+2.4*site.spent,3.5)
+  switch(job){
+   case 'summon':
+    ok=minion(e,place,site.spent%2?2:0);break
+   case 'raise':{
+    const q=plan.graves[0]
+    if(q?.at<=time){ok=minion(e,q,0);if(ok)plan.graves.shift()}
+    else if(!site.spent&&!q)ok=minion(e,place,0)
+    break
+   }
+   case 'hunt':
+    if(e.engaged&&d<13)ok=minion(e,worldPoint(polar(player,angle(e,player),4.6),2),3)
+    break
+   case 'machine':case 'storm':
+    if(e.engaged&&dist(site,player)<13){
+     const r=job==='storm'?2.75:1.85
+     plan.alarm={x:player.x,z:player.z,r,left:1.25}
+     wave(plan.alarm,0xff8151,r,1.25);ok=true
+    }
+    break
+   case 'time':
+    if(!plan.echo){
+     if(!e.engaged)break
+     const marked=army.slice(0,3)
+     if(!marked.length&&!site.spent){
+      const guard=minion(e,place,0)
+      if(guard)marked.push(guard)
+     }
+     if(!marked.length)break
+     plan.echo=marked.map(f=>({id:f.id,x:f.x,z:f.z,hp:f.hp}))
+     for(const f of marked)wave(f,c,1.2,1.1)
+     site.work=3.2;return
+    }
+    for(const p of plan.echo){
+     const f=army.find(v=>v.id===p.id)
+     if(!f)continue
+     streak(f,p,c,.45);wave(p,c,1.45,.42,true)
+     f.hp=Math.max(f.hp,p.hp);f.x=p.x;f.z=p.z;f.path=null
+    }
+    plan.echo=null;ok=true;break
+   case 'blood':{
+    if(e.hp>=e.max*.8)break
+    const f=army.find(v=>v.hp>6)||(!site.spent&&minion(e,place,0))
+    if(!f)break
+    const drain=Math.min(f.hp-1,Math.ceil(e.max*.1))
+    f.hp-=drain;e.hp=Math.min(e.hp+drain,e.max)
+    streak(f,e,c,.52);float(e,'+'+drain,'#ff759c',false,3.2);ok=true
+    break
+   }
+   case 'ward':case 'mutate':{
+    const f=army.find(v=>!v.enhanced)||minion(e,place,0)
+    if(!f)break
+    f.enhanced=true;streak(e,f,c,.4);wave(f,c,2,.5,true)
+    if(job==='ward'){f.bell=time+16;f.savedByBell=false}
+    else{f.max+=Math.ceil(f.max*.65);f.hp=f.max;f.name='异变·'+f.name;f.tactic=.2}
+    ok=true;break
+   }
+  }
+  if(ok){
+   site.spent++;site.work=job==='summon'?2.5:4.4
+   wave(site,c,3.4,.48);float(site,site.task,'#ffe2aa',false,1.8)
+  }else site.work=.48
+ }
+ function update(s,dt){
+  if(s.travel)return
+  for(const site of sites){
+   if(site.dead)continue
+   const cap=capFor(site)
+   if(site.tier<5&&site.stage<cap){
+    site.progress=Math.min(cap,site.progress+dt/(15+site.tier*3))
+    site.stage=Math.floor(site.progress)
+   }
+   let e=actors.get(site)
+   if(!e&&dist(site,player)<32){
+    e=spawnAt(site,'a','mage')
+    if(e)bind(e,site)
+   }
+   if(!e)continue
+   if(s.infinite&&dist(e,player)>=64&&!foes.includes(e)){
+    magecraft.cancel(e);e.hp=0;site.dead=true;actors.delete(site);plans.delete(site);continue
+   }
+   if(dist(e,player)>34&&!s.infinite){
+    magecraft.cancel(e);e.engaged=false
+    if(dist(e,site)>10&&dist(site,player)>22){e.x=site.x;e.z=site.z;e.path=null;e.vx=e.vz=0}
+    continue
+   }
+   if(e.ice>0||e.mindControlled)magecraft.cancel(e)
+   if(site.tier<5&&!s.sawMage&&dist(e,player)<14&&noticeTime<.4){
+    s.sawMage=true;notice('异界法师 · '+e.name,'击败后夺取「'+site.spellName+'」的残页',2.5)
+   }
+   work(site,e,plans.get(site),dt)
+  }
+  // Discard spent incursions in the endless mode. Keep each actor's lookup
+  // index synchronized so a later death still yields that actor's own page.
+  if(s.infinite&&sites.length>8){
+   sites=s.mages=sites.filter(site=>!site.dead)
+   sites.forEach((v,i)=>{v.n=i;actors.get(v).shrine=i})
+  }
+  magecraft.update(dt)
+ }
+ function fight(e,dt){
+  const d=dist(e,player),a=angle(e,player)
+  let dx=e.vx*dt,dz=e.vz*dt
+  e.vx*=Math.exp(-dt*6);e.vz*=Math.exp(-dt*6)
+  if(!magecraft.tick(e,dt)){
+   const route=approachTarget(e,player,d,true),side=sin(e.plan+time*.8)>0?1:-1
+   const h=route?.corner?angle(e,route.corner):d>10.3||route?.wall?a:d<6.4?a+side*2.5:a+side*1.47
+   const v=(d>14?4.4:d>10.3?3.1:1.98)*(e.k==='k'?.88:1)
+   e.speed=.76;e.codex.yaw=e.yaw=a
+   dx+=sin(h)*dt*v;dz+=cos(h)*dt*v
+  }
+  walk(e,dx,dz)
+ }
+ function defeat(s,e){
+  if(!e.codex){
+   if(!e.thrall)for(const site of sites){
+    if(site.dead||site.job!=='raise'||dist(site,e)>15)continue
+    const graves=plans.get(site).graves
+    if(graves.length<3)graves.push({x:e.x,z:e.z,at:time+1.8})
+   }
+   return
+  }
+  const site=sites[e.shrine]
+  if(!site||site.dead)return
+  site.dead=true;actors.delete(site);plans.delete(site)
+  mageVis.defeat(e)
+  const name=mageLeaves.award(e)
+  if(!name)return
+  s.bookAt=now;newInk=true;s.latest='残页 · '+name;s.latestGrade=2;s.highlightAt=now
+  if(e.rank==='mage')notice('夺得残页 · '+name,'打开魔法书试放，抄录全篇或拆解一项知识',3)
+ }
+ function calm(){
+  for(const p of plans.values())p.alarm=p.echo=null
+ }
+ function draw(s){
+  mageVis.draw(sites.map(v=>({...v,actor:actors.get(v)||null})))
+  if(s.travel)return
+  magecraft.draw()
+  for(const [site,plan] of plans)if(plan.alarm){
+   const {x,z,left,r}=plan.alarm
+   for(let j=0;j<24;j++){
+    const a=j*tau/24
+    for(const b of [r,r*(1-left/1.25)])vox(x+sin(a)*b,.18,z+cos(a)*b,.14,.12,.35,j%2?0xff5538:0xffd370,0,a+pi/2)
+   }
+  }
+ }
+ function hud(s){
+  for(const [site,e] of actors){
+   if(e.hp<=0||dist(e,player)>27)continue
+   const b=e.codex,king=site.tier===5,charging=b.cast>0&&!s.travel
+   const [px,py]=pos(e.x,e.z,(king?6:3.95+.25*site.tier)+(e.lift||0))
+   if(px<5||px>W-5||py<-25||py>H+12)continue
+   let x=clamp(px,64,W-64),y=py-(king?49:39)
+   if(y<20||y<(W<721?135:94)&&Math.abs(x-W/2)<194){
+    const edge=W<721?136:98
+    y=Math.max(y,edge)
+    if(py<edge+38)x=clamp(x+(x>W/2?-1:1)*115,64,W-64)
+   }
+   const w=clamp(unit*(king?5:3.8),78,king?164:116),u=x-w/2
+   const title=king?'界王 · '+e.name:e.name
+   textAt(x,y-6,title,king?'#ffce88':'#f4d7ff',W<720?12:14)
+   ctx.fillStyle='#190f29';ctx.fillRect(u-2,y-2,w+4,14)
+   ctx.fillStyle=e.ice>0?'#92faff':'#fc5365';ctx.fillRect(u,y,w*e.hp/e.max,5)
+   ctx.fillStyle='#ffffff77';ctx.fillRect(u,y,w*e.hp/e.max,1)
+   ctx.fillStyle='#63bcff';ctx.fillRect(u,y+6,w*clamp(b.mp/b.maxMP,0,1),4)
+   if(charging){
+    ctx.fillStyle='#32131c';ctx.fillRect(u-2,y+12,w+4,6)
+    ctx.fillStyle='#ffd266';ctx.fillRect(u,y+12,w*b.cast,4)
+   }
+   if(b.shield>0){ctx.fillStyle='#9dfdfb';ctx.fillRect(u,y,Math.min(1,b.shield/24)*w,2)}
+   const reserve=site.stage>site.spent?'储备 '+(site.stage-site.spent):
+    site.progress>=capFor(site)||king?'耗尽':Math.floor((site.progress%1)*100)+'%'
+   const action=charging?'吟诵 · '+site.spellName:e.ice>0?'冰封':e.engaged?site.spellName:site.task+' · '+reserve
+   textAt(x,y+(charging?33:26),action,charging?'#ffe473':'#f4e7ff',W<720?11:12)
+  }
+ }
+ return {reset,calm,plan,king,update,fight,defeat,draw,hud}
+})()
+
+;
 // The last three prizes are candidates. Only one can enter a deployment.
 const campaign=(()=>{
+ const hunts=typeof mageHunt==='undefined'?null:mageHunt
  const key='sigil.earth.archive.v1',thresholds=[0,8,22,52,96,150]
  // Cumulative leads. Moving to a known target still scouts the next one.
  const leads=[90,240,430]
@@ -73134,6 +74265,7 @@ const campaign=(()=>{
    running=true;demo.setup(s);earthMusic.play(3);render()
    return
   }
+  hunts?.plan(s,spawnUnit)
   earthLand.reset(theme,seed,s.clear);earthFoes.reset(theme,seed);earthWeather.reset(theme,seed);earthRadar.reset()
   player.safe=2.25;player.yaw=.25
   legions.reset()
@@ -73156,7 +74288,7 @@ const campaign=(()=>{
  function engage(e,dt){
   if(!s||s.travel)return false
   const d=dist(e,player)
-  if(!s.infinite&&e.rank&&d>34){e.engaged=false;e.wind=0;e.rite=null;return false}
+  if(!s.infinite&&e.rank&&d>34){if(e.codex)magecraft.cancel(e);e.engaged=false;e.wind=0;e.rite=null;return false}
   const lure=mindTarget(e)
   // Regular patrols can lose the trail. Hunters and the final siege persist.
   if(e.member&&e.engaged&&!s.ritual&&!s.infinite){
@@ -73228,10 +74360,12 @@ const campaign=(()=>{
   if(s.demo){demo.down(e);return}
   if(e.member){e.member.hp=0;e.member.active=false}
   if(e.camp)e.camp.cleared=true
-  exp(e.rank==='boss'?10:e.rank==='elite'?7:e.role===9?3:e.k==='o'||e.k==='b'?2:1)
-  if(e.rank){
+  hunts?.defeat(s,e)
+  if(e.thrall)return
+  exp(e.rank==='mage'?4:e.rank==='boss'?10:e.rank==='elite'?7:e.role===9?3:e.k==='o'||e.k==='b'?2:1)
+  if(e.rank&&e.rank!=='mage'){
    if(!s.infinite)scatter(e,'seal')
-   if(e.rank==='boss'){scatter(e,'magic');scatter(e,'logic')}
+   if(e.rank==='boss'){if(!e.codex)scatter(e,'magic');scatter(e,'logic')}
    else scatter(e,lootRandom()<.5?'magic':'logic')
    if(s.infinite){
     if(e.rank==='boss'){s.elites++;notice('击破 · '+e.name,'下一波仍在逼近',1.6)}
@@ -73241,10 +74375,11 @@ const campaign=(()=>{
     s.nextLeadAt=time+1.1
    }else{
     s.bossDown=true;s.bossActive=false
-    notice('异界法师已清除','拾取金色封印　·　可在暂停菜单选择自由探索',3.8)
+    notice('世界王已击败','拾取金色封印　·　可在暂停菜单选择自由探索',3.8)
    }
-  }else{
-   const type=earthDrop.field(stats.kills,s.ritual,lootRandom())
+  }else if(!e.codex){
+   s.fieldKills=(s.fieldKills||0)+1
+   const type=earthDrop.field(s.fieldKills,s.ritual,lootRandom())
    if(type)scatter(e,type)
   }
   const alert=Math.max(thresholds.filter(n=>stats.kills>=n).length-1,s.infinite?2:s.bossDown?4:s.elites*1)
@@ -73273,7 +74408,7 @@ const campaign=(()=>{
      s.seals++;sound('sonic');wave(player,0xffcd54,3,.48,true)
      const magic=lootRandom()<.6,grade=earthDrop.grade('seal',lootRandom())
      shardFx.take(o,grade,reward(magic,grade))
-     notice('仪式封印　'+s.seals+' / 3',ready()?'前往地图上的金色法阵，或留在本地探索':'击败精英与异界法师，拾取其余封印',2.4)
+     notice('仪式封印　'+s.seals+' / 3',ready()?'前往地图上的金色法阵，或留在本地探索':'击败精英与世界王，拾取其余封印',2.4)
     }else shardFx.take(o,o.rarity,reward(o.type==='magic',o.rarity,o.region))
    }else if((o.tracking||d<10.5)&&o.age>.19){
     const v=Math.min(1,(9+Math.min(1.25,o.age)*14)*dt/Math.max(.1,d))
@@ -73315,9 +74450,10 @@ const campaign=(()=>{
   if(!e){s.nextLeadAt=time+.65;return}
   site.id=e.id
   if(i===2){
+   hunts?.king(s,e)
    s.bossActive=true
    wave(e,0xff6544,5,.55,true);group(site,5)
-   notice('异界法师 · '+earthFoes.info(s.theme).k,'沿红色骷髅找到法师，夺取最后的封印',3)
+   notice('世界王 · '+earthFoes.info(s.theme).k,'沿红色骷髅找到世界王，夺取最后的封印',3)
   }else{
    e.camp=site;wave(e,0xffc86b,4,.55,true)
    notice((i?'第二名':'第一名')+'精英现身','沿地图上的橙色菱形前往敌营',2.8)
@@ -73378,7 +74514,7 @@ const campaign=(()=>{
     const pt=approach()
     if(!pt)continue
     const e=spawnUnit(pt,rank==='boss'?'k':'b',rank,true)
-    if(e)return e
+    if(e){if(rank==='boss')hunts?.king(s,e);return e}
    }
   }
  }
@@ -73395,8 +74531,9 @@ const campaign=(()=>{
    const fighting=!s.travel&&(s.combat>0||s.ritual)&&foes.some(f=>f.hp>0&&f.engaged&&dist(f,player)<28)
    if(fighting)s.fought+=dt
    explore(dt);hunt(dt,fighting)
-   if(fighting)for(const e of foes)if(e.rank&&e.hp>0)escort(e)
+   if(fighting)for(const e of foes)if(e.rank&&e.rank!=='mage'&&e.hp>0)escort(e)
   }
+  hunts?.update(s,dt)
   loot(dt)
   if(!s.travel&&(s.alert>0||s.infinite||s.ritual))earthWeather.tick(dt)
   if(player.hurt>0)s.quiet=0;else s.quiet+=dt
@@ -73422,6 +74559,7 @@ const campaign=(()=>{
   if(!s.bossDown||s.ritual)return
   s.travel=!s.travel
   if(s.travel){
+   if(hunts){for(const e of foes)if(e.codex)magecraft.cancel(e);magecraft.reset();hunts.calm()}
    earthWeather.reset(s.theme,s.seed);arrows.length=0;player.safe=2
    for(const e of foes){e.rite=e.order=e.path=e.windTarget=null;e.vx=e.vz=e.wind=e.attack=e.speed=0;e.engaged=false}
   }
@@ -73433,7 +74571,7 @@ const campaign=(()=>{
  function draw(){
   if(!s)return
   if(s.demo){demoStreet.draw();zombies.draw();demo.draw();return}
-  earthProps.draw(s);shardFx.draw();if(!s.travel){legions.draw();earthWeather.draw()}
+  earthProps.draw(s);hunts?.draw(s);shardFx.draw();if(!s.travel){legions.draw();earthWeather.draw()}
  }
  function objectiveText(){
   if(s.infinite)return earths[s.region].short+'区　·　第 '+s.surge+' 波　·　'+(16-Math.floor(time)%16)+' 秒'
@@ -73442,20 +74580,22 @@ const campaign=(()=>{
   if(ready())return s.travel?'自由探索 · 可随时前往法阵':'前往金色法阵 · 仪式可选'
   if(missing.length)return '拾取金色封印'
   if(!s.opened&&!stats.kills)return '击败巡逻兵　·　搜寻宝箱'
+  if(!s.infinite&&!s.camps[0].id&&s.mages?.some(v=>!v.dead&&dist(v,player)<75))return '追踪紫色书页 · 夺取法术'
   if(!s.alert&&stats.kills<3)return '拾取碎片　·　改写法术'
   if(s.bossActive)return '清除 '+earthFoes.info(s.theme).k
   const i=s.elites
   if(s.camps[i]?.id)return '击败精英　'+i+' / 2'
   const last=i?leads[i-1]:0,pct=Math.floor(100*clamp((s.hunt-last)/(leads[i]-last),0,1))
-  return (i===2?'追踪法师':i?'追踪第二名精英':'追踪首名精英')+'　'+pct+'%'
+  return (i===2?'追踪世界王':i?'追踪第二名精英':'追踪首名精英')+'　'+pct+'%'
  }
  function hud(){
   if(!s)return
   if(s.demo){demo.hud();return}
-  earthRadar.draw(s)
+  earthRadar.draw(s);hunts?.hud(s)
+  const leaves=hunts?mageLeaves.count():0
   const target=$('#fieldAction'),at=!s.infinite&&dist(s.site,player)<=5
   target.hidden=!(at&&!s.ritual&&ready())
-  const id=[s.theme,s.seals,s.xp,s.lv,s.travel,s.alert,objectiveText(),materialTotal(),newInk].join()
+  const id=[s.theme,s.seals,s.xp,s.lv,s.travel,s.alert,objectiveText(),materialTotal(),newInk,leaves].join()
   if(id!==lastGoal){
    lastGoal=id
    $('#status b').textContent='法强 +'+Math.round(s.power*100)+'%'
@@ -73466,13 +74606,13 @@ const campaign=(()=>{
    $('#pursuit').innerHTML=s.travel?'自由探索':'警觉 <span>'+[1,2,3,4,5].map(i=>'<i class="'+(i<=s.alert||s.ritual?'on':'')+'"></i>').join('')+'</span> '+(s.ritual?'决战':titles[s.alert])
    $('#expLevel').innerHTML='<b>'+s.lv+' 级</b>　'+(s.lv<21?'经验 '+s.xp+' / '+s.goal:'已满级')
    $('.expBar i').style.width=100*s.xp/s.goal+'%'
-   $('#learned').textContent=newInk?'新 · '+(s.latest||'点击改写'):'点击改写法术'
-   $('#learned').style.color=newInk?rarities[s.latestGrade||0].color:''
+   $('#learned').textContent=leaves?'待研读残页 × '+leaves:newInk?'新 · '+(s.latest||'点击改写'):'点击改写法术'
+   $('#learned').style.color=leaves?'#f7c6ff':newInk?rarities[s.latestGrade||0].color:''
    $('#openBook').classList.toggle('unread',newInk)
   }
   const [x,y]=s.site?pos(s.site.x,s.site.z,3.6):[-1,-1]
   if(x>10&&x<W-10&&y>0&&y<H&&!s.ritual)textAt(x,y,ready()?'仪式之地':'封印  '+s.seals+' / 3','#ffe59b',clamp(unit*.72,13,19))
-  for(const e of foes)if(e.rank&&e.hp>0&&e.k!=='k'){
+  for(const e of foes)if(e.rank==='elite'&&e.hp>0&&e.k!=='k'){
    const [u,v]=pos(e.x,e.z,5.35);if(u<0||u>W||v<0||v>H)continue
    textAt(u,v,'◆ 精英','#ffdc68',14)
   }
@@ -73509,6 +74649,7 @@ const campaign=(()=>{
  }
  function home(){
   if(archive.pending)return settle(archive.pending)
+  hunts?.reset()
   atlas.show(archive)
  }
  function ritualHint(){$('#fieldAction').textContent=touch?'开启灭世仪式':bindings.label('ritual')+'　开启灭世仪式'}
@@ -74556,8 +75697,8 @@ const voxelHUD=(()=>{
  function surface(item){
   const el=item.el,match=q=>el.matches(q)
   if(item.icon)return 'ink'
-  if(match('#battle,.stoneRack .chosen,.ingredient.set,.wordChoice.chosen'))return 'amber'
-  if(match('#apply,#newPage,#insertLogic,[data-copy-study],.choices button.on'))return 'violet'
+  if(match('#battle,.stoneRack .chosen,.ingredient.set,.wordChoice.chosen,#mageLeaves,[data-leaf][aria-pressed=true]'))return 'amber'
+  if(match('#apply,#newPage,#insertLogic,[data-copy-study],.choices button.on,#copyLeaf,#learnLeaf'))return 'violet'
   if(match('#append,#trial,#allEffects,#doneWords'))return 'oak'
   if(match('.vWord.element'))return 'rose'
   if(match('.vWord.school,#fork,[data-edit=test],[data-edit=every],[data-edit=times]'))return 'lilac'
@@ -74625,7 +75766,7 @@ const voxelHUD=(()=>{
   }
  }
  const mutations=new MutationObserver(changes=>{
-  if((book||host.classList.contains('bookMode'))&&changes.some(m=>m.target===host||['tray','picker'].includes(m.target.id)))sync()
+  if((book||host.classList.contains('bookMode'))&&changes.some(m=>m.target===host||['tray','picker'].includes(m.target.id)||m.target.classList.contains('leafActions')))sync()
   else if(book)for(const {target:el} of changes){
    if(el.id!=='benchMute'&&el.id!=='battle')continue
    const item=records.get(el)
@@ -79485,6 +80626,7 @@ function paintMarks(){
  let hovered=null,best=Infinity
  for(const e of foes){
   if(Math.abs(e.x-cx)>span*aspect*.68+7||Math.abs(e.z-cz)>span)continue
+  if(e.codex)continue
   const king=e.k==='k'
   const [x,y]=pos(e.x,e.z,king?5.2:e.k==='b'?3.85:e.k==='o'?5.65:3.04)
   const width=clamp(unit*(king?3.6:e.k==='b'?1.38:1.04),21,160)
@@ -79553,7 +80695,7 @@ function advance(seconds,draw=true){
  if(draw)render(seconds)
 }
 function state(){
- return {run:campaign.data,mode,spawned,voxelCounts:voxelCounts(),player:{...player},spells,pages,materials,durations:spells.map(duration),bills:spells.map(bill),cool,stats,learned,wins,level,foes:foes.map(({id,x,z,hp,k,rank,earth,role,name,engaged})=>({id,x,z,hp,k,rank,earth,role,name,engaged})),objective,elapsed:time,endTime}
+ return {run:campaign.data,leaves:mageLeaves.count(),mode,spawned,voxelCounts:voxelCounts(),player:{...player},spells,pages,materials,durations:spells.map(duration),bills:spells.map(bill),cool,stats,learned,wins,level,foes:foes.map(({id,x,z,hp,k,rank,earth,role,name,engaged,codex:m,thrall})=>({id,x,z,hp,k,rank,earth,role,name,engaged,thrall,...(m?{mage:{tier:m.tier,spell:m.spell,cast:m.cast,mp:m.mp,maxMP:m.maxMP,cost:m.cost,cooldown:m.cooldown}}:{})})),objective,elapsed:time,endTime}
 }
 resize();cinema.boot()
 if(test)window.Sigil={...impactLab,lesson:()=>demo.state(),state,roster:legions.info,aimTest:(x,z,y)=>flat(...pos(x,z,y),y),topography:()=>land.blocks.map(b=>[b.x,b.z,b.hp]),finaleDemo:(theme=1,slot=0)=>stageFinale(theme,false,slot),earn:(m,l,k)=>earthBook.earn(m,l,k),types:earthBook.types,deploy:campaign.deploy,teleport:(x,z)=>{Object.assign(player,{x,z});land.focus?.(x,z);cx=x;cz=z-1.7;fieldCamera(cx,cz)},kill:id=>{const e=foes.find(v=>v.id===id);if(e)harm(e,9999,player)},protect:(seconds=600)=>player.safe=seconds,archive:()=>campaign.archive,step:(dt,show=true)=>{advance(dt,show);return state()}}
